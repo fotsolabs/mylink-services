@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="My Link Service : conciergerie pour la diaspora au Togo et en Malaisie. Logement, chauffeur, personnel de maison, suivi de chantier, courses.">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>My Link Service – Composer mon devis</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#620174;text-decoration:none}a:hover{color:#4D015D}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;margin:0}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.6);outline-offset:3px}
+input,textarea{font-family:inherit}
+</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Inter, sans-serif; color: #1E1A1D; background: #FAF7F2; width: 100%; container-type: inline-size; min-height: 100vh">
+
+<div style="background: #4A0B57; color: #F3E9F5">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: 1.5px">
+    <a href="index.html" aria-label="My Link Service, accueil" style="color: #F3E9F5"><div style="display: flex; align-items: center; gap: 12px"><img src="img/logo_mark_light.png" alt="" style="height: 46px; width: auto; display: block"><span style="font-weight: 600; font-size: 15px; letter-spacing: 2px">MY LINK SERVICE</span></div></a>
+    <a href="index.html" style="color: #F3E9F5">← RETOUR À L’ACCUEIL</a>
+  </div>
+</div>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6cqw, 72px) clamp(20px, 2.5cqw, 32px) 32px">
+  <div style="font-size: 12px; letter-spacing: 3px; color: #620174">DEVIS DÉTAILLÉ</div>
+  <h1 style="font-size: clamp(40px, 6cqw, 64px); line-height: 1.05; margin-top: 14px">Composez votre <em style="font-style: italic">devis</em>.</h1>
+  <p style="font-size: 17px; color: #6B6460; margin-top: 16px; max-width: 620px; line-height: 1.65">Choisissez vos services et leurs options. Le total se calcule au fur et à mesure, puis vous nous envoyez votre demande en un clic.</p>
+  <div style="margin-top: 28px; max-width: 720px; background: #FDECEC; border-left: 3px solid #E80101; padding: 16px 20px; font-size: 15px; line-height: 1.6; color: #3E3835"><strong style="color: #1E1A1D">Prix indicatifs.</strong> Les montants affichés sont des estimations. Le prix final dépend de vos besoins précis, des dates et des disponibilités : un conseiller My Link échangera avec vous pour confirmer chaque détail avant toute réservation ou paiement.</div>
+</div>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 2.5cqw, 32px) 120px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+  <!-- Colonne de gauche -->
+  <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+    <!-- Étape 1 -->
+    <div>
+      <h2 style="font-size: 32px; border-bottom: 1px solid #1E1A1D; padding-bottom: 14px"><em style="font-style: italic; color: #E80101">1.</em> Votre séjour</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px 40px; margin-top: 26px">
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 10px">PAYS</div>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+          </div>
+        </div>
+        <div>
+          <label style="display: block; font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 10px">DATE D’ARRIVÉE *</label>
+          <input data-k="f1" type="date" value="{{arrival}}" onChange="{{setArrival}}" style="height: 44px; border: 1px solid #CFC6BC; background: #fff; padding: 0 12px; font-size: 15px">
+        </div>
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 10px">DURÉE</div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button onClick="{{daysLess}}" aria-label="Un jour de moins" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">–</button>
+            <span style="font-family: Fraunces, serif; font-size: 22px; min-width: 90px; text-align: center">{{days}} jours</span>
+            <button onClick="{{daysMore}}" aria-label="Un jour de plus" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">+</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 10px">PERSONNES</div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button onClick="{{paxLess}}" aria-label="Une personne de moins" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">–</button>
+            <span style="font-family: Fraunces, serif; font-size: 22px; min-width: 40px; text-align: center">{{pax}}</span>
+            <button onClick="{{paxMore}}" aria-label="Une personne de plus" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div>
+      <h2 style="font-size: 32px; border-bottom: 1px solid #1E1A1D; padding-bottom: 14px"><em style="font-style: italic; color: #E80101">2.</em> Vos services</h2>
+      <sc-for list="{{svc}}" as="v" hint-placeholder-count="9">
+        <div style="border-bottom: 1px solid #E7E0D6; padding: 22px 0">
+          <button onClick="{{v.toggle}}" style="width: 100%; min-height: 44px; display: flex; gap: 18px; align-items: center; background: none; border: none; padding: 0; text-align: left; color: #1E1A1D">
+            <span style="{{v.box}}">{{v.check}}</span>
+            <span style="flex: 1"><span style="font-family: Fraunces, serif; font-size: 24px">{{v.name}}</span><br><span style="font-size: 14px; color: #6B6460">{{v.sub}}</span></span>
+            <span style="font-size: 15px; font-weight: 500">{{v.totalTxt}}</span>
+          </button>
+          <sc-if value="{{v.on}}" hint-placeholder-val="{{false}}">
+            <div style="padding: 20px 0 4px clamp(0px, 3cqw, 42px); display: flex; flex-direction: column; gap: 18px">
+              <div>
+                <div style="font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 10px">{{v.choiceLabel}}</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{v.choices}}" as="ch" hint-placeholder-count="3"><button onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}} <span style="opacity: .7">· {{ch.priceTxt}}</span></button></sc-for>
+                </div>
+              </div>
+              <sc-if value="{{v.hasQty}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <span style="font-size: 12px; letter-spacing: 2px; color: #8A827D; min-width: 120px">{{v.qtyLabel}}</span>
+                  <button onClick="{{v.less}}" aria-label="Moins" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">–</button>
+                  <span style="font-family: Fraunces, serif; font-size: 20px; min-width: 40px; text-align: center">{{v.qty}}</span>
+                  <button onClick="{{v.more}}" aria-label="Plus" style="width: 44px; height: 44px; border: 1px solid #CFC6BC; background: transparent; font-size: 18px">+</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Étape 3 -->
+    <div>
+      <h2 style="font-size: 32px; border-bottom: 1px solid #1E1A1D; padding-bottom: 14px"><em style="font-style: italic; color: #E80101">3.</em> Vos coordonnées</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 26px">
+        <div style="flex: 1 1 260px"><label style="display: block; font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 8px">NOM COMPLET *</label><input data-k="f2" value="{{name}}" onChange="{{setName}}" placeholder="Votre nom" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC6BC; background: #fff; padding: 0 14px; font-size: 15px"></div>
+        <div style="flex: 1 1 260px"><label style="display: block; font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 8px">NUMÉRO WHATSAPP *</label><input data-k="f3" value="{{phone}}" onChange="{{setPhone}}" placeholder="+33 6 …" type="tel" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC6BC; background: #fff; padding: 0 14px; font-size: 15px"></div>
+        <div style="flex: 1 1 100%"><label style="display: block; font-size: 12px; letter-spacing: 2px; color: #8A827D; margin-bottom: 8px">PRÉCISIONS (FACULTATIF)</label><textarea data-k="f4" onChange="{{setNote}}" placeholder="Adresse, horaires, besoins particuliers…" style="width: 100%; box-sizing: border-box; height: 110px; border: 1px solid #CFC6BC; background: #fff; padding: 12px 14px; font-size: 15px; resize: vertical">{{note}}</textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Récapitulatif -->
+  <div style="flex: 1 1 340px; min-width: 0; position: sticky; top: 24px; background: #fff; border: 1px solid #E7E0D6; padding: clamp(22px, 3cqw, 36px)">
+    <h3 style="font-size: 28px">Votre devis</h3>
+    <p style="font-size: 13px; color: #6B6460; margin-top: 6px">{{summaryLine}}</p>
+    <div style="margin-top: 22px; border-top: 1px solid #E7E0D6; padding-top: 12px">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 8px 0"><span style="color: #3E3835">{{l.label}}</span><span style="white-space: nowrap">{{l.amount}}</span></div>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="font-size: 14px; color: #8A827D; padding: 8px 0">Aucun service choisi pour l’instant.</p></sc-if>
+    </div>
+    <div style="margin-top: 12px; border-top: 1px solid #1E1A1D; padding-top: 18px; display: flex; justify-content: space-between; align-items: flex-end">
+      <span style="font-size: 13px; color: #6B6460">Total estimé</span>
+      <span style="font-family: Fraunces, serif; font-size: 42px; line-height: 1">{{total}}</span>
+    </div>
+    <p style="font-size: 13px; color: #6B6460; text-align: right; margin-top: 6px">{{alt}}</p>
+    <sc-if value="{{valid}}" hint-placeholder-val="{{false}}">
+      <a href="{{waHref}}" style="display: block; text-align: center; margin-top: 26px; background: #E80101; color: #fff; padding: 17px; font-weight: 600; font-size: 15px">Envoyer sur WhatsApp</a>
+      <a href="{{mailHref}}" style="display: block; text-align: center; margin-top: 10px; border: 1px solid #1E1A1D; color: #1E1A1D; padding: 15px; font-weight: 500; font-size: 15px">Recevoir par e-mail</a>
+    </sc-if>
+    <sc-if value="{{invalid}}" hint-placeholder-val="{{true}}">
+      <button disabled style="display: block; width: 100%; margin-top: 26px; background: #E7E0D6; color: #6B6460; border: none; padding: 17px; font-weight: 600; font-size: 15px; cursor: not-allowed">Envoyer sur WhatsApp</button>
+      <div style="margin-top: 14px; border-left: 2px solid #E80101; padding: 4px 0 4px 12px; font-size: 13px; color: #3E3835; line-height: 1.6">Pour envoyer votre devis, complétez :<sc-for list="{{missing}}" as="m" hint-placeholder-count="2"><div>· {{m}}</div></sc-for></div>
+    </sc-if>
+    <p style="font-size: 12px; color: #6B6460; margin-top: 18px; line-height: 1.6">* Champs obligatoires.<br><strong>Estimation non contractuelle.</strong> Le prix définitif vous sera confirmé après échange avec un conseiller, avant toute réservation ou paiement.</p>
+  </div>
+</div>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2650}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { country: 'tg', arrival: '', days: 10, pax: 2, name: '', phone: '', note: '',
+      on: { logement: true, voiture: true, aero: true }, sel: {}, qty: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const tg = s.country === 'tg';
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const D = [
+      { id: 'logement', name: 'Logement meublé', sub: 'Studio, appartement ou villa', choiceLabel: 'TYPE DE LOGEMENT', choices: [['Studio', 40], ['Appartement 2 chambres', 60], ['Appartement 3 chambres', 80], ['Villa', 120]], unit: '/ nuit', qtyLabel: 'NUITS', qtyDef: s.days },
+      { id: 'voiture', name: 'Voiture avec chauffeur', sub: 'Déplacements et visites', choiceLabel: 'VÉHICULE', choices: [['Berline', 50], ['SUV', 70], ['Minibus', 100]], unit: '/ jour', qtyLabel: 'JOURS', qtyDef: s.days },
+      { id: 'aero', name: 'Accueil à l’aéroport', sub: 'Accueil et transfert', choiceLabel: 'TRAJETS', choices: [['Arrivée', 30], ['Arrivée et départ', 55]], unit: '' },
+      { id: 'prep', name: 'Préparation du logement', sub: 'Avant votre arrivée', choiceLabel: 'FORMULE', choices: [['Ménage', 30], ['Ménage et courses', 50], ['Ménage, courses et repas', 70]], unit: '' },
+      { id: 'perso', name: 'Personnel de maison', sub: 'Pendant votre séjour', choiceLabel: 'PROFIL', choices: [['Ménagère', 15], ['Nounou', 20], ['Cuisinière', 20], ['Aide à domicile', 20]], unit: '/ jour', qtyLabel: 'JOURS', qtyDef: s.days },
+      { id: 'courses', name: 'Courses et livraisons', sub: 'Marché, pharmacie, cadeaux', choiceLabel: 'TYPE', choices: [['Courses simples', 20], ['Grosses courses', 35], ['Cadeau livré', 50]], unit: '/ livraison', qtyLabel: 'LIVRAISONS', qtyDef: 1 },
+      { id: 'chantier', name: 'Suivi de chantier', sub: 'Visites et comptes rendus', choiceLabel: 'FORMULE', choices: [['Visite et photos', 60], ['Visite et vidéo', 80], ['Visite et rapport complet', 100]], unit: '/ visite', qtyLabel: 'VISITES', qtyDef: 1 },
+      { id: 'demarches', name: 'Démarches administratives', sub: 'Documents, dépôts, paiements', choiceLabel: 'TYPE', choices: [['Démarche simple', 30], ['Démarche avec déplacement', 60]], unit: '/ démarche', qtyLabel: 'DÉMARCHES', qtyDef: 1 },
+      { id: 'terrain', name: 'Terrain', sub: 'Achat, vente, vérification', choiceLabel: 'BESOIN', choices: [['Visite du terrain', 50], ['Vérification des documents', 100]], unit: '' }
+    ];
+    let total = 0;
+    const lines = [];
+    const set = (key, id, val) => this.setState({ [key]: { ...s[key], [id]: val } });
+    const svc = D.map((d) => {
+      const on = !!s.on[d.id];
+      const sel = s.sel[d.id] || 0;
+      const hasQty = !!d.qtyLabel;
+      const qty = hasQty ? (s.qty[d.id] ?? d.qtyDef) : 1;
+      const price = d.choices[sel][1];
+      const sub = price * qty;
+      if (on) { total += sub; lines.push({ label: d.name + ' · ' + d.choices[sel][0] + (hasQty ? ' × ' + qty : ''), amount: fmt(sub) + ' €' }); }
+      return {
+        name: d.name, sub: d.sub, on, hasQty, qty, qtyLabel: d.qtyLabel, choiceLabel: d.choiceLabel,
+        check: on ? '✓' : '',
+        box: 'width: 24px; height: 24px; flex: none; border: 1px solid ' + (on ? '#E80101' : '#B9AEA3') + '; background: ' + (on ? '#E80101' : 'transparent') + '; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center',
+        totalTxt: on ? fmt(sub) + ' €' : 'à partir de ' + d.choices[0][1] + ' €',
+        toggle: () => set('on', d.id, !on),
+        less: () => set('qty', d.id, Math.max(1, qty - 1)),
+        more: () => set('qty', d.id, Math.min(90, qty + 1)),
+        choices: d.choices.map(([label, p], k) => ({ label, priceTxt: p + ' € ' + d.unit,
+          style: 'min-height: 44px; padding: 10px 14px; font-size: 14px; ' + (k === sel ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CFC6BC; background: transparent; color: #1E1A1D'),
+          pick: () => set('sel', d.id, k) }))
+      };
+    });
+    const msg = 'Bonjour My Link Service, voici ma demande de devis :\n'
+      + 'Pays : ' + (tg ? 'Togo' : 'Malaisie') + (s.arrival ? ' · Arrivée le ' + s.arrival : '') + ' · ' + s.days + ' jours · ' + s.pax + ' personne(s)\n'
+      + lines.map((l) => '- ' + l.label + ' : ' + l.amount).join('\n')
+      + '\nTotal estimé : ' + fmt(total) + ' €'
+      + (s.name ? '\nNom : ' + s.name : '') + (s.phone ? '\nWhatsApp : ' + s.phone : '') + (s.note ? '\nPrécisions : ' + s.note : '');
+    const missing = [];
+    if (lines.length === 0) missing.push('au moins un service');
+    if (!s.arrival) missing.push('votre date d’arrivée');
+    if (!s.name.trim()) missing.push('votre nom');
+    if (s.phone.replace(/[^0-9]/g, '').length < 8) missing.push('votre numéro WhatsApp');
+    const pill = (on) => 'min-height: 44px; padding: 10px 18px; font-size: 14px; ' + (on ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CFC6BC; background: transparent; color: #1E1A1D');
+    return {
+      countries: [{ id: 'tg', label: 'Togo' }, { id: 'my', label: 'Malaisie' }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => this.setState({ country: c.id }) })),
+      arrival: s.arrival, setArrival: (e) => this.setState({ arrival: e.target.value }),
+      days: s.days, daysLess: () => this.setState({ days: Math.max(1, s.days - 1) }), daysMore: () => this.setState({ days: Math.min(90, s.days + 1) }),
+      pax: s.pax, paxLess: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxMore: () => this.setState({ pax: Math.min(20, s.pax + 1) }),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value }),
+      note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      svc, lines, empty: lines.length === 0, missing, valid: missing.length === 0, invalid: missing.length > 0,
+      summaryLine: (tg ? 'Togo' : 'Malaisie') + ' · ' + s.days + ' jours · ' + s.pax + ' personne' + (s.pax > 1 ? 's' : ''),
+      total: fmt(total) + ' €',
+      alt: tg ? '≈ ' + fmt(Math.round(total * 655.957 / 1000) * 1000) + ' FCFA' : 'Prix indicatif',
+      waHref: 'https://wa.me/32467842270?text=' + encodeURIComponent(msg),
+      mailHref: 'mailto:michelleleaticia7@gmail.com?subject=' + encodeURIComponent('Demande de devis My Link') + '&body=' + encodeURIComponent(msg)
+    };
+  }
+}
+</script>
+</body>
+</html>
