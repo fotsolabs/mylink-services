@@ -19,8 +19,12 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 @keyframes mlfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .mlinline{display:none}.mlmob{display:none}
 @container (max-width: 700px){.mldesk{display:none !important}.mlmob{display:block}.mlmobflex{display:flex}}
-.mlpills{scrollbar-width:none}.mlpills::-webkit-scrollbar{display:none}@container (max-width: 900px){.mlinline{display:block}.mlpanel{display:none}}
+@container (max-width: 900px){.mlinline{display:block}.mlpanel{display:none}}
 .mltab{transition:opacity .4s ease}.mltab:hover{opacity:.85 !important}
+@keyframes mlmarq{to{transform:translateX(-50%)}}
+.mltrack{animation:mlmarq 60s linear infinite}.mlrail:hover .mltrack{animation-play-state:paused}
+.mlcard img{transition:transform .7s ease}.mlcard:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion: reduce){.mltrack{animation:none}.mlrail{overflow-x:auto !important}}
 </style>
 <script src="runtime.js"></script>
 </head>
@@ -31,13 +35,13 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 <div style="font-family: Inter, sans-serif; color: #1E1A1D; background: #FAF7F2; width: 100%; container-type: inline-size">
 
 <!-- Héros téléphone -->
-<div class="mlmob" style="position: relative; background: #2A0631; color: #fff">
-  <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px">
-    <div style="display: flex; align-items: center; gap: 10px"><img src="img/logo_mark_light.png" alt="" style="height: 34px; width: auto; display: block"><span style="font-weight: 600; font-size: 12px; letter-spacing: 2px">MY LINK SERVICE</span></div>
-    <button onClick="{{toggleMenu}}" aria-label="Menu" style="width: 44px; height: 44px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
+<div class="mlmob" style="position: relative; background: #FAF7F2; color: #1E1A1D; overflow: hidden">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 16px clamp(18px, 2.5cqw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 20px">
+    <a href="#" style="display: flex; align-items: center; gap: 10px; color: #4A0B57"><img src="img/logo_mark.png" alt="" style="display: block; height: 32px; width: auto"><span style="font-weight: 600; font-size: 13px; letter-spacing: 2px">MY LINK SERVICE</span></a>
+    <button onClick="{{toggleMenu}}" aria-label="Menu" style="width: 44px; height: 44px; background: transparent; border: 1px solid #CFC6BC; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" style="display: block; margin: auto"><path d="{{menuIcon}}"/></svg></button>
   </div>
   <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
-    <div style="position: absolute; top: 72px; left: 12px; right: 12px; z-index: 4; background: #FAF7F2; color: #1E1A1D; padding: 8px 20px 20px; box-shadow: 0 20px 40px rgba(0,0,0,.35)">
+    <div style="position: absolute; top: 72px; left: 12px; right: 12px; z-index: 4; background: #fff; color: #1E1A1D; padding: 8px 20px 20px; box-shadow: 0 20px 40px rgba(42,6,49,.18)">
       <a href="#services" onClick="{{closeMenu}}" style="display: block; padding: 16px 0; border-bottom: 1px solid #E7E0D6; font-family: Fraunces, serif; font-size: 24px; color: #1E1A1D">Services</a>
       <a href="#methode" onClick="{{closeMenu}}" style="display: block; padding: 16px 0; border-bottom: 1px solid #E7E0D6; font-family: Fraunces, serif; font-size: 24px; color: #1E1A1D">Notre méthode</a>
       <a href="#faq" onClick="{{closeMenu}}" style="display: block; padding: 16px 0; border-bottom: 1px solid #E7E0D6; font-family: Fraunces, serif; font-size: 24px; color: #1E1A1D">Questions</a>
@@ -46,67 +50,70 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
       </div>
     </div>
   </sc-if>
-  <div style="position: relative; height: 640px; overflow: hidden">
-    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
-      <img src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
-    </sc-for>
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,6,49,.55) 0%, rgba(42,6,49,0) 22%, rgba(42,6,49,.2) 45%, rgba(42,6,49,.95) 78%, #2A0631 100%)"></div>
-    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 22px 26px; text-align: center">
-      <div style="font-size: 11px; letter-spacing: 3px; color: #FF8A8A">CONCIERGERIE · {{placeCaps}}</div>
-      <h1 style="font-weight: 300; font-size: 40px; line-height: 1.05; margin-top: 12px; color: #fff">Vous êtes loin.<br><em style="font-style: italic; color: #FF8A8A">Nous sommes sur place.</em></h1>
-      <p style="font-size: 15px; line-height: 1.55; margin-top: 14px; color: rgba(255,255,255,.86); min-height: 46px">{{heroDesc}}</p>
+
+  <div style="max-width: 860px; margin: 0 auto; padding: clamp(40px, 6cqw, 84px) 22px 0; text-align: center">
+    <div style="display: inline-block; background: #EFE2F2; color: #620174; font-size: 12px; font-weight: 500; letter-spacing: .4px; padding: 7px 14px">Conciergerie pour la diaspora · {{countryName}}</div>
+    <h1 style="font-weight: 300; font-size: clamp(40px, 7cqw, 78px); line-height: 1.04; letter-spacing: -1px; margin-top: 22px">Vous êtes loin.<br><em style="font-style: italic; color: #620174">Nous sommes sur place.</em></h1>
+    <p style="font-size: clamp(15px, 1.6cqw, 18px); line-height: 1.6; color: #4F474B; max-width: 540px; margin: 20px auto 0">Logement, chauffeur, personnel de maison, chantier, courses : notre équipe s’en charge {{place}} et vous envoie photos et compte rendu.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; margin-top: 30px">
+      <a href="devis.html" style="background: #E80101; color: #fff; padding: 16px 28px; font-weight: 600; font-size: 15px">Composer mon devis</a>
+      <a href="#services" style="color: #1E1A1D; font-size: 15px; border-bottom: 1px solid #1E1A1D; padding-bottom: 3px">Voir les services</a>
     </div>
   </div>
-  <div class="mlpills" style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 22px 18px">
-    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" style="{{t.pillStyle}}">{{t.label}}</button></sc-for>
-  </div>
-  <div style="padding: 0 22px 34px; display: flex; flex-direction: column; gap: 10px">
-    <a href="devis.html" style="display: block; text-align: center; background: #E80101; color: #fff; padding: 17px; font-weight: 600; font-size: 16px">Composer mon devis</a>
-    <a href="#services" style="display: block; text-align: center; border: 1px solid rgba(255,255,255,.5); color: #fff; padding: 15px; font-size: 15px">Découvrir nos services</a>
+
+  <div class="mlrail" style="margin-top: clamp(44px, 6cqw, 72px); padding-bottom: clamp(48px, 6cqw, 80px); overflow: hidden">
+    <div class="mltrack" style="display: flex; width: max-content">
+      <sc-for list="{{railCards}}" as="c" hint-placeholder-count="12">
+        <a class="mlcard" href="#services" onClick="{{c.pick}}" style="display: block; flex: none; width: clamp(170px, 19cqw, 250px); margin-right: 18px; color: #1E1A1D">
+          <span style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #E7E0D6"><img src="{{c.img}}" alt="" style="{{c.imgStyle}}"></span>
+          <span style="display: block; font-size: 14px; font-weight: 600; margin-top: 12px">{{c.tag}}</span>
+          <span style="display: block; font-size: 13px; color: #7A7175; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.short}}</span>
+        </a>
+      </sc-for>
+    </div>
   </div>
 </div>
-
-<!-- Héros (version D) -->
-<div class="mldesk" style="position: relative; overflow: hidden; background: #4A0B57; color: #F3E9F5">
-  <div class="mldesk" style="border-bottom: 1px solid rgba(243,233,245,.18)">
+<!-- Héros ordinateur -->
+<div class="mldesk" style="position: relative; overflow: hidden; background: #FAF7F2; color: #1E1A1D">
+  <div class="mldesk" style="border-bottom: 1px solid #E7E0D6">
     <div style="max-width: 1280px; margin: 0 auto; padding: 26px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-size: 13px; letter-spacing: 1.5px">
-      <div style="display: flex; align-items: center; gap: 12px"><img src="img/logo_mark_light.png" alt="" style="height: 46px; width: auto; display: block"><span style="font-weight: 600; font-size: 15px; letter-spacing: 2px">MY LINK SERVICE</span></div>
+      <div style="display: flex; align-items: center; gap: 12px"><img src="img/logo_mark.png" alt="" style="display: block; height: 42px; width: auto"><span style="font-weight: 600; font-size: 15px; letter-spacing: 2px; color: #4A0B57">MY LINK SERVICE</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-        <a href="#services" style="color: #F3E9F5">SERVICES</a>
-        <a href="#methode" style="color: #F3E9F5">MÉTHODE</a>
-        <div style="display: flex; border: 1px solid rgba(243,233,245,.4)">
+        <a href="#services" style="color: #1E1A1D">SERVICES</a>
+        <a href="#methode" style="color: #1E1A1D">MÉTHODE</a>
+        <div style="display: flex; border: 1px solid #CFC6BC">
           <sc-for list="{{countries}}" as="c" hint-placeholder-count="2">
             <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
           </sc-for>
         </div>
-        <a href="devis.html" style="color: #fff; background: #E80101; padding: 11px 20px">MON DEVIS</a>
+        <a href="devis.html" style="color: #620174; border: 1px solid #620174; padding: 10px 19px">MON DEVIS</a>
       </div>
     </div>
   </div>
   <div class="mldesk" style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5cqw, 72px) clamp(20px, 2.5cqw, 32px) 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
     <div style="flex: 1 1 320px; min-width: 0">
-      <div style="font-size: 12px; letter-spacing: 4px; color: #FF8A8A">CONCIERGERIE · {{placeCaps}}</div>
-      <h1 style="font-weight: 300; font-size: clamp(40px, 6.5cqw, 72px); line-height: 1.04; margin-top: 22px; letter-spacing: -1px; color: #FBF4FC">Vous êtes loin.<br><em style="font-style: italic; color: #FF8A8A">Nous sommes sur place.</em></h1>
+      <div style="font-size: 12px; letter-spacing: 4px; color: #620174">CONCIERGERIE · {{placeCaps}}</div>
+      <h1 style="font-weight: 300; font-size: clamp(40px, 6.5cqw, 72px); line-height: 1.04; margin-top: 22px; letter-spacing: -1px; color: #1E1A1D">Vous êtes loin.<br><em style="font-style: italic; color: #620174">Nous sommes sur place.</em></h1>
       <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; align-items: baseline">
-        <span style="font-size: 12px; letter-spacing: 3px; color: #FF8A8A; margin-right: 6px">POUR VOTRE</span>
+        <span style="font-size: 12px; letter-spacing: 3px; color: #8A827D; margin-right: 6px">POUR VOTRE</span>
         <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
-          <button class="mltab" onClick="{{t.pick}}" style="{{t.tabStyle}}">{{t.label}}<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(251,241,234,.18)"></span><sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #FF4B4B; transform-origin: left; animation: mlfill 5s linear forwards"></span></sc-if></button>
+          <button class="mltab" onClick="{{t.pick}}" style="{{t.tabStyle}}">{{t.label}}<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #E7E0D6"></span><sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #620174; transform-origin: left; animation: mlfill 5s linear forwards"></span></sc-if></button>
         </sc-for>
       </div>
-      <p style="font-size: 17px; line-height: 1.6; margin-top: 22px; max-width: 560px; min-height: 54px; color: rgba(243,233,245,.85)">{{heroDesc}}</p>
+      <p style="font-size: 17px; line-height: 1.6; margin-top: 22px; max-width: 560px; min-height: 54px; color: #4F474B">{{heroDesc}}</p>
       <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 26px; align-items: center">
         <a href="devis.html" style="background: #E80101; color: #fff; padding: 16px 28px; font-weight: 600; font-size: 15px">Composer mon devis</a>
-        <a href="#services" style="color: #F3E9F5; font-size: 15px; border-bottom: 1px solid rgba(243,233,245,.6); padding-bottom: 3px">Tous nos services →</a>
+        <a href="#services" style="color: #1E1A1D; font-size: 15px; border-bottom: 1px solid #1E1A1D; padding-bottom: 3px">Tous nos services →</a>
       </div>
     </div>
-    <div style="flex: 1 1 340px; max-width: 440px; height: clamp(380px, 45cqw, 560px); position: relative; overflow: hidden; background: #380842">
+    <div style="flex: 1 1 340px; max-width: 440px; height: clamp(380px, 45cqw, 560px); position: relative; overflow: hidden; background: #E7E0D6">
       <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
         <img src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
       </sc-for>
-      <div style="position: absolute; left: 0; bottom: 0; background: #4A0B57; padding: 14px 22px 0 0; font-size: 12px; letter-spacing: 2px; color: #DCC6E4">{{heroCaption}}</div>
+      <div style="position: absolute; left: 0; bottom: 0; background: #FAF7F2; padding: 14px 22px 0 0; font-size: 12px; letter-spacing: 2px; color: #7A7175">{{heroCaption}}</div>
     </div>
   </div>
-  <div class="mldesk" style="height: clamp(56px, 10.5cqw, 150px); overflow: hidden; padding-left: 28px; font-family: Fraunces, serif; font-weight: 300; font-size: clamp(64px, 12.5cqw, 180px); line-height: 1; white-space: nowrap; color: #5A156A; letter-spacing: -2px" aria-hidden="true">MY LINK SERVICE</div>
+  <div class="mldesk" style="height: clamp(56px, 10.5cqw, 150px); overflow: hidden; padding-left: 28px; font-family: Fraunces, serif; font-weight: 300; font-size: clamp(64px, 12.5cqw, 180px); line-height: 1; white-space: nowrap; color: #EFE2F2; letter-spacing: -2px" aria-hidden="true">MY LINK SERVICE</div>
 </div>
 
 <!-- Engagements -->
@@ -252,12 +259,12 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 </div>
 
 <!-- Simulateur -->
-<div id="devis" style="background: #1E1A1D; margin-top: clamp(64px, 9cqw, 120px)">
+<div id="devis" style="background: #2A0631; margin-top: clamp(64px, 9cqw, 120px)">
   <div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 9cqw, 120px) clamp(20px, 2.5cqw, 32px); display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
     <div style="flex: 1 1 380px; color: #fff">
       <div style="font-size: 12px; letter-spacing: 3px; color: #FF8A8A">DEVIS INDICATIF</div>
       <h2 style="font-size: clamp(30px, 4.5cqw, 44px); line-height: 1.12; margin-top: 14px; color: #fff">Estimez votre projet en une minute.</h2>
-      <p style="font-size: 16px; color: #BDB4AF; margin-top: 18px; line-height: 1.65">Choisissez vos services et la durée. Votre demande nous parvient ensuite sur WhatsApp, et un conseiller vous confirme le prix exact.</p>
+      <p style="font-size: 16px; color: rgba(243,233,245,.72); margin-top: 18px; line-height: 1.65">Choisissez vos services et la durée. Votre demande nous parvient ensuite sur WhatsApp, et un conseiller vous confirme le prix exact.</p>
     </div>
     <div style="flex: 1 1 460px; background: #FAF7F2; border-radius: 4px; padding: 40px">
       <h3 style="font-size: 24px">Votre séjour · {{countryName}}</h3>
@@ -327,12 +334,12 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { svcOpen: -1, country: 'tg', picked: ['appart', 'voiture', 'aero'], days: 10, open: 0 }; }
   componentDidMount() { this.startHero(); }
   componentWillUnmount() { clearInterval(this.ht); }
-  startHero() { clearInterval(this.ht); this.ht = setInterval(() => this.setState({ hi: ((this.state.hi || 0) + 1) % 5 }), 5000); }
+  startHero() { clearInterval(this.ht); this.ht = setInterval(() => { if (window.innerWidth > 700) this.setState({ hi: ((this.state.hi || 0) + 1) % 5 }); }, 5000); }
   renderVals() {
     const s = this.state;
     const tg = s.country === 'tg';
     const countries = [{ id: 'tg', label: 'Togo' }, { id: 'my', label: 'Malaisie' }].map((c) => ({ ...c,
-      style: 'border: none; padding: 8px 14px; font-size: 12px; letter-spacing: 1px; ' + (c.id === s.country ? 'background: #FBF4FC; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+      style: 'border: none; padding: 8px 14px; font-size: 12px; letter-spacing: 1px; ' + (c.id === s.country ? 'background: #1E1A1D; color: #fff' : 'background: transparent; color: #1E1A1D'),
       pick: () => this.setState({ country: c.id }) }));
     const OPTS = [
       { id: 'appart', label: 'Appartement meublé', unit: 40, perDay: true },
@@ -384,6 +391,7 @@ class Component extends DCLogic {
       ['Comment suis-je informé de l’avancement ?', 'Vous recevez des photos, des vidéos et un compte rendu, directement sur WhatsApp ou par e-mail.'],
       ['Dans quelles villes intervenez-vous ?', 'À Lomé et ses environs au Togo, et en Malaisie. Pour une autre ville, écrivez-nous.']
     ];
+    const sa = s.svcActive || 0;
     const HT = [
       ['logement', 'img/appart.jpg', '85% 80%', 'Des appartements meublés, prêts à votre arrivée, pour quelques nuits ou plusieurs mois.', 'APPARTEMENTS MEUBLÉS · LOMÉ'],
       ['chauffeur', 'img/voiture.jpg', '70% 20%', 'Un chauffeur vous attend à l’aéroport et vous accompagne pendant tout votre séjour.', 'VOITURE AVEC CHAUFFEUR'],
@@ -392,7 +400,6 @@ class Component extends DCLogic {
       ['quotidien', 'img/livraison.jpg', '50% 40%', 'Marché, pharmacie, cadeaux : nous achetons et livrons chez vos proches.', 'COURSES ET LIVRAISONS']
     ];
     const hi = s.hi || 0;
-    const sa = s.svcActive || 0;
     return {
       heroDesc: HT[hi][3],
       heroCaption: HT[hi][4],
@@ -400,10 +407,13 @@ class Component extends DCLogic {
         n: '0' + (k + 1), label, img,
         imgStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '; filter: saturate(.5) sepia(.12) contrast(1.05) brightness(.92); transition: opacity .8s ease; opacity: ' + (k === hi ? 1 : 0),
         active: k === hi,
-        tabStyle: 'position: relative; min-height: 44px; background: none; border: none; padding: 0 0 8px; font-family: Fraunces, serif; font-size: clamp(20px, 2.6cqw, 28px); font-weight: 300; color: #FBF4FC; font-style: ' + (k === hi ? 'italic' : 'normal') + '; opacity: ' + (k === hi ? 1 : .45),
-        pillStyle: 'flex: none; min-height: 44px; padding: 10px 18px; font-family: Fraunces, serif; font-size: 18px; font-weight: 300; ' + (k === hi ? 'background: #fff; color: #2A0631; border: 1px solid #fff; font-style: italic' : 'background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35)'),
+        tabStyle: 'position: relative; min-height: 44px; background: none; border: none; padding: 0 0 8px; font-family: Fraunces, serif; font-size: clamp(20px, 2.6cqw, 28px); font-weight: 300; color: #1E1A1D; font-style: ' + (k === hi ? 'italic' : 'normal') + '; opacity: ' + (k === hi ? 1 : .45),
         pick: () => { this.setState({ hi: k }); this.startHero(); }
       })),
+      railCards: [0, 1].flatMap(() => ROWS.map((r, k) => ({ ...r, k })).filter((r) => r.img)).map((r) => ({ ...r,
+        tag: { 'img/appart.jpg': 'Logement', 'img/voiture.jpg': 'Chauffeur', 'img/nounou.jpg': 'Personnel de maison', 'img/chantier.jpg': 'Chantier', 'img/livraison.jpg': 'Courses', 'img/cuisine.jpg': 'Préparation' }[r.img],
+        imgStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + (r.pos || '50% 30%') + '; filter: saturate(.5) sepia(.12) contrast(1.05) brightness(.95)',
+        pick: () => this.setState({ svcActive: r.k }) })),
       countries,
       countriesLight: [{ id: 'tg', label: 'Togo' }, { id: 'my', label: 'Malaisie' }].map((c) => ({ ...c, style: 'flex: 1; min-height: 44px; font-size: 14px; ' + (c.id === s.country ? 'background: #1E1A1D; color: #fff; border: 1px solid #1E1A1D' : 'background: transparent; color: #1E1A1D; border: 1px solid #CFC6BC'), pick: () => this.setState({ country: c.id, menuOpen: false }) })),
       menuOpen: !!s.menuOpen,
@@ -412,7 +422,6 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       countryName: tg ? 'Togo' : 'Malaisie',
       place: tg ? 'au Togo' : 'en Malaisie',
-      placeCaps: tg ? 'TOGO' : 'MALAISIE',
       values: [
         { n: '01', t: 'Une équipe sur place', d: 'Des agents sélectionnés et vérifiés, basés localement, qui connaissent le terrain.', icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' },
         { n: '02', t: 'Tout en images', d: 'Photos, vidéos et compte rendu après chaque mission, directement sur votre téléphone.', icon: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z' },
