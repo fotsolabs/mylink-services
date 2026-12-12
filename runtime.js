@@ -24,7 +24,8 @@
   const EVENTS = { onclick: 'click', onchange: 'input', onmouseenter: 'mouseenter', oninput: 'input' };
 
   function build(node, scope, out) {
-    if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope) ?? '')); return; }
+    /* Texte : on garde les espaces autour des {{…}} (sinon « Our services » devient « Ourservices »). */
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(node.nodeValue.replace(HOLE, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); }))); return; }
     if (node.nodeType !== 1) return;
     const tag = node.tagName.toLowerCase();
     if (tag === 'helmet') return;

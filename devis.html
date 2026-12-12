@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <title>My Link Service – Build your quote</title>
 <link rel="stylesheet" href="fonts.css">
+<script src="police.js"></script>
 <link rel="stylesheet" href="index.css">
 <script src="i18n.js"></script>
 <script src="runtime.js"></script>
@@ -28,7 +29,7 @@
 .devis-body{max-width:1280px;margin:0 auto;padding:0 clamp(20px,2.5cqw,32px) 120px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
 .devis-col{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:56px}
 .devis-step{border-bottom:1px solid #1E1A1D;padding-bottom:14px;font-size:32px}
-.devis-step em{font-style:italic;color:#E80101}
+.devis-step em{font-style:normal;color:#E80101}
 .devis-fields{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:26px}
 .devis-field-sm{flex:1 1 260px;min-width:0}
 .devis-field-full{flex:1 1 100%}
@@ -37,15 +38,15 @@
 .country-row{display:flex;gap:8px}
 .days-row{display:flex;align-items:center;gap:12px}
 .stepper-btn{width:44px;height:44px;border:1px solid #CCCCCC;background:transparent;font-size:18px}
-.stepper-val{font-family:Fraunces,serif;font-size:22px;min-width:90px;text-align:center}
-.stepper-val-sm{font-family:Fraunces,serif;font-size:22px;min-width:40px;text-align:center}
-.stepper-val-20{font-family:Fraunces,serif;font-size:20px;min-width:40px;text-align:center}
+.stepper-val{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:22px;min-width:90px;text-align:center}
+.stepper-val-sm{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:22px;min-width:40px;text-align:center}
+.stepper-val-20{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:20px;min-width:40px;text-align:center}
 .input-date{height:44px;border:1px solid #CCCCCC;background:#fff;padding:0 12px;font-size:15px}
 .input-text{width:100%;box-sizing:border-box;height:48px;border:1px solid #CCCCCC;background:#fff;padding:0 14px;font-size:15px}
 .input-area{width:100%;box-sizing:border-box;height:110px;border:1px solid #CCCCCC;background:#fff;padding:12px 14px;font-size:15px;resize:vertical}
 .svc-item{border-bottom:1px solid #E6E6E6;padding:22px 0}
 .svc-toggle{width:100%;min-height:44px;display:flex;gap:18px;align-items:center;background:none;border:none;padding:0;text-align:left;color:#1E1A1D}
-.svc-name{font-family:Fraunces,serif;font-size:24px}
+.svc-name{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:24px}
 .svc-sub{font-size:14px;color:#6B6460}
 .svc-total{font-size:15px;font-weight:500}
 .svc-detail{padding:20px 0 4px clamp(0px,3cqw,42px);display:flex;flex-direction:column;gap:18px}
@@ -65,7 +66,7 @@
 .summary-empty{font-size:14px;color:#8A827D;padding:8px 0}
 .summary-total{margin-top:12px;border-top:1px solid #1E1A1D;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end}
 .summary-total-label{font-size:13px;color:#6B6460}
-.summary-total-amt{font-family:Fraunces,serif;font-size:42px;line-height:1}
+.summary-total-amt{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:42px;line-height:1}
 .summary-alt{font-size:13px;color:#6B6460;text-align:right;margin-top:6px}
 .btn-wa{display:block;text-align:center;margin-top:26px;background:#E80101;color:#fff;padding:17px;font-weight:600;font-size:15px}
 .btn-mail-d{display:block;text-align:center;margin-top:10px;border:1px solid #1E1A1D;color:#1E1A1D;padding:15px;font-weight:500;font-size:15px}

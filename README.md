@@ -30,7 +30,8 @@ python3 -m http.server 8000
 ```
 index.html, devis.html   pages du site
 runtime.js               petit moteur qui remplit les pages (gabarit + données)
-fonts.css, fonts/        polices Fraunces (titres) et Inter (textes)
+fonts.css, fonts/        polices des titres (au choix) et Inter (textes)
+police.js                bouton temporaire pour comparer les polices des titres
 img/                     photos et logo
 robots.txt               empêche l'indexation par Google (maquette)
 ```
