@@ -1,5 +1,5 @@
 /* Base */
-:root{--ft:Montserrat,Arial,sans-serif;--fw:500;--fsa:0.42}
+:root{--ft:Poppins,Arial,sans-serif;--fw:500;--fwa:600;--fsa:0.42}
 h1 em,h2 em,h3 em{font-style:normal;color:#620174}
 body{margin:0;background:#FFFFFF}
 a{color:#620174;text-decoration:none}a:hover{color:#4D015D}
