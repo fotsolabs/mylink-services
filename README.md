@@ -2,6 +2,9 @@
 
 Maquette fonctionnelle du site de **My Link Service**, conciergerie pour la diaspora au Togo et en Malaisie.
 
+**Site en ligne :** [www.mylink-services.com](https://www.mylink-services.com)  
+**Adresse de secours (Cloudflare Workers) :** [mylink-services.fotsolabs.workers.dev](https://mylink-services.fotsolabs.workers.dev/)
+
 - `index.html` : page d'accueil
 - `devis.html` : devis détaillé (calcul en direct, envoi sur WhatsApp ou par e-mail)
 

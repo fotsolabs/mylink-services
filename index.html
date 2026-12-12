@@ -114,12 +114,12 @@
   <div class="engage-in">
     <div class="engage-item">
       <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 98c0-16 10-26 24-26s24 10 24 26" fill="#E3DCD5"/>
-        <circle cx="42" cy="52" r="13" fill="#FAF7F2"/>
+        <path d="M18 98c0-16 10-26 24-26s24 10 24 26" fill="#E4E4E4"/>
+        <circle cx="42" cy="52" r="13" fill="#FFFFFF"/>
         <path d="M58 98c0-14 9-23 21-23s21 9 21 23"/>
         <circle cx="79" cy="58" r="11"/>
         <path d="M100 12c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#E80101" stroke="#E80101"/>
-        <circle cx="100" cy="26" r="4.5" fill="#FAF7F2" stroke="#FAF7F2"/>
+        <circle cx="100" cy="26" r="4.5" fill="#FFFFFF" stroke="#FFFFFF"/>
         <path d="M12 98h106"/>
         <path d="M70 20l2 4M66 28l-3 1M26 24l1 3M20 30h3" stroke-width="1.2"/>
       </svg>
@@ -130,9 +130,9 @@
       <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <rect x="18" y="34" width="94" height="62" rx="6"/>
         <path d="M44 34l7-12h28l7 12"/>
-        <rect x="24" y="40" width="16" height="8" rx="2" fill="#E3DCD5"/>
-        <circle cx="65" cy="65" r="20" fill="#E3DCD5"/>
-        <circle cx="65" cy="65" r="12" fill="#FAF7F2"/>
+        <rect x="24" y="40" width="16" height="8" rx="2" fill="#E4E4E4"/>
+        <circle cx="65" cy="65" r="20" fill="#E4E4E4"/>
+        <circle cx="65" cy="65" r="12" fill="#FFFFFF"/>
         <circle cx="65" cy="65" r="5" fill="#1E1A1D"/>
         <circle cx="100" cy="44" r="3" fill="#E80101" stroke="#E80101"/>
         <path d="M104 14v8M100 18h8M116 26l4-4M22 18l3 4M14 24l4 1" stroke-width="1.2"/>
@@ -142,12 +142,12 @@
     </div>
     <div class="engage-item">
       <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M38 8h54v88l-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5z" fill="#FAF7F2"/>
-        <path d="M38 8h54v14H38z" fill="#E3DCD5"/>
+        <path d="M38 8h54v88l-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5z" fill="#FFFFFF"/>
+        <path d="M38 8h54v14H38z" fill="#E4E4E4"/>
         <path d="M48 34h34M48 44h24M48 54h30M48 64h18"/>
         <path d="M70 76h12" stroke-width="2.4"/>
         <circle cx="98" cy="74" r="13" fill="#E80101" stroke="#E80101"/>
-        <path d="M92 74l4 4 8-8" stroke="#FAF7F2" stroke-width="2"/>
+        <path d="M92 74l4 4 8-8" stroke="#FFFFFF" stroke-width="2"/>
         <path d="M22 30l4 2M20 40h5M108 20l3-3M112 28h4" stroke-width="1.2"/>
       </svg>
       <div class="engage-title">{{t.e3_t}}</div>
@@ -155,12 +155,12 @@
     </div>
     <div class="engage-item">
       <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="30" y="14" width="44" height="84" rx="8" fill="#FAF7F2"/>
+        <rect x="30" y="14" width="44" height="84" rx="8" fill="#FFFFFF"/>
         <path d="M30 26h44M30 84h44"/>
-        <rect x="30" y="26" width="44" height="58" fill="#E3DCD5"/>
+        <rect x="30" y="26" width="44" height="58" fill="#E4E4E4"/>
         <path d="M48 20h8M50 91h4"/>
         <path d="M66 40h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H86l-10 9v-9h-10a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="#E80101" stroke="#E80101"/>
-        <circle cx="76" cy="55" r="2.2" fill="#FAF7F2" stroke="#FAF7F2"/><circle cx="88" cy="55" r="2.2" fill="#FAF7F2" stroke="#FAF7F2"/><circle cx="100" cy="55" r="2.2" fill="#FAF7F2" stroke="#FAF7F2"/>
+        <circle cx="76" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/><circle cx="88" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/><circle cx="100" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/>
         <path d="M110 22l2 5M118 30l-4 1M18 40l4 2M16 50h4" stroke-width="1.2"/>
       </svg>
       <div class="engage-title">{{t.e4_t}}</div>
@@ -367,7 +367,7 @@ class Component extends DCLogic {
       const on = s.picked.includes(o.id);
       if (on) { const amt = o.perDay ? o.unit * s.days : o.unit; total += amt; lines.push({ label: t[o.key] + (o.perDay ? ' · ' + s.days + ' ' + t.days_unit + ' × ' + o.unit + ' €' : ''), amount: amt.toLocaleString('fr-FR') + ' €' }); }
       return { ...o, label: t[o.key],
-        style: (on ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CFC6BC; background: transparent; color: #1E1A1D'),
+        style: (on ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
         toggle: () => this.setState({ picked: on ? s.picked.filter((x) => x !== o.id) : [...s.picked, o.id] }) };
     });
     const fmt = (n) => n.toLocaleString('fr-FR');

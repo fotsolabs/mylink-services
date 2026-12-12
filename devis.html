@@ -12,7 +12,7 @@
 <script src="i18n.js"></script>
 <script src="runtime.js"></script>
 <style>
-.devis-page{font-family:Inter,sans-serif;color:#1E1A1D;background:#FAF7F2;width:100%;container-type:inline-size;min-height:100vh}
+.devis-page{font-family:Inter,sans-serif;color:#1E1A1D;background:#FFFFFF;width:100%;container-type:inline-size;min-height:100vh}
 .devis-header{background:#4A0B57;color:#F3E9F5}
 .devis-header-in{max-width:1280px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:1.5px}
 .devis-brand{display:flex;align-items:center;gap:12px;color:#F3E9F5}
@@ -36,14 +36,14 @@
 .field-label-tight{display:block;font-size:12px;letter-spacing:2px;color:#8A827D;margin-bottom:8px}
 .country-row{display:flex;gap:8px}
 .days-row{display:flex;align-items:center;gap:12px}
-.stepper-btn{width:44px;height:44px;border:1px solid #CFC6BC;background:transparent;font-size:18px}
+.stepper-btn{width:44px;height:44px;border:1px solid #CCCCCC;background:transparent;font-size:18px}
 .stepper-val{font-family:Fraunces,serif;font-size:22px;min-width:90px;text-align:center}
 .stepper-val-sm{font-family:Fraunces,serif;font-size:22px;min-width:40px;text-align:center}
 .stepper-val-20{font-family:Fraunces,serif;font-size:20px;min-width:40px;text-align:center}
-.input-date{height:44px;border:1px solid #CFC6BC;background:#fff;padding:0 12px;font-size:15px}
-.input-text{width:100%;box-sizing:border-box;height:48px;border:1px solid #CFC6BC;background:#fff;padding:0 14px;font-size:15px}
-.input-area{width:100%;box-sizing:border-box;height:110px;border:1px solid #CFC6BC;background:#fff;padding:12px 14px;font-size:15px;resize:vertical}
-.svc-item{border-bottom:1px solid #E7E0D6;padding:22px 0}
+.input-date{height:44px;border:1px solid #CCCCCC;background:#fff;padding:0 12px;font-size:15px}
+.input-text{width:100%;box-sizing:border-box;height:48px;border:1px solid #CCCCCC;background:#fff;padding:0 14px;font-size:15px}
+.input-area{width:100%;box-sizing:border-box;height:110px;border:1px solid #CCCCCC;background:#fff;padding:12px 14px;font-size:15px;resize:vertical}
+.svc-item{border-bottom:1px solid #E6E6E6;padding:22px 0}
 .svc-toggle{width:100%;min-height:44px;display:flex;gap:18px;align-items:center;background:none;border:none;padding:0;text-align:left;color:#1E1A1D}
 .svc-name{font-family:Fraunces,serif;font-size:24px}
 .svc-sub{font-size:14px;color:#6B6460}
@@ -55,10 +55,10 @@
 .choice-price{opacity:.7}
 .qty-row{display:flex;align-items:center;gap:12px}
 .qty-label{font-size:12px;letter-spacing:2px;color:#8A827D;min-width:120px}
-.summary{flex:1 1 340px;min-width:0;position:sticky;top:24px;background:#fff;border:1px solid #E7E0D6;padding:clamp(22px,3cqw,36px)}
+.summary{flex:1 1 340px;min-width:0;position:sticky;top:24px;background:#fff;border:1px solid #E6E6E6;padding:clamp(22px,3cqw,36px)}
 .summary-title{font-size:28px}
 .summary-line{font-size:13px;color:#6B6460;margin-top:6px}
-.summary-lines{margin-top:22px;border-top:1px solid #E7E0D6;padding-top:12px}
+.summary-lines{margin-top:22px;border-top:1px solid #E6E6E6;padding-top:12px}
 .summary-line-item{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0}
 .summary-line-item span:first-child{color:#3E3835}
 .summary-line-item span:last-child{white-space:nowrap}
@@ -69,7 +69,7 @@
 .summary-alt{font-size:13px;color:#6B6460;text-align:right;margin-top:6px}
 .btn-wa{display:block;text-align:center;margin-top:26px;background:#E80101;color:#fff;padding:17px;font-weight:600;font-size:15px}
 .btn-mail-d{display:block;text-align:center;margin-top:10px;border:1px solid #1E1A1D;color:#1E1A1D;padding:15px;font-weight:500;font-size:15px}
-.btn-wa-disabled{display:block;width:100%;margin-top:26px;background:#E7E0D6;color:#6B6460;border:none;padding:17px;font-weight:600;font-size:15px;cursor:not-allowed}
+.btn-wa-disabled{display:block;width:100%;margin-top:26px;background:#E6E6E6;color:#6B6460;border:none;padding:17px;font-weight:600;font-size:15px;cursor:not-allowed}
 .missing-box{margin-top:14px;border-left:2px solid #E80101;padding:4px 0 4px 12px;font-size:13px;color:#3E3835;line-height:1.6}
 .summary-note{font-size:12px;color:#6B6460;margin-top:18px;line-height:1.6}
 .devis-header-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
@@ -265,13 +265,13 @@ class Component extends DCLogic {
         name: t['ds_' + d.id + '_n'], sub: t['ds_' + d.id + '_s'], on, hasQty, qty,
         qtyLabel: t['ds_' + d.id + '_q'], choiceLabel: t['ds_' + d.id + '_c'],
         check: on ? '✓' : '',
-        box: 'width: 24px; height: 24px; flex: none; border: 1px solid ' + (on ? '#E80101' : '#B9AEA3') + '; background: ' + (on ? '#E80101' : 'transparent') + '; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center',
+        box: 'width: 24px; height: 24px; flex: none; border: 1px solid ' + (on ? '#E80101' : '#B5B5B5') + '; background: ' + (on ? '#E80101' : 'transparent') + '; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center',
         totalTxt: on ? fmt(sub) + ' €' : t.d_from + ' ' + fmt(d.choices[0][1]) + ' €',
         toggle: () => set('on', d.id, !on),
         less: () => set('qty', d.id, Math.max(1, qty - 1)),
         more: () => set('qty', d.id, Math.min(90, qty + 1)),
         choices: d.choices.map(([ckey, p], k) => ({ label: t[ckey], priceTxt: p + ' € ' + (d.unit ? t[d.unit] : ''),
-          style: (k === sel ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CFC6BC; background: transparent; color: #1E1A1D'),
+          style: (k === sel ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
           pick: () => set('sel', d.id, k) }))
       };
     });

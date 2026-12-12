@@ -9,7 +9,7 @@ Contact affiché : WhatsApp +228 72 23 39 69, mylinkservice77@gmail.com.
 Inspirer confiance dès le premier regard, montrer tous les services sans surcharger, et mener au devis. WhatsApp n'arrive qu'à la fin, une fois le devis complet.
 
 ## Identité visuelle
-- Couleurs issues du logo : violet `#620174` (fond foncé `#4A0B57`, très foncé `#2A0631`), rouge `#E80101` (boutons, accents), ivoire `#FAF7F2` (fond), encre `#1E1A1D` (texte).
+- Couleurs issues du logo : violet `#620174` (fond foncé `#4A0B57`, très foncé `#2A0631`), rouge `#E80101` (boutons, accents), blanc `#FFFFFF` (fond ; le beige ivoire a été abandonné à la demande de la cliente), encre `#1E1A1D` (texte).
 - Sur fond violet, accent texte en rouge clair `#FF8A8A`.
 - Typographie : Fraunces (titres, souvent en italique fin) et Inter (textes).
 - Style éditorial et sobre : beaucoup d'espace, peu de photos visibles à la fois, coins droits.
@@ -29,7 +29,7 @@ Inspirer confiance dès le premier regard, montrer tous les services sans surcha
 ## Points ouverts
 - Prix estimés à valider : voiture (50–100 €/jour), personnel de maison (15–20 €/jour), terrain (50–100 €).
 - Réponses de la FAQ à valider ; villes couvertes en Malaisie ; numéro +228 et adresse à Lomé.
-- Nom de domaine : mylinkservices.com est pris ; pistes libres à confirmer : mylinkconciergerie.com, mylinkconcierge.com, mylinkdiaspora.com.
+- Site en ligne : https://www.mylink-services.com (aussi https://mylink-services.fotsolabs.workers.dev/).
 
 ## Technique
 Fichiers statiques. Chaque page = gabarit dans `<template id="dc-tpl">` + script `text/x-dc` (classe `Component`, méthode `renderVals()`), rendu par `runtime.js`. Les pages s'adaptent à la largeur via `container-type: inline-size` et des requêtes `@container`.
