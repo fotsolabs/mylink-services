@@ -7,6 +7,8 @@ h1,h2,h3{font-family:var(--ft);font-size-adjust:var(--fsa);font-weight:var(--fw)
 h4{margin:0}p{margin:0}
 button{font-family:inherit;cursor:pointer}
 button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.6);outline-offset:4px}
+@keyframes mlgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mlstep{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes mlfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .mlinline{display:none}.mlmob{display:none}
 @container (max-width:700px){.mldesk{display:none !important}.mlmob{display:block}.mlmobflex{display:flex}}
@@ -141,6 +143,10 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .method-line{display:none}
 .method-step:not(:last-child)::after{content:'';position:absolute;z-index:1;left:43px;top:48px;bottom:-56px;width:2px;background:#620174}
 .method-step:nth-last-child(2)::after{background:linear-gradient(180deg,#620174,#E80101)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.method-step{view-timeline-name:--ml-step;animation:mlstep linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.method-step:not(:last-child)::after{transform-origin:top;animation:mlgrow linear both;animation-timeline:--ml-step;animation-range:cover 30% cover 55%}
+}}
 .method-step{position:relative;flex-direction:row;align-items:flex-start;text-align:left;gap:20px;padding:20px 16px}
 .step-num{flex:none;width:56px;height:56px}
 .step-body{align-items:flex-start}
@@ -161,6 +167,14 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .pack-price span{font-family:Inter,sans-serif;font-size:15px;color:#6B6460}
 .pack-missions{font-size:15px;color:#6B6460;margin-top:6px}
 .pack-link{display:inline-block;margin-top:22px;font-weight:500;font-size:15px}
+@container (max-width:700px){
+.packs-title{font-size:36px}
+.pack{padding:28px 0}
+.pack-name{font-size:13px}
+.pack-price{font-size:48px;margin-top:10px}
+.pack-missions{font-size:17px;margin-top:8px}
+.pack-link{font-size:16px;margin-top:18px}
+}
 
 /* Simulateur */
 .sim{background:#1E1A1D;margin-top:clamp(64px,9cqw,120px)}
