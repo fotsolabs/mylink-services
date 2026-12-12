@@ -3,7 +3,7 @@
 ## La cliente
 My Link Service est une conciergerie qui aide la diaspora (surtout togolaise) à faire réaliser des services au Togo et en Malaisie, que le client soit sur place ou à l'étranger : logement meublé, voiture avec chauffeur, personnel de maison, suivi de chantier, courses et livraisons, préparation de logement, accueil à l'aéroport, démarches administratives, terrains. Packs mensuels : Basic 150 €, Premium 250 €, VIP 400 €.
 
-Contact affiché : WhatsApp +32 467 84 22 70, michelleleaticia7@gmail.com.
+Contact affiché : WhatsApp +228 72 23 39 69, mylinkservice77@gmail.com.
 
 ## Objectif du site
 Inspirer confiance dès le premier regard, montrer tous les services sans surcharger, et mener au devis. WhatsApp n'arrive qu'à la fin, une fois le devis complet.
