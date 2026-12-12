@@ -12,7 +12,7 @@ Inspirer confiance dès le premier regard, montrer tous les services sans surcha
 - Couleurs issues du logo : violet `#620174` (fond foncé `#4A0B57`, très foncé `#2A0631`), rouge `#E80101` (boutons, accents), blanc `#FFFFFF` (fond ; le beige ivoire a été abandonné à la demande de la cliente), encre `#1E1A1D` (texte).
 - Sur fond violet, accent texte en rouge clair `#FF8A8A`.
 - Typographie : Poppins pour les titres (poids 500, 600 pour l'élément sélectionné, sans italique), Inter pour les textes. Fraunces a été abandonnée : la cliente ne l'aimait pas. Réglages dans `:root` de `index.css` (`--ft`, `--fw`, `--fwa`, `--fsa`).
-- Style éditorial et sobre : beaucoup d’espace, peu de photos visibles à la fois. Coins droits, sauf les boutons : très légèrement arrondis (3 px), à la demande de la cliente.
+- Style éditorial et sobre : beaucoup d'espace, peu de photos visibles à la fois, coins droits.
 
 ## Choix déjà faits (ne pas revenir dessus sans raison)
 - Pas de mur de photos : les images actuelles viennent des affiches et sont de qualité inégale. Une seule image visible à la fois, avec un traitement de couleur commun.
