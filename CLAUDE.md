@@ -11,7 +11,7 @@ Inspirer confiance dès le premier regard, montrer tous les services sans surcha
 ## Identité visuelle
 - Couleurs issues du logo : violet `#620174` (fond foncé `#4A0B57`, très foncé `#2A0631`), rouge `#E80101` (boutons, accents), blanc `#FFFFFF` (fond ; le beige ivoire a été abandonné à la demande de la cliente), encre `#1E1A1D` (texte).
 - Sur fond violet, accent texte en rouge clair `#FF8A8A`.
-- Typographie : textes en Inter. Titres : la cliente n'aime pas Fraunces ni les italiques ; Poppins retenue (par défaut) ; test en cours d'une police proche de celle du logo (Montserrat ou Open Sans en gras), testables avec le bouton « Police » de `police.js`. Une fois choisie, fixer les valeurs dans `:root` (`index.css`), retirer `police.js` et les polices inutiles.
+- Typographie : Poppins pour les titres (poids 500, 600 pour l'élément sélectionné, sans italique), Inter pour les textes. Fraunces a été abandonnée : la cliente ne l'aimait pas. Réglages dans `:root` de `index.css` (`--ft`, `--fw`, `--fwa`, `--fsa`).
 - Style éditorial et sobre : beaucoup d’espace, peu de photos visibles à la fois. Coins droits, sauf les boutons : très légèrement arrondis (3 px), à la demande de la cliente.
 
 ## Choix déjà faits (ne pas revenir dessus sans raison)
