@@ -33,3 +33,10 @@ Inspirer confiance dès le premier regard, montrer tous les services sans surcha
 
 ## Technique
 Fichiers statiques. Chaque page = gabarit dans `<template id="dc-tpl">` + script `text/x-dc` (classe `Component`, méthode `renderVals()`), rendu par `runtime.js`. Les pages s'adaptent à la largeur via `container-type: inline-size` et des requêtes `@container`.
+
+## Façon de travailler (demandée par l'équipe)
+- `git fetch` puis une branche par modification, créée depuis `main` à jour ; un commit à chaque changement.
+- Montrer le résultat en local. Ne jamais pousser ni fusionner sans accord explicite.
+- Après fusion : supprimer la branche (locale et GitHub), il ne doit rester que `main`.
+- Chaque version validée en ligne reçoit une étiquette `v1`, `v2`… pour pouvoir y revenir. Le travail abandonné est gardé en étiquette `archive-…`, pas en branche.
+- Mise en ligne : Cloudflare Workers Builds déploie `main` automatiquement (www.mylink-services.com). Détails dans le README.

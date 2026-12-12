@@ -19,11 +19,22 @@ python3 -m http.server 8000
 # puis ouvrez http://localhost:8000
 ```
 
-## Mettre en ligne avec GitHub Pages
+## Mise en ligne
 
-1. Poussez ce dépôt sur GitHub (dépôt **public** si le compte est gratuit).
-2. *Settings → Pages → Source : Deploy from a branch → `main` / `(root)` → Save*.
-3. Après une minute ou deux, le site est en ligne à l'adresse `https://<compte>.github.io/<dépôt>/`.
+Le site est déployé par **Cloudflare Workers Builds** : chaque push sur `main` est mis en ligne automatiquement en une à deux minutes. Le résultat de chaque construction est visible sur GitHub (coche à côté du commit) et dans Cloudflare (*Workers → mylink-services → Builds*).
+
+## Façon de travailler
+
+1. Partir de `main` à jour (`git pull`), puis créer une branche pour la modification.
+2. Faire un commit à chaque changement, et vérifier le résultat en local.
+3. Une fois validé : fusionner dans `main`, pousser, puis **supprimer la branche** (sur l'ordinateur et sur GitHub). Seule `main` reste.
+4. Quand la version en ligne est validée, poser une étiquette : `v1`, `v2`, `v3`…
+
+## Revenir en arrière
+
+- **En urgence :** dans Cloudflare, *Workers → mylink-services → Deployments*, revenir au déploiement précédent.
+- **Proprement :** annuler le commit fautif avec `git revert <commit>` puis pousser sur `main`, ou remettre le contenu d'une version étiquetée (`v1`, `v2`…). Cloudflare redéploie tout seul.
+- Étiquettes existantes : `v1` (Poppins, fond blanc, nouvelle section Méthode) ; `archive-refonte-heros` (ancien héros, abandonné, gardé pour mémoire).
 
 ## Organisation des fichiers
 
