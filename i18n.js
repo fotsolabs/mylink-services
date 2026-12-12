@@ -49,7 +49,7 @@ window.MLI18N = {
     svc_cta: 'Demander ce service',
 
     /* Méthode */
-    m_label: 'NOTRE MÉTHODE', m_t1: 'Vous êtes loin.', m_t2: 'Vous voyez tout.',
+    m_label: 'NOTRE MÉTHODE', m_t1: 'Vous êtes loin.', m_t2: 'Vous voyez tout.', m_step: 'ÉTAPE',
     st1_t: 'Vous nous confiez votre besoin', st1_d: 'Par le simulateur, WhatsApp ou e-mail, où que vous soyez.',
     st2_t: 'Nous validons ensemble', st2_d: 'Un conseiller confirme les détails et le prix exact.',
     st3_t: 'Notre équipe agit sur place', st3_d: 'La mission est réalisée par nos agents, avec rigueur.',
@@ -178,7 +178,7 @@ window.MLI18N = {
     svc_cta: 'Request this service',
 
     /* Méthode */
-    m_label: 'OUR METHOD', m_t1: 'You are far away.', m_t2: 'You see everything.',
+    m_label: 'OUR METHOD', m_t1: 'You are far away.', m_t2: 'You see everything.', m_step: 'STEP',
     st1_t: 'You entrust us with your needs', st1_d: 'Via the estimator, WhatsApp or email, wherever you are.',
     st2_t: 'We confirm together', st2_d: 'An advisor confirms the details and the exact price.',
     st3_t: 'Our team acts on the ground', st3_d: 'The mission is carried out by our agents, thoroughly.',
