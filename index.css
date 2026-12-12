@@ -187,3 +187,9 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .footer-tag{margin-top:10px}
 .footer-h{color:#1E1A1D;font-weight:600}
 .footer-copy{max-width:1200px;margin:0 auto;padding:0 32px 32px;font-size:13px;color:#8A827D}
+
+/* Boutons : coins très légèrement arrondis, partout (accueil et devis) */
+.btn-menu,.btn-nav-cta,.btn-primary-m,.btn-ghost-m,.btn-primary-d,.btn-svc,.btn-svc-panel,.btn-sim,
+.btn-primary-cta,.btn-mail,.btn-wa,.btn-mail-d,.btn-wa-disabled,
+.hero-pill,.opt-btn,.day-btn,.stepper-btn,.choice-btn,.ios-opt{border-radius:3px}
+.ios-switch{border-radius:4px}
