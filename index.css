@@ -26,7 +26,7 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .hero-m-logo{display:flex;align-items:center;gap:10px}
 .hero-m-logo img{height:34px;width:auto;display:block}
 .hero-m-name{font-weight:600;font-size:12px;letter-spacing:2px}
-.btn-menu{width:44px;height:44px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+.btn-menu{width:44px;height:44px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
 .hero-m-menu{position:absolute;top:72px;left:12px;right:12px;z-index:4;background:#FFFFFF;color:#1E1A1D;padding:8px 20px 20px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .hero-m-link{display:block;padding:16px 0;border-bottom:1px solid #E6E6E6;font-family:var(--ft);font-size-adjust:var(--fsa);font-size:24px;color:#1E1A1D}
 .hero-m-links{display:flex;gap:8px;margin-top:18px}
@@ -69,7 +69,7 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .tab-fill{position:absolute;left:0;right:0;bottom:0;height:2px;background:#FF4B4B;transform-origin:left;animation:mlfill 5s linear forwards}
 .hero-d-desc{font-size:17px;line-height:1.6;margin-top:22px;max-width:560px;min-height:54px;color:rgba(243,233,245,.85)}
 .hero-d-actions{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px;align-items:center}
-.btn-primary-d{background:#E80101;color:#fff;padding:16px 28px;font-weight:600;font-size:15px}
+.btn-primary-d{border-radius:8px; background:#E80101;color:#fff;padding:16px 28px;font-weight:600;font-size:15px}
 .hero-d-more{color:#F3E9F5;font-size:15px;border-bottom:1px solid rgba(243,233,245,.6);padding-bottom:3px}
 .hero-d-visual{flex:1 1 340px;max-width:440px;height:clamp(380px,45cqw,560px);position:relative;overflow:hidden;background:#380842}
 .hero-d-caption{position:absolute;left:0;bottom:0;background:#4A0B57;padding:14px 22px 0 0;font-size:12px;letter-spacing:2px;color:#DCC6E4}
@@ -107,13 +107,13 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .svc-inline{padding:18px 0 28px;border-bottom:1px solid #E6E6E6}
 .svc-inline-tag{font-size:12px;letter-spacing:2px;color:#620174;margin-top:14px}
 .svc-inline-d{font-size:16px;line-height:1.65;color:#3E3835;margin-top:8px}
-.btn-svc{display:inline-block;margin-top:16px;background:#E80101;color:#fff;padding:14px 22px;font-weight:600;font-size:14px}
+.btn-svc{border-radius:8px;display:inline-block;margin-top:16px;background:#E80101;color:#fff;padding:14px 22px;font-weight:600;font-size:14px}
 .svc-panel{flex:1 1 480px;min-width:0;padding-top:16px}
 .svc-visual{position:relative;height:clamp(300px,36cqw,460px);overflow:hidden;background:#4A0B57}
 .svc-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center;font-family:var(--ft);font-size-adjust:var(--fsa);font-style:normal;font-weight:var(--fw);font-size:clamp(32px,4.8cqw,48px);color:#FBF4FC;line-height:1.1}
 .svc-panel-caption{position:absolute;left:0;bottom:0;background:#FFFFFF;padding:14px 22px 0 0;font-size:12px;letter-spacing:2px;color:#620174}
 .svc-panel-d{font-size:17px;line-height:1.7;color:#3E3835;margin-top:24px;min-height:58px}
-.btn-svc-panel{display:inline-block;margin-top:20px;background:#E80101;color:#FFFFFF;padding:15px 26px;font-weight:600;font-size:14px}
+.btn-svc-panel{border-radius:8px; display:inline-block;margin-top:20px;background:#E80101;color:#FFFFFF;padding:15px 26px;font-weight:600;font-size:14px}
 
 /* Méthode */
 .method{margin-top:clamp(64px,9cqw,120px);background:#fff}
@@ -197,7 +197,7 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .sim-est-label{font-size:13px;color:#6B6460}
 .sim-total-amt{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:clamp(26px,4cqw,40px)}
 .sim-alt{text-align:right;font-size:13px;color:#6B6460}
-.btn-sim{display:block;text-align:center;margin-top:22px;background:#E80101;color:#fff;padding:17px;font-weight:600;font-size:15px}
+.btn-sim{border-radius:8px; display:block;text-align:center;margin-top:22px;background:#E80101;color:#fff;padding:17px;font-weight:600;font-size:15px}
 
 /* FAQ */
 .faq{max-width:860px;margin:0 auto;padding:clamp(64px,9cqw,120px) clamp(20px,2.5cqw,32px) 0}
@@ -213,8 +213,8 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .cta-title{font-size:clamp(34px,5cqw,52px);line-height:1.1}
 .cta-sub{font-size:17px;color:#6B6460;margin-top:16px}
 .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
-.btn-primary-cta{background:#E80101;color:#fff;padding:17px 30px;font-weight:600;font-size:15px}
-.btn-mail{border:1px solid #1E1A1D;color:#1E1A1D;padding:17px 30px;border-radius:4px;font-weight:500;font-size:15px}
+.btn-primary-cta{border-radius:8px;background:#E80101;color:#fff;padding:17px 30px;font-weight:600;font-size:15px}
+.btn-mail{border-radius:8px; border:1px solid #1E1A1D;color:#1E1A1D;padding:17px 30px;border-radius:4px;font-weight:500;font-size:15px}
 
 /* Pied de page */
 .footer{border-top:1px solid #E6E6E6}
