@@ -1,5 +1,18 @@
 // Two independent page versions. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
+  const themeButton = document.createElement('button');
+  themeButton.type = 'button';
+  themeButton.className = 'theme-switch';
+  themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  document.body.append(themeButton);
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('ml-theme', theme);
+    themeButton.textContent = theme === 'dark' ? '☼ Light mode' : '◐ Dark mode';
+    themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  setTheme(localStorage.getItem('ml-theme') === 'dark' ? 'dark' : 'light');
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
   const sections = quote

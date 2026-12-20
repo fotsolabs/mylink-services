@@ -86,3 +86,50 @@
   .page,.devis-page{--glass:white}
   .sim .sim-box{background:white}
 }
+
+html[data-theme="dark"] body{background:#100c13;color:#f5eff7}
+html[data-theme="dark"] .page,html[data-theme="dark"] .devis-page{color:#f5eff7;background-color:#17121b;background-image:radial-gradient(ellipse 62% 35% at 0 36%,#4a245a70,transparent),radial-gradient(ellipse 60% 34% at 100% 65%,#53233365,transparent),radial-gradient(ellipse 64% 24% at 60% 76%,#36224870,transparent);--glass:linear-gradient(130deg,#2a222ecc,#211a25cc);--rim:1px solid #ffffff20;--shadow:0 14px 46px #0007,0 2px 6px #0005,inset 0 1px 1px #ffffff12}
+html[data-theme="dark"] :is(.page,.devis-page) *{color:#f5eff7}
+html[data-theme="dark"] :is(.engage,.engage-in,.engage-item,.services-grid,.method-steps,.pack,.faq-list,.faq-item,.fleet-grid article,.sim-box,.intro,.summary,.devis-col>div){color:#f5eff7}
+html[data-theme="dark"] .engage{background:linear-gradient(180deg,#1b1520,#17121b)}
+html[data-theme="dark"] .engage-item{background:#261d2b;border-color:#51345b}
+html[data-theme="dark"] .engage-item svg{background:#382641}
+html[data-theme="dark"] :is(.engage-desc,.intro-p,.svc-panel-d,.svc-inline-d,.summary-line,.summary-total-label,.summary-alt,.devis-intro,.svc-sub,.sim-label-dim,.choice-label,.qty-label){color:#c4b8c9}
+html[data-theme="dark"] :is(.svc-row,.svc-toggle,.svc-name,.summary-line-item span:first-child,.btn-mail-d){color:#f5eff7}
+html[data-theme="dark"] :is(.svc-row,.svc-item,.faq-item,.summary-lines,.summary-total){border-color:#ffffff24}
+html[data-theme="dark"] :is(.devis-warn,.missing-box){background:#38242b;color:#f3dfe4}
+html[data-theme="dark"] :is(.devis-warn strong,.devis-step){color:#f5eff7}
+html[data-theme="dark"] :is(.input-text,.input-date,.input-area){background:#211a25;color:#f5eff7;border-color:#ffffff35}
+html[data-theme="dark"] .summary{background:#211a25;border-color:#ffffff25}
+html[data-theme="dark"] .sim .sim-box{background:linear-gradient(135deg,#2a222e,#211a25);border-color:#ffffff28}
+html[data-theme="dark"] :is(.sim-lines,.sim-total){border-color:#ffffff30}
+html[data-theme="dark"] :is(.sim-line,.sim-est-label,.sim-alt){color:#c4b8c9}
+html[data-theme="dark"] .sim-box .opt-btn[style*="transparent"]{color:#f5eff7!important;background:#382d40!important;border-color:#796583!important}
+html[data-theme="dark"] .sim-box .opt-btn[style*="transparent"]:hover{background:#4a3854!important}
+html[data-theme="dark"] .footer{background:#17121bcc}
+html[data-theme="dark"] .theme-switch{background:#f3e9f5;color:#35103c;border-color:#ffffff70}
+html[data-theme="dark"] .step-num{box-shadow:0 0 0 8px #17121b}
+html[data-theme="dark"] .method-line{opacity:.65}
+html[data-theme="dark"] :is(.story h1 em,.intro-text em,h1 em,h2 em,h3 em,.devis-step em,.engage-item:before,.devis-label,.method-label,.step-k,.pack-name,.pack-price,.svc-panel-caption){color:#e6a5f2}
+html[data-theme="dark"] :is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.btn-wa,.btn-wa-disabled){color:#fff}
+
+/* Engagement cards refresh */
+.engage{background:linear-gradient(180deg,#fff 0%,#fbf6fc 100%)}
+.engage-in{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:clamp(42px,5cqw,72px);padding-bottom:clamp(42px,5cqw,68px);text-align:left;box-shadow:0 -16px 38px #6201742b,0 14px 36px #62017418}
+.engage-item{position:relative;min-width:0;flex:unset;align-items:flex-start;padding:26px 24px 24px;border:1px solid #eadced;border-radius:22px;background:#fff;box-shadow:0 10px 28px #62017418;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.engage-item:hover{transform:translateY(-5px);border-color:#cda8d5;box-shadow:0 18px 38px #42155218}
+.engage-item:before{content:attr(data-index);position:absolute;top:18px;right:18px;color:#620174;font-size:11px;font-weight:600;letter-spacing:2px}
+.engage-item svg{width:82px;height:70px;padding:10px;box-sizing:border-box;border-radius:16px;background:#f7edf9}
+.engage-item:nth-child(2) svg,.engage-item:nth-child(4) svg{background:#fff0ef}
+.engage-item:nth-child(3) svg{background:#f1ebfb}
+.engage-title{font-size:20px;line-height:1.2;margin-top:22px}
+.engage-desc{font-size:14px;line-height:1.55;margin-top:9px}
+@container(max-width:900px){
+  .engage-in{grid-template-columns:repeat(2,1fr)}
+}
+@container(max-width:700px){
+  .engage-in{grid-template-columns:1fr 1fr;gap:10px;padding:24px 12px}
+  .engage-item{padding:18px 14px;border-radius:17px}
+  .engage-item:before{top:13px;right:13px;font-size:9px}
+  .engage-item svg{width:64px;height:56px;padding:8px;border-radius:12px}
+}

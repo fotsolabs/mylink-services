@@ -4,6 +4,9 @@
 @media(max-width:700px){.version-switch{padding:10px 3px;gap:6px;font-size:10px}.version-switch svg{width:15px}}
 @media print{.version-switch{display:none}}
 .version-switch.on-original{padding-inline:5px}
+.theme-switch{position:fixed;z-index:100;right:18px;bottom:18px;padding:11px 16px;border:1px solid #ffffff9c;border-radius:999px;color:#fff;background:#4b0a57;box-shadow:0 7px 24px #21052845;font:600 13px Inter,sans-serif;cursor:pointer}
+.theme-switch:focus-visible{outline:2px solid #eaa8ff;outline-offset:3px}
+@media(max-width:700px){.theme-switch{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
 @media(max-width:1050px){
   .version-switch.on-original{padding-inline:2px;font-size:10px}
   .version-switch.on-original svg{width:13px}
