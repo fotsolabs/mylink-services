@@ -42,7 +42,7 @@ window.MLI18N = {
     e1_t: 'Une équipe sur place', e1_d: 'Des agents vérifiés, à Lomé.',
     e2_t: 'Tout en images', e2_d: 'Photos et vidéos après chaque mission.',
     e3_t: 'Prix annoncés', e3_d: 'Un devis clair, sans frais cachés.',
-    e4_t: 'Un seul interlocuteur', e4_d: 'Joignable sur WhatsApp et par e-mail.',
+    e4_t: 'Un seul interlocuteur', e4_d: 'Joignable sur WhatsApp et par e⁠-⁠mail.',
 
     /* Intro */
     in_label: 'QUI SOMMES-NOUS',
