@@ -123,11 +123,6 @@
 /* Options d'un service */
 .choice-btn:not(.fleet-choice){border:1px solid #B9A9BE;background:#fff;color:#1E1A1D}
 .choice-btn:not(.fleet-choice)[aria-pressed=true]{border-color:#4A0B57;background:#4A0B57;color:#fff}
-/* Bouton clair / sombre */
-.nv-theme{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#f3e9f524;color:#fff;display:flex;align-items:center;justify-content:center}
-.nv-theme:hover{background:#f3e9f545}
-@container(max-width:700px){.devis-header-in,.devis-header-actions{gap:10px}.devis-back{font-size:14px}.devis-header-in .ios-opt{padding-inline:10px}}
-@container(max-width:350px){.devis-brand img{height:34px}.devis-back{max-width:5.2em;line-height:1.3}}
 /* Mode sombre */
 [data-theme=dark]{color-scheme:dark}
 [data-theme=dark] .devis-page{--d1:#241729;--d2:#34213C;--dt:#F5EFF7;--mut:#C9BDCE;--line:#ffffff26;--lift:0 18px 44px #0006;background:#150C18;color:var(--dt)}

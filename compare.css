@@ -15,3 +15,16 @@
 .theme-switch:focus-visible{outline:2px solid #eaa8ff;outline-offset:3px}
 @media(max-width:700px){.theme-switch{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
 @media(max-width:700px){body:has(.version-bar:not(.on-quote)) .theme-switch{bottom:68px}}
+/* Nouvelle version : même bouton. Il devient rond là où il couvrirait « Composer mon devis » (téléphone) ou le total (devis) */
+[data-theme=dark] .theme-switch{background:#f3e9f5;color:#35103c;border-color:#ffffff70}
+body:has(.tiles) .theme-switch{box-sizing:border-box;width:48px;height:48px;padding:0;font-size:20px;line-height:1;right:5px}
+body:has(.tiles) .theme-switch span{display:none}
+/* Devis sur téléphone et tablette : au-dessus de la barre du total */
+@media(max-width:1000px){body:has(.tiles) .theme-switch{bottom:86px}}
+@media(min-width:701px){body:has(.dh) .theme-switch{bottom:12px}}
+@media(max-width:700px){
+  body:has(.dh):has(.version-bar) .theme-switch{box-sizing:border-box;width:48px;height:48px;padding:0;font-size:20px;line-height:1;bottom:12px;right:max(6px,calc(50% - 176px))}
+  body:has(.dh) .theme-switch span{display:none}
+  body:has(.dh) .version-bar{left:calc(50% - 27px)}
+}
+@media(max-width:360px){body:has(.dh) .version-bar button{padding:0 7px;font-size:13px}}

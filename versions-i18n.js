@@ -1,7 +1,6 @@
 /* Textes de la nouvelle version (new-version.html et new-devis.html). Ils remplacent ceux de i18n.js sur ces deux pages seulement.
    Les noms de services, les options et le message WhatsApp restent dans i18n.js. */
 Object.assign(MLI18N.fr, {
-  theme_dark: 'Passer en mode sombre', theme_light: 'Passer en mode clair',
   g_arrive: 'Préparer mon séjour', g_proches: 'Aider mes proches', g_projet: 'Suivre mon projet',
   b_intro: 'Un logement, un chauffeur, de l’aide pour vos parents, un œil sur votre chantier : une seule équipe.',
   e2_t: 'Des preuves en images',
@@ -34,7 +33,6 @@ Object.assign(MLI18N.fr, {
   d_none: 'Choisissez un service pour voir le prix.'
 });
 Object.assign(MLI18N.en, {
-  theme_dark: 'Switch to dark mode', theme_light: 'Switch to light mode',
   g_arrive: 'Plan my stay', g_proches: 'Help my family', g_projet: 'Manage my project',
   b_intro: 'A place to stay, a driver, help for your parents, an eye on your building site: one single team.',
   e2_t: 'Proof in pictures',

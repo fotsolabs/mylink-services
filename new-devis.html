@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="index.css">
 <script src="i18n.js" defer></script>
 <script src="versions-i18n.js" defer></script>
-<script src="theme.js" defer></script>
 <script src="fleet.js" defer></script>
 <script src="runtime.js" defer></script>
 <link rel="stylesheet" href="new-devis.css">
@@ -35,7 +34,6 @@
     <a href="{{homeUrl}}" aria-label="My Link Services" class="devis-brand"><img src="img/logo_mark_light.png" alt=""><span>MY LINK SERVICES</span></a>
     <div class="devis-header-actions">
       <div class="ios-switch"><sc-for list="{{langBtns}}" as="l"><button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for></div>
-      <button class="nv-theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{themeIcon}}"/></svg></button>
       <a href="{{homeUrl}}" class="devis-back">{{l.back}}</a>
     </div>
   </div>
@@ -218,8 +216,6 @@ class Component extends DCLogic {
     return {
       t, bg: photo('apartment'), agent: 'img/cut/' + (tg ? 'tg' : 'my') + '-construction.webp', chosen: svc.filter((v) => v.on),
       l: { back: soft(t.nav_back), pays: soft(t.d_pays), arrivee: soft(t.d_arrivee), duree: soft(t.d_duree), personnes: soft(t.d_personnes), nom: soft(t.d_nom), wa: soft(t.d_wa), note: soft(t.d_note) },
-      themeLabel: mlTheme.dark() ? t.theme_light : t.theme_dark, themeIcon: mlTheme.icon(),
-      toggleTheme: () => { mlTheme.toggle(); this.forceUpdate(); },
       daysTxt: s.days + ' ' + t.days_unit,
       homeUrl: tg ? 'new-version.html' : 'new-version.html?country=my',
       countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => { mlSaveCountry(c.id); this.setState({ country: c.id, vehicle: null }); } })),

@@ -100,7 +100,7 @@
 .dh h1 span{display:block;white-space:nowrap}
 .dh h1 .w{white-space:normal}
 .dh-txt{position:absolute;left:var(--g);bottom:calc(60px + clamp(44px,8svh,84px));max-width:26em;font-size:19px;line-height:1.5}
-.dh-cta{position:absolute;right:max(5cqw,var(--g));bottom:calc(60px + clamp(36px,7svh,76px));width:200px;height:200px;border-radius:50%;background:#E80101;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.2 Poppins,sans-serif;padding:0 34px;box-sizing:border-box;box-shadow:0 24px 50px #1a032080;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dh-cta{position:absolute;right:max(5cqw,var(--g));bottom:calc(60px + clamp(62px,7svh,76px));width:200px;height:200px;border-radius:50%;background:#E80101;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.2 Poppins,sans-serif;padding:0 34px;box-sizing:border-box;box-shadow:0 24px 50px #1a032080;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
 .dh-cta:hover{color:#fff;background:#C80000;transform:scale(1.06)}
 @keyframes d-rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
 @keyframes d-zoom{from{scale:1.09}to{scale:1}}
@@ -191,12 +191,6 @@
 /* Choix du simulateur */
 .page .opt-btn{border:1px solid #CCC;background:none;color:#1E1A1D}
 .page .opt-btn[aria-pressed=true]{border-color:#1E1A1D;background:#1E1A1D;color:#fff}
-/* Bouton clair / sombre */
-.nv-theme{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#f3e9f524;color:inherit;display:flex;align-items:center;justify-content:center}
-.nv-theme:hover{background:#f3e9f545}
-.dh .v-links{margin-left:auto}
-@container(max-width:900px){.nv-theme{margin-left:auto}.dh .v-nav{gap:10px}}
-@container(max-width:400px){.dh .v-brand{font-size:12px;letter-spacing:.4px;gap:8px}}
 /* Mode sombre : fond presque noir teinté de violet, blocs un ton plus clair */
 [data-theme=dark]{color-scheme:dark}
 [data-theme=dark] .page{--d0:#150C18;--d1:#241729;--d2:#34213C;--dt:#F5EFF7;--dm:#C9BDCE;--da:#E6A5F2;background:var(--d0);color:var(--dt)}

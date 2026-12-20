@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="index.css">
 <script src="i18n.js" defer></script>
 <script src="versions-i18n.js" defer></script>
-<script src="theme.js" defer></script>
 <script src="fleet.js" defer></script>
 <script src="runtime.js" defer></script>
 <link rel="stylesheet" href="versions.css">
@@ -43,7 +42,6 @@
       <div class="ios-switch"><sc-for list="{{countries}}" as="c"><button class="ios-opt" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
       <div class="ios-switch"><sc-for list="{{langBtns}}" as="l"><button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for></div>
     </nav>
-    <button class="nv-theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{themeIcon}}"/></svg></button>
     <button class="v-menu-btn" onClick="{{toggleMenu}}" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
   <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
     <div class="hero-m-menu">
@@ -383,8 +381,6 @@ class Component extends DCLogic {
       pick: () => this.setLang(c.id) }));
     return {
       t,
-      themeLabel: mlTheme.dark() ? t.theme_light : t.theme_dark, themeIcon: mlTheme.icon(),
-      toggleTheme: () => { mlTheme.toggle(); this.forceUpdate(); },
       quoteUrl: tg ? 'new-devis.html' : 'new-devis.html?country=my',
       scene: photo('arrival'), cutScene: cutout('scene'), simBg: photo('apartment'),
       worlds: WORLDS.map(([key, who, from, to], i) => ({ t: t[key], id: 'w-' + i, href: '#w-' + i, cls: 'world w-' + i, cut: cutout(who),

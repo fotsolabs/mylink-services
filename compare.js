@@ -4,12 +4,11 @@ window.addEventListener('DOMContentLoaded', () => {
   themeButton.type = 'button';
   themeButton.className = 'theme-switch';
   themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  // La nouvelle version a son propre bouton dans l'en-tête
-  if (!document.querySelector('link[href^="new-"]')) document.body.append(themeButton);
+  document.body.append(themeButton);
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('ml-theme', theme);
-    themeButton.textContent = theme === 'dark' ? '☼ Light mode' : '◐ Dark mode';
+    themeButton.innerHTML = theme === 'dark' ? '☼<span> Light mode</span>' : '◐<span> Dark mode</span>';
     themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
   }
