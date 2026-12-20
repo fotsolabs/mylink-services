@@ -1,4 +1,4 @@
-// Two independent page versions. Only pass a section and destination, never form data.
+// Comparateur (essais) : quatre accueils, deux devis. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
@@ -11,6 +11,24 @@ window.addEventListener('DOMContentLoaded', () => {
   if (/^[0-9]$/.test(section) && sections[section]) {
     document.fonts.ready.then(() => sectionAt(section)?.scrollIntoView({ block: 'start' }));
   }
+  const base = original ? '../' : '';
+  const go = path => {
+    const dest = new URL(path, location.href);
+    if (window.__dc.state.country === 'my') dest.searchParams.set('country', 'my');
+    if (scrollY > 40) {
+      // Dernière section commencée dans le premier tiers de l'écran (les marges entre sections comptent aussi)
+      const i = sections.findLastIndex((_, n) => sectionAt(n)?.getBoundingClientRect().top <= innerHeight / 3);
+      if (i >= 0) dest.searchParams.set('compare', i);
+    }
+    location.assign(dest);
+  };
+  if (!quote) return versionBar(base, original, go);
+  // Retour du devis vers la version d'accueil que l'on regardait
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="index.html"]');
+    const home = sessionStorage.getItem('ml-home');
+    if (link && home && !original) link.setAttribute('href', link.getAttribute('href').replace('index.html', home));
+  }, true);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = original ? 'version-switch on-original' : 'version-switch';
@@ -24,18 +42,35 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   label();
   new MutationObserver(label).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-  button.onclick = () => {
-    const dest = new URL((original ? '../' : 'original/') + (quote ? 'devis.html' : 'index.html'), location.href);
-    if (window.__dc.state.country === 'my') dest.searchParams.set('country', 'my');
-    if (scrollY > 40) {
-      const i = sections.findIndex((_, n) => {
-        const box = sectionAt(n)?.getBoundingClientRect();
-        return box && box.top <= innerHeight / 2 && box.bottom >= innerHeight / 2;
-      });
-      if (i >= 0) dest.searchParams.set('compare', i);
-      else if (document.querySelector('#fleet')?.getBoundingClientRect().top < innerHeight / 2 && sectionAt(3).getBoundingClientRect().top > innerHeight / 2) dest.searchParams.set('compare', 2);
-    }
-    location.assign(dest);
-  };
+  button.onclick = () => go((original ? '../' : 'original/') + 'devis.html');
   document.body.append(button);
 });
+
+function versionBar(base, original, go) {
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const current = original ? 'original/index.html' : file.endsWith('.html') ? file : file + '.html';
+  if (!original) sessionStorage.setItem('ml-home', current);
+  const bar = document.createElement('nav');
+  bar.className = 'version-bar';
+  const label = () => {
+    const fr = document.documentElement.lang === 'fr';
+    bar.setAttribute('aria-label', fr ? 'Comparer les versions' : 'Compare versions');
+    bar.replaceChildren(...[
+      ['original/index.html', fr ? 'Initiale' : 'Original', ''],
+      ['index.html', fr ? 'Actuelle' : 'Current', ''],
+      ['version-b.html', 'B', fr ? 'Le lien' : 'The link'],
+      ['version-c.html', 'C', fr ? 'L’échange' : 'The exchange']
+    ].map(([path, name, detail]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name;
+      if (detail) { const s = document.createElement('span'); s.textContent = ' ' + detail; b.append(s); }
+      if (path === current) b.setAttribute('aria-current', 'page');
+      else b.onclick = () => go(base + path);
+      return b;
+    }));
+  };
+  label();
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.body.append(bar);
+}

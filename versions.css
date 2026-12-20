@@ -1,0 +1,74 @@
+/* Socle commun aux versions B et C : blanc, filets fins, une seule marge, pas de cartes. */
+.page{--g:max(5.5cqw,(100cqw - 1296px)/2);padding-bottom:64px;overflow:clip}
+.page :is(.engage-in,.intro,.services-in,.method-in,.packs-in,.sim-in,.cta,.footer-in,.footer-copy){max-width:none;padding-inline:var(--g)}
+.page :is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.btn-mail,.v-cta){border-radius:40px}
+.page :is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.v-cta){background:#D90917;color:#fff;transition:background .2s}
+.page :is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.v-cta):hover{background:#B00511;color:#fff}
+.page :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.v-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-weight:600;font-size:16px;white-space:nowrap}
+.v-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:6px}
+/* En-tête */
+.v-nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--g)}
+.v-brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;letter-spacing:1.5px;color:inherit}
+.v-brand img{height:44px;width:auto;display:block}
+.v-links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.v-links a:not(.v-quote){color:inherit;min-height:44px;display:flex;align-items:center}
+.v-quote{border:1px solid currentColor;border-radius:40px;padding:11px 20px;color:inherit}
+.v-menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;align-items:center;justify-content:center}
+.page .hero-m-menu{top:80px;border-radius:18px}
+@container(max-width:900px){.v-links{display:none}.v-menu-btn{display:flex}}
+/* Photos : couleurs naturelles */
+.page :is(.img-svc,.img-inline){filter:none}
+.page :is(.svc-visual,.img-inline,.fleet-photo){border-radius:18px}
+.page .svc-panel-caption{left:14px;bottom:14px;border-radius:40px;padding:10px 16px;font-size:14px;letter-spacing:0;font-weight:500}
+.svc-empty{font-size:clamp(28px,3.4cqw,44px)}
+/* Engagements : du texte, sans illustration */
+.page .engage-in{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:left;padding-block:40px}
+.page .engage-item{align-items:flex-start;display:block}
+.page .engage-title{margin:0;font-size:21px}
+.page .engage-desc{font-size:15px;line-height:1.5}
+.page .intro{display:block}
+.page .intro-label,.page .packs-label,.page .method-label{display:none}
+.page .intro-text{font-size:clamp(30px,4.6cqw,60px);line-height:1.18;letter-spacing:-.025em;max-width:19em;text-wrap:balance}
+.page .intro-text em{display:block}
+.page .services-title,.page .method-title,.page .packs-title,.page .sim-title,.page .faq-title,.page .cta-title{font-size:clamp(34px,4.6cqw,60px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.page .services-grid{border:0;padding:0;gap:clamp(32px,6cqw,88px)}
+.page .svc-row{font-size:clamp(21px,2.2cqw,28px)}
+.page .svc-row{opacity:1!important}
+.page .svc-panel{position:sticky;top:24px;padding:0}
+.page .fleet-grid{gap:32px 20px}
+.page .fleet-category{letter-spacing:0;text-transform:none;font-size:14px;margin:16px 0 2px}
+.page .fleet-link{border:0;text-decoration:underline;text-underline-offset:5px}
+.page .fleet-photo span{border-radius:40px;background:#fff;color:#2A0631;font-weight:500}
+.page .method{margin-top:0}
+.page .method-head{text-align:left}
+.page .packs-in{padding-top:0}
+.page .pack{padding:30px 24px 30px 0;border:0}
+.page .pack-name{color:#620174;font-size:15px;font-weight:600;letter-spacing:.5px}
+.page .pack-price span{margin-left:6px}
+.page .sim{background:#2A0631}
+.page .sim-box{border-radius:22px;padding:clamp(22px,3cqw,40px);min-width:0}
+.page :is(.opt-btn,.day-btn){border-radius:40px;padding-inline:17px}
+.page .day-btn{padding:0}
+.page .sim-d{color:#E7DAEA}
+.page .sim-label{display:none}
+.page .sim-label-dim{color:#66566A;letter-spacing:0;font-size:14px;text-transform:lowercase}
+.page .sim-label-dim::first-letter{text-transform:uppercase}
+.page .faq{max-width:none;padding-inline:var(--g);display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
+.page .faq-title{text-align:left}
+.page .faq-list{margin:0;border:0}
+.page .faq-q{padding-top:0;min-height:68px;padding-bottom:0;font-size:18px}
+.page .faq-a{font-size:16px}
+.page .footer-copy{padding-bottom:32px;color:#6B6460}
+@container(max-width:900px){
+  .page .engage-in{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .page .services-list{flex-basis:100%}
+  .page .faq{grid-template-columns:1fr;gap:24px}
+}
+@container(max-width:700px){
+  .page .engage-title{font-size:18px}
+  .page .sim-copy,.page .sim-box{flex-basis:100%}
+  .page .sim-in{gap:36px}
+  .page .sim-total{flex-wrap:wrap}
+  .page .method-step{padding-inline:0}
+}

@@ -8,3 +8,12 @@
   .version-switch.on-original{padding-inline:2px;font-size:10px}
   .version-switch.on-original svg{width:13px}
 }
+
+/* Barre de comparaison des accueils */
+.version-bar{position:fixed;z-index:100;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:40px;background:#1E1A1D;box-shadow:0 6px 24px #0004}
+.version-bar button{border:0;border-radius:40px;background:none;color:#fff;min-height:40px;padding:0 16px;font:600 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.version-bar button:hover{background:#fff2}
+.version-bar button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.version-bar button[aria-current]{background:#fff;color:#1E1A1D}
+@media(max-width:700px){.version-bar span{display:none}}
+@media print{.version-bar{display:none}}
