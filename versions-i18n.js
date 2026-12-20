@@ -8,7 +8,7 @@ Object.assign(MLI18N.fr, {
   ex_famille: 'Ma mère vit seule. Quelqu’un peut l’aider à la maison ?',
   ex_quotidien: 'Pouvez-vous livrer les courses chez mes parents ?',
   ex_intro: 'Dites-nous ce qu’il vous faut. Notre équipe s’en charge sur place, puis vous recevez les photos.',
-  g_arrive: 'Vous arrivez', g_proches: 'Vos proches sont là-bas', g_projet: 'Vous avez un projet',
+  g_arrive: 'Préparer mon séjour', g_proches: 'Aider mes proches', g_projet: 'Suivre mon projet',
   b_intro: 'Logement, chauffeur, aide à vos proches, suivi de chantier : une seule équipe s’occupe de tout.'
 });
 Object.assign(MLI18N.en, {
@@ -20,6 +20,6 @@ Object.assign(MLI18N.en, {
   ex_famille: 'My mother lives alone. Can someone help her at home?',
   ex_quotidien: 'Can you deliver groceries to my parents?',
   ex_intro: 'Tell us what you need. Our team takes care of it on the ground, then you receive the photos.',
-  g_arrive: 'You are arriving', g_proches: 'Your family is there', g_projet: 'You have a project',
+  g_arrive: 'Plan my stay', g_proches: 'Help my family', g_projet: 'Manage my project',
   b_intro: 'Housing, driver, help for your family, site visits: one team takes care of it all.'
 });
