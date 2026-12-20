@@ -12,12 +12,12 @@
 <script src="i18n.js"></script>
 <script src="fleet.js"></script>
 <script src="runtime.js"></script>
-<link rel="stylesheet" href="devis-d.css">
+<link rel="stylesheet" href="new-devis.css">
 <link rel="stylesheet" href="compare.css">
 <script src="compare.js" defer></script>
 </head>
 <body>
-<!-- Essai : nouveau devis, lié à l'accueil F. Même calcul et même message que devis.html. -->
+<!-- Nouveau devis. Même calcul et même message que devis.html. -->
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
@@ -213,7 +213,7 @@ class Component extends DCLogic {
       t, bg: photo('apartment'), agent: 'img/cut/' + (tg ? 'tg' : 'my') + '-construction.webp', chosen: svc.filter((v) => v.on),
       l: { back: soft(t.nav_back), pays: soft(t.d_pays), arrivee: soft(t.d_arrivee), duree: soft(t.d_duree), personnes: soft(t.d_personnes), nom: soft(t.d_nom), wa: soft(t.d_wa), note: soft(t.d_note) },
       daysTxt: s.days + ' ' + t.days_unit,
-      homeUrl: tg ? 'index.html' : 'index.html?country=my',
+      homeUrl: tg ? 'new-version.html' : 'new-version.html?country=my',
       countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => { mlSaveCountry(c.id); this.setState({ country: c.id, vehicle: null }); } })),
       langBtns: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
         style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),

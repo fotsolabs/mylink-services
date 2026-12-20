@@ -1,4 +1,4 @@
-/* Textes propres à l'accueil F (essai). */
+/* Textes propres à new-version.html. */
 Object.assign(MLI18N.fr, {
   g_arrive: 'Préparer mon séjour', g_proches: 'Aider mes proches', g_projet: 'Suivre mon projet',
   b_intro: 'Logement, chauffeur, aide à vos proches, suivi de chantier : une seule équipe s’occupe de tout.'

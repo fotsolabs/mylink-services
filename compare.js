@@ -1,5 +1,18 @@
 // Comparateur (essais) : trois accueils, trois devis. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
+  const themeButton = document.createElement('button');
+  themeButton.type = 'button';
+  themeButton.className = 'theme-switch';
+  themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  if (!document.querySelector('link[href^="new-"]')) document.body.append(themeButton);
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('ml-theme', theme);
+    themeButton.textContent = theme === 'dark' ? '☼ Light mode' : '◐ Dark mode';
+    themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  setTheme(localStorage.getItem('ml-theme') === 'dark' ? 'dark' : 'light');
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
   const sections = quote
@@ -23,14 +36,11 @@ window.addEventListener('DOMContentLoaded', () => {
     location.assign(dest);
   };
   versionBar(base, original, go, quote);
-  // Accueil F : nouveau devis. Retour du devis vers l'accueil que l'on regardait.
+  // Retour du devis vers l'accueil que l'on regardait.
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="index.html"],a[href^="devis.html"]');
+    const link = e.target.closest('a[href^="index.html"]');
     const home = sessionStorage.getItem('ml-home');
-    if (!link || !home || original) return;
-    const href = link.getAttribute('href');
-    if (quote) link.setAttribute('href', href.replace('index.html', home));
-    else if (/version-f/.test(home)) link.setAttribute('href', href.replace('devis.html', 'devis-d.html'));
+    if (quote && link && home && !original) link.setAttribute('href', link.getAttribute('href').replace('index.html', home));
   }, true);
 });
 
@@ -46,11 +56,11 @@ function versionBar(base, original, go, quote) {
     bar.replaceChildren(...(quote ? [
       ['original/devis.html', fr ? 'Initiale' : 'Original', ''],
       ['devis.html', fr ? 'Actuelle' : 'Current', ''],
-      ['devis-d.html', fr ? 'Nouvelle' : 'New', '']
+      ['new-devis.html', fr ? 'Nouvelle version' : 'New version', '']
     ] : [
       ['original/index.html', fr ? 'Initiale' : 'Original', ''],
       ['index.html', fr ? 'Actuelle' : 'Current', ''],
-      ['version-f.html', 'F', '']
+      ['new-version.html', fr ? 'Nouvelle version' : 'New version', '']
     ]).map(([path, name, detail]) => {
       const b = document.createElement('button');
       b.type = 'button';

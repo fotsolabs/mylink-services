@@ -4,12 +4,14 @@
 .version-bar button:hover{background:#fff2}
 .version-bar button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .version-bar button[aria-current]{background:#fff;color:#1E1A1D}
-@media(min-width:701px){
-  .version-bar{left:0;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:0 18px 18px 0}
-  .version-bar button{min-height:38px;padding:0 9px;font-size:12px;border-radius:13px}
-}
 .version-bar span{display:none}
 @media(max-width:700px){.version-bar button{padding:0 11px}}
 @media print{.version-bar{display:none}}
-/* Devis sur téléphone et tablette : la barre reste en haut de page, le bas sert au total */
-@media(max-width:1000px){.version-bar.on-quote{position:static;flex-direction:row;transform:none;justify-content:center;border-radius:0;box-shadow:none}}
+/* Devis : la barre reste en haut de page, le bas sert au total */
+.version-bar.on-quote{position:static;transform:none;justify-content:center;border-radius:0;box-shadow:none}
+
+/* Mode sombre */
+.theme-switch{position:fixed;z-index:100;right:18px;bottom:18px;padding:11px 16px;border:1px solid #ffffff9c;border-radius:999px;color:#fff;background:#4b0a57;box-shadow:0 7px 24px #21052845;font:600 13px Inter,sans-serif;cursor:pointer}
+.theme-switch:focus-visible{outline:2px solid #eaa8ff;outline-offset:3px}
+@media(max-width:700px){.theme-switch{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
+@media(max-width:700px){body:has(.version-bar:not(.on-quote)) .theme-switch{bottom:68px}}

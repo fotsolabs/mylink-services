@@ -1,4 +1,4 @@
-/* Accueil F : héros plein écran, puis un monde de couleur par situation. S'ajoute à versions.css.
+/* Nouvelle version de l'accueil : héros plein écran, puis un monde de couleur par situation. S'ajoute à versions.css.
    Compositions d'après hotel-winzer.at et ama-stay.com (références Taste Engine), couleurs et polices My Link. */
 .page :is(.btn-svc,.btn-sim,.btn-primary-cta,.btn-mail,.v-cta,.fleet-photo,.fleet-photo span,.sim-box,.opt-btn,.day-btn,.img-inline,.hero-m-menu){border-radius:0}
 .v-brand img{width:54px;height:35px;object-fit:cover;object-position:top}
@@ -180,3 +180,11 @@
   .page .faq-q{min-height:80px;padding-block:16px}
   .page .faq-a{font-size:16px;padding-bottom:26px}
 }
+/* Appartements du Togo : deux grandes photos, une flèche de chaque côté */
+.page #apartments{background:#fff;padding-top:clamp(80px,9cqw,130px)}
+.page .apartment-grid{gap:32px clamp(20px,2.4cqw,36px)}
+.page .apartment-grid .fleet-photo img{aspect-ratio:16/10.5}
+.page .apartment-grid h3{margin-top:18px}
+.page .photo-arrow{border-radius:0;border:0;background:#2A0631}
+.page .photo-arrow:hover{background:#E80101}
+@container(max-width:700px){.page #fleet .photo-arrow{width:36px;height:36px;font-size:21px}.page .apartment-grid{grid-template-columns:1fr}.page .apartment-grid article:nth-child(even){margin-top:0}}

@@ -1,4 +1,4 @@
-/* Nouveau devis, lié à l'accueil F : même calcul et même message que devis.html, autre présentation. */
+/* Nouveau devis, lié à new-version.html : même calcul et même message que devis.html, autre présentation. */
 .devis-page{--g:max(20px,5.5cqw);--r:18px;--line:#E4DCE6;--mut:#5F5562;--lift:0 18px 44px #2a06311f;font-family:Inter,sans-serif;color:#1E1A1D;background:#fff;width:100%;min-height:100vh;container-type:inline-size;overflow-x:clip}
 .devis-page :is(a,button,input,textarea):focus-visible{outline:3px solid #E80101;outline-offset:3px}
 /* Haut de page : l'agente prend la demande, le récapitulatif passe devant elle */
