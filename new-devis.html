@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2A0631">
+<!-- Fond violet dès le premier instant (pas d'écran blanc pendant le chargement) et thème choisi appliqué avant l'affichage -->
+<style>html,html body{background:#2A0631}</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ml-theme')==='dark'?'dark':'light'}catch(e){}</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="My Link Service: build your concierge quote for Togo and Malaysia.">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>My Link Service – Build your quote</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="index.css">
-<script src="i18n.js"></script>
-<script src="fleet.js"></script>
-<script src="runtime.js"></script>
+<script src="i18n.js" defer></script>
+<script src="versions-i18n.js" defer></script>
+<script src="theme.js" defer></script>
+<script src="fleet.js" defer></script>
+<script src="runtime.js" defer></script>
 <link rel="stylesheet" href="new-devis.css">
 <link rel="stylesheet" href="compare.css">
 <script src="compare.js" defer></script>
@@ -29,6 +35,7 @@
     <a href="{{homeUrl}}" aria-label="My Link Services" class="devis-brand"><img src="img/logo_mark_light.png" alt=""><span>MY LINK SERVICES</span></a>
     <div class="devis-header-actions">
       <div class="ios-switch"><sc-for list="{{langBtns}}" as="l"><button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for></div>
+      <button class="nv-theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{themeIcon}}"/></svg></button>
       <a href="{{homeUrl}}" class="devis-back">{{l.back}}</a>
     </div>
   </div>
@@ -65,7 +72,7 @@
             <div class="set-in">
               <div>
                 <div class="field-label">{{v.choiceLabel}}</div>
-                <div class="choice-row"><sc-for list="{{v.choices}}" as="ch"><button class="choice-btn" aria-pressed="{{ch.selected}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}} <span class="choice-price">· {{ch.priceTxt}}</span></button></sc-for></div>
+                <div class="choice-row"><sc-for list="{{v.choices}}" as="ch"><button class="choice-btn" aria-pressed="{{ch.selected}}" onClick="{{ch.pick}}">{{ch.label}} <span class="choice-price">· {{ch.priceTxt}}</span></button></sc-for></div>
               </div>
               <sc-if value="{{v.hasCars}}">
                 <div>
@@ -192,7 +199,6 @@ class Component extends DCLogic {
         cars: cars.map(c => ({ ...c, selected: c === preferred,
           pick: () => this.setState({ vehicle: c === preferred ? null : c.id }) })),
         choices: d.choices.map(([ckey, p], k) => ({ label: t[ckey], priceTxt: p + ' € ' + (d.unit ? t[d.unit] : ''), selected: k === sel,
-          style: (k === sel ? 'border: 1px solid #4A0B57; background: #4A0B57; color: #fff' : 'border: 1px solid #B9A9BE; background: #fff; color: #1E1A1D'),
           pick: () => set('sel', d.id, k) }))
       };
     });
@@ -212,6 +218,8 @@ class Component extends DCLogic {
     return {
       t, bg: photo('apartment'), agent: 'img/cut/' + (tg ? 'tg' : 'my') + '-construction.webp', chosen: svc.filter((v) => v.on),
       l: { back: soft(t.nav_back), pays: soft(t.d_pays), arrivee: soft(t.d_arrivee), duree: soft(t.d_duree), personnes: soft(t.d_personnes), nom: soft(t.d_nom), wa: soft(t.d_wa), note: soft(t.d_note) },
+      themeLabel: mlTheme.dark() ? t.theme_light : t.theme_dark, themeIcon: mlTheme.icon(),
+      toggleTheme: () => { mlTheme.toggle(); this.forceUpdate(); },
       daysTxt: s.days + ' ' + t.days_unit,
       homeUrl: tg ? 'new-version.html' : 'new-version.html?country=my',
       countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => { mlSaveCountry(c.id); this.setState({ country: c.id, vehicle: null }); } })),

@@ -4,6 +4,7 @@ window.addEventListener('DOMContentLoaded', () => {
   themeButton.type = 'button';
   themeButton.className = 'theme-switch';
   themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  // La nouvelle version a son propre bouton dans l'en-tête
   if (!document.querySelector('link[href^="new-"]')) document.body.append(themeButton);
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
