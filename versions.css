@@ -1,4 +1,4 @@
-/* Socle commun aux versions B et C : blanc, filets fins, une seule marge, pas de cartes. */
+/* Socle de l'accueil F : blanc, filets fins, une seule marge, pas de cartes. */
 .page{--g:max(5.5cqw,(100cqw - 1296px)/2);padding-bottom:64px;overflow:clip}
 .page :is(.engage-in,.intro,.services-in,.method-in,.packs-in,.sim-in,.cta,.footer-in,.footer-copy){max-width:none;padding-inline:var(--g)}
 .page :is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.btn-mail,.v-cta){border-radius:40px}

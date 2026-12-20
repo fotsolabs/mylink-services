@@ -14,14 +14,13 @@
 <script src="fleet.js"></script>
 <script src="runtime.js"></script>
 <link rel="stylesheet" href="versions.css">
-<link rel="stylesheet" href="version-e.css">
 <link rel="stylesheet" href="version-f.css">
 <script src="depth.js" defer></script>
 <link rel="stylesheet" href="compare.css">
 <script src="compare.js" defer></script>
 </head>
 <body>
-<!-- Essai : version F : héros de D, suite de E, questions fréquentes redessinées. Même contenu que index.html. -->
+<!-- Essai : version F de l'accueil. Même contenu que index.html. -->
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
@@ -341,8 +340,6 @@ class Component extends DCLogic {
       t,
       quoteUrl: tg ? 'devis.html' : 'devis.html?country=my',
       scene: photo('arrival'), cutScene: cutout('scene'), simBg: photo('apartment'),
-      cutArr: cutout('arrival'), cutGro: cutout('groceries'), cutCon: cutout('construction'),
-      pApart: photo('apartment'), pDrive: photo('chauffeur'), pBuild: photo('construction'), pFood: photo('groceries'), pHome: photo('housekeeping'),
       worlds: WORLDS.map(([key, who, from, to], i) => ({ t: t[key], id: 'w-' + i, href: '#w-' + i, cls: 'world w-' + i, cut: cutout(who),
         go: () => this.setState({ svcActive: from }),
         // Les services déjà montrés par le personnage découpé restent en texte

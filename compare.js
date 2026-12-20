@@ -1,4 +1,4 @@
-// Comparateur (essais) : sept accueils, trois devis. Only pass a section and destination, never form data.
+// Comparateur (essais) : trois accueils, trois devis. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
@@ -23,14 +23,14 @@ window.addEventListener('DOMContentLoaded', () => {
     location.assign(dest);
   };
   versionBar(base, original, go, quote);
-  // Accueils D, E et F : devis D. Retour du devis vers l'accueil que l'on regardait.
+  // Accueil F : nouveau devis. Retour du devis vers l'accueil que l'on regardait.
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="index.html"],a[href^="devis.html"]');
     const home = sessionStorage.getItem('ml-home');
     if (!link || !home || original) return;
     const href = link.getAttribute('href');
     if (quote) link.setAttribute('href', href.replace('index.html', home));
-    else if (/version-[def]/.test(home)) link.setAttribute('href', href.replace('devis.html', 'devis-d.html'));
+    else if (/version-f/.test(home)) link.setAttribute('href', href.replace('devis.html', 'devis-d.html'));
   }, true);
 });
 
@@ -50,11 +50,7 @@ function versionBar(base, original, go, quote) {
     ] : [
       ['original/index.html', fr ? 'Initiale' : 'Original', ''],
       ['index.html', fr ? 'Actuelle' : 'Current', ''],
-      ['version-b.html', 'B', fr ? 'Le lien' : 'The link'],
-      ['version-c.html', 'C', fr ? 'L’échange' : 'The exchange'],
-      ['version-d.html', 'D', fr ? 'En relief' : 'In depth'],
-      ['version-e.html', 'E', fr ? 'L’équipe' : 'The team'],
-      ['version-f.html', 'F', fr ? 'Haut de D, suite de E' : 'Top of D, rest of E']
+      ['version-f.html', 'F', '']
     ]).map(([path, name, detail]) => {
       const b = document.createElement('button');
       b.type = 'button';
