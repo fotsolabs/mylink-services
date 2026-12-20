@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="My Link Service: build your concierge quote for Togo and Malaysia.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>My Link Service – Build your quote</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="index.css">
+<script src="i18n.js"></script>
+<script src="runtime.js"></script>
+<style>
+.devis-page{font-family:Inter,sans-serif;color:#1E1A1D;background:#FFFFFF;width:100%;container-type:inline-size;min-height:100vh}
+.devis-header{background:#4A0B57;color:#F3E9F5}
+.devis-header-in{max-width:1280px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:1.5px}
+.devis-brand{display:flex;align-items:center;gap:12px;color:#F3E9F5}
+.devis-brand img{height:46px;width:auto;display:block}
+.devis-brand span{font-weight:600;font-size:15px;letter-spacing:2px}
+.devis-back{color:#F3E9F5}
+.devis-head{max-width:1280px;margin:0 auto;padding:clamp(40px,6cqw,72px) clamp(20px,2.5cqw,32px) 32px}
+.devis-label{font-size:12px;letter-spacing:3px;color:#620174}
+.devis-title{font-size:clamp(40px,6cqw,64px);line-height:1.05;margin-top:14px}
+.devis-intro{font-size:17px;color:#6B6460;margin-top:16px;max-width:620px;line-height:1.65}
+.devis-warn{margin-top:28px;max-width:720px;background:#FDECEC;border-left:3px solid #E80101;padding:16px 20px;font-size:15px;line-height:1.6;color:#3E3835}
+.devis-warn strong{color:#1E1A1D}
+.devis-body{max-width:1280px;margin:0 auto;padding:0 clamp(20px,2.5cqw,32px) 120px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.devis-col{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:56px}
+.devis-step{border-bottom:1px solid #1E1A1D;padding-bottom:14px;font-size:32px}
+.devis-step em{font-style:normal;color:#E80101}
+.devis-fields{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:26px}
+.devis-field-sm{flex:1 1 260px;min-width:0}
+.devis-field-full{flex:1 1 100%}
+.field-label{display:block;font-size:12px;letter-spacing:2px;color:#8A827D;margin-bottom:10px}
+.field-label-tight{display:block;font-size:12px;letter-spacing:2px;color:#8A827D;margin-bottom:8px}
+.country-row{display:flex;gap:8px}
+.days-row{display:flex;align-items:center;gap:12px}
+.stepper-btn{width:44px;height:44px;border:1px solid #CCCCCC;background:transparent;font-size:18px}
+.stepper-val{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:22px;min-width:90px;text-align:center}
+.stepper-val-sm{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:22px;min-width:40px;text-align:center}
+.stepper-val-20{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:20px;min-width:40px;text-align:center}
+.input-date{height:44px;border:1px solid #CCCCCC;background:#fff;padding:0 12px;font-size:15px}
+.input-text{width:100%;box-sizing:border-box;height:48px;border:1px solid #CCCCCC;background:#fff;padding:0 14px;font-size:15px}
+.input-area{width:100%;box-sizing:border-box;height:110px;border:1px solid #CCCCCC;background:#fff;padding:12px 14px;font-size:15px;resize:vertical}
+.svc-item{border-bottom:1px solid #E6E6E6;padding:22px 0}
+.svc-toggle{width:100%;min-height:44px;display:flex;gap:18px;align-items:center;background:none;border:none;padding:0;text-align:left;color:#1E1A1D}
+.svc-name{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:24px}
+.svc-sub{font-size:14px;color:#6B6460}
+.svc-total{font-size:15px;font-weight:500}
+.svc-detail{padding:20px 0 4px clamp(0px,3cqw,42px);display:flex;flex-direction:column;gap:18px}
+.choice-label{font-size:12px;letter-spacing:2px;color:#8A827D;margin-bottom:10px}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice-btn{min-height:44px;padding:10px 14px;font-size:14px}
+.choice-price{opacity:.7}
+.qty-row{display:flex;align-items:center;gap:12px}
+.qty-label{font-size:12px;letter-spacing:2px;color:#8A827D;min-width:120px}
+.summary{flex:1 1 340px;min-width:0;position:sticky;top:24px;background:#fff;border:1px solid #E6E6E6;padding:clamp(22px,3cqw,36px)}
+.summary-title{font-size:28px}
+.summary-line{font-size:13px;color:#6B6460;margin-top:6px}
+.summary-lines{margin-top:22px;border-top:1px solid #E6E6E6;padding-top:12px}
+.summary-line-item{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0}
+.summary-line-item span:first-child{color:#3E3835}
+.summary-line-item span:last-child{white-space:nowrap}
+.summary-empty{font-size:14px;color:#8A827D;padding:8px 0}
+.summary-total{margin-top:12px;border-top:1px solid #1E1A1D;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.summary-total-label{font-size:13px;color:#6B6460}
+.summary-total-amt{font-family:var(--ft);font-size-adjust:var(--fsa);font-size:42px;line-height:1}
+.summary-alt{font-size:13px;color:#6B6460;text-align:right;margin-top:6px}
+.btn-wa{display:block;text-align:center;margin-top:26px;background:#E80101;color:#fff;padding:17px;font-weight:600;font-size:15px}
+.btn-mail-d{display:block;text-align:center;margin-top:10px;border:1px solid #1E1A1D;color:#1E1A1D;padding:15px;font-weight:500;font-size:15px}
+.btn-wa-disabled{display:block;width:100%;margin-top:26px;background:#E6E6E6;color:#6B6460;border:none;padding:17px;font-weight:600;font-size:15px;cursor:not-allowed}
+.missing-box{margin-top:14px;border-left:2px solid #E80101;padding:4px 0 4px 12px;font-size:13px;color:#3E3835;line-height:1.6}
+.summary-note{font-size:12px;color:#6B6460;margin-top:18px;line-height:1.6}
+.devis-header-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.devis-fields-tight{gap:20px}
+.svc-namewrap{flex:1}
+</style>
+<link rel="stylesheet" href="../compare.css">
+<script src="../compare.js" data-original defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div class="devis-page">
+
+<div class="devis-header">
+  <div class="devis-header-in">
+    <a href="index.html" aria-label="My Link Service" class="devis-brand"><img src="../img/logo_mark_light.png" alt=""><span>MY LINK SERVICE</span></a>
+    <div class="devis-header-actions">
+      <div class="ios-switch">
+        <sc-for list="{{langBtns}}" as="l" hint-placeholder-count="2">
+          <button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+      <a href="index.html" class="devis-back">{{t.nav_back}}</a>
+    </div>
+  </div>
+</div>
+
+<div class="devis-head">
+  <div class="devis-label">{{t.d_label}}</div>
+  <h1 class="devis-title">{{t.d_title_a}} <em>{{t.d_title_b}}</em></h1>
+  <p class="devis-intro">{{t.d_intro}}</p>
+  <div class="devis-warn"><strong>{{t.d_warn_t}}</strong>{{t.d_warn_b}}</div>
+</div>
+
+<div class="devis-body">
+
+  <!-- Colonne de gauche -->
+  <div class="devis-col">
+
+    <!-- Étape 1 -->
+    <div>
+      <h2 class="devis-step"><em>1.</em> {{t.d_sejour}}</h2>
+      <div class="devis-fields">
+        <div>
+          <div class="field-label">{{t.d_pays}}</div>
+          <div class="country-row">
+            <div class="ios-switch ios-switch-light">
+              <sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button class="ios-opt" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="d-arrival">{{t.d_arrivee}}</label>
+          <input id="d-arrival" data-k="f1" type="date" class="input-date" value="{{arrival}}" onChange="{{setArrival}}">
+        </div>
+        <div>
+          <div class="field-label">{{t.d_duree}}</div>
+          <div class="days-row">
+            <button class="stepper-btn" onClick="{{daysLess}}" aria-label="{{t.aria_day_less}}">–</button>
+            <span class="stepper-val">{{days}} {{t.days_unit}}</span>
+            <button class="stepper-btn" onClick="{{daysMore}}" aria-label="{{t.aria_day_more}}">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">{{t.d_personnes}}</div>
+          <div class="days-row">
+            <button class="stepper-btn" onClick="{{paxLess}}" aria-label="{{t.aria_pax_less}}">–</button>
+            <span class="stepper-val-sm">{{pax}}</span>
+            <button class="stepper-btn" onClick="{{paxMore}}" aria-label="{{t.aria_pax_more}}">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div>
+      <h2 class="devis-step"><em>2.</em> {{t.d_services_h}}</h2>
+      <sc-for list="{{svc}}" as="v" hint-placeholder-count="9">
+        <div class="svc-item">
+          <button class="svc-toggle" onClick="{{v.toggle}}">
+            <span style="{{v.box}}">{{v.check}}</span>
+            <span class="svc-namewrap"><span class="svc-name">{{v.name}}</span><br><span class="svc-sub">{{v.sub}}</span></span>
+            <span class="svc-total">{{v.totalTxt}}</span>
+          </button>
+          <sc-if value="{{v.on}}" hint-placeholder-val="{{false}}">
+            <div class="svc-detail">
+              <div>
+                <div class="choice-label">{{v.choiceLabel}}</div>
+                <div class="choice-row">
+                  <sc-for list="{{v.choices}}" as="ch" hint-placeholder-count="3"><button class="choice-btn" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}} <span class="choice-price">· {{ch.priceTxt}}</span></button></sc-for>
+                </div>
+              </div>
+              <sc-if value="{{v.hasQty}}" hint-placeholder-val="{{true}}">
+                <div class="qty-row">
+                  <span class="qty-label">{{v.qtyLabel}}</span>
+                  <button class="stepper-btn" onClick="{{v.less}}" aria-label="{{t.aria_less}}">–</button>
+                  <span class="stepper-val-20">{{v.qty}}</span>
+                  <button class="stepper-btn" onClick="{{v.more}}" aria-label="{{t.aria_more}}">+</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Étape 3 -->
+    <div>
+      <h2 class="devis-step"><em>3.</em> {{t.d_coords_h}}</h2>
+      <div class="devis-fields devis-fields-tight">
+        <div class="devis-field-sm"><label class="field-label-tight" for="d-name">{{t.d_nom}}</label><input id="d-name" data-k="f2" class="input-text" value="{{name}}" onChange="{{setName}}" placeholder="{{t.d_ph_name}}"></div>
+        <div class="devis-field-sm"><label class="field-label-tight" for="d-phone">{{t.d_wa}}</label><input id="d-phone" data-k="f3" class="input-text" value="{{phone}}" onChange="{{setPhone}}" placeholder="{{t.d_ph_phone}}" type="tel"></div>
+        <div class="devis-field-full"><label class="field-label-tight" for="d-note">{{t.d_note}}</label><textarea id="d-note" data-k="f4" class="input-area" onChange="{{setNote}}" placeholder="{{t.d_ph_note}}">{{note}}</textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Récapitulatif -->
+  <div class="summary">
+    <h3 class="summary-title">{{t.d_quote}}</h3>
+    <p class="summary-line">{{summaryLine}}</p>
+    <div class="summary-lines">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+        <div class="summary-line-item"><span>{{l.label}}</span><span>{{l.amount}}</span></div>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p class="summary-empty">{{t.d_none}}</p></sc-if>
+    </div>
+    <div class="summary-total">
+      <span class="summary-total-label">{{t.d_total}}</span>
+      <span class="summary-total-amt">{{total}}</span>
+    </div>
+    <p class="summary-alt">{{alt}}</p>
+    <sc-if value="{{valid}}" hint-placeholder-val="{{false}}">
+      <a href="{{waHref}}" class="btn-wa">{{t.d_send_wa}}</a>
+      <a href="{{mailHref}}" class="btn-mail-d">{{t.d_send_mail}}</a>
+    </sc-if>
+    <sc-if value="{{invalid}}" hint-placeholder-val="{{true}}">
+      <button disabled class="btn-wa-disabled">{{t.d_send_wa}}</button>
+      <div class="missing-box">{{t.d_missing_intro}}<sc-for list="{{missing}}" as="m" hint-placeholder-count="2"><div>· {{m}}</div></sc-for></div>
+    </sc-if>
+    <p class="summary-note">{{t.d_required}}<br><strong>{{t.d_legal_t}}</strong>{{t.d_legal_b}}</p>
+  </div>
+</div>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2650}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.metaTitle = 'dev_title'; this.metaDesc = 'dev_desc';
+    this.state = { country: new URLSearchParams(location.search).get('country') === 'my' ? 'my' : 'tg', arrival: '', days: 10, pax: 2, name: '', phone: '', note: '',
+      on: { logement: true, voiture: true, aero: true }, sel: {}, qty: {},
+      lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
+  }
+  componentDidMount() { this.applyLang(this.state.lang); }
+  setLang(l) { localStorage.setItem('ml-lang', l); this.setState({ lang: l }); this.applyLang(l); }
+  applyLang(l) {
+    document.documentElement.lang = l === 'en' ? 'en' : 'fr';
+    document.title = mlT(l, this.metaTitle);
+    const m = document.querySelector('meta[name="description"]'); if (m) m.content = mlT(l, this.metaDesc);
+  }
+  renderVals() {
+    const s = this.state;
+    const lang = s.lang || 'en';
+    const t = {};
+    Object.keys(MLI18N.en).forEach((k) => { t[k] = mlT(lang, k); });
+    const tg = s.country === 'tg';
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const D = [
+      { id: 'logement', unit: 'unit_night', choices: [['ch_studio', 40], ['ch_app2', 60], ['ch_app3', 80], ['ch_villa', 120]], qtyDef: s.days },
+      { id: 'voiture', unit: 'unit_day', choices: [['ch_berline', 50], ['ch_suv', 70], ['ch_minibus', 100]], qtyDef: s.days },
+      { id: 'aero', unit: '', choices: [['ch_arrivee', 30], ['ch_arrivee_depart', 55]] },
+      { id: 'prep', unit: '', choices: [['ch_menage', 30], ['ch_menage_courses', 50], ['ch_menage_complet', 70]] },
+      { id: 'perso', unit: 'unit_day', choices: [['ch_menagere', 15], ['ch_nounou', 20], ['ch_cuisiniere', 20], ['ch_aide', 20]], qtyDef: s.days },
+      { id: 'courses', unit: 'unit_delivery', choices: [['ch_courses_simples', 20], ['ch_grosses_courses', 35], ['ch_cadeau', 50]], qtyDef: 1 },
+      { id: 'chantier', unit: 'unit_visit', choices: [['ch_visite_photos', 60], ['ch_visite_video', 80], ['ch_visite_rapport', 100]], qtyDef: 1 },
+      { id: 'demarches', unit: 'unit_step', choices: [['ch_demarche_simple', 30], ['ch_demarche_deplacement', 60]], qtyDef: 1 },
+      { id: 'terrain', unit: '', choices: [['ch_terrain_visite', 50], ['ch_terrain_docs', 100]] }
+    ];
+    let total = 0;
+    const lines = [];
+    const set = (key, id, val) => this.setState({ [key]: { ...s[key], [id]: val } });
+    const svc = D.map((d) => {
+      const on = !!s.on[d.id];
+      const sel = s.sel[d.id] || 0;
+      const hasQty = !!d.qtyDef && ['logement', 'voiture', 'perso', 'courses', 'chantier', 'demarches'].includes(d.id);
+      const qty = hasQty ? (s.qty[d.id] ?? d.qtyDef) : 1;
+      const price = d.choices[sel][1];
+      const sub = price * qty;
+      if (on) { total += sub; lines.push({ label: t['ds_' + d.id + '_n'] + ' · ' + t[d.choices[sel][0]] + (hasQty ? ' × ' + qty : ''), amount: fmt(sub) + ' €' }); }
+      return {
+        name: t['ds_' + d.id + '_n'], sub: t['ds_' + d.id + '_s'], on, hasQty, qty,
+        qtyLabel: t['ds_' + d.id + '_q'], choiceLabel: t['ds_' + d.id + '_c'],
+        check: on ? '✓' : '',
+        box: 'width: 24px; height: 24px; flex: none; border: 1px solid ' + (on ? '#E80101' : '#B5B5B5') + '; background: ' + (on ? '#E80101' : 'transparent') + '; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center',
+        totalTxt: on ? fmt(sub) + ' €' : t.d_from + ' ' + fmt(d.choices[0][1]) + ' €',
+        toggle: () => set('on', d.id, !on),
+        less: () => set('qty', d.id, Math.max(1, qty - 1)),
+        more: () => set('qty', d.id, Math.min(90, qty + 1)),
+        choices: d.choices.map(([ckey, p], k) => ({ label: t[ckey], priceTxt: p + ' € ' + (d.unit ? t[d.unit] : ''),
+          style: (k === sel ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
+          pick: () => set('sel', d.id, k) }))
+      };
+    });
+    const msg = t.msg_hello + '\n'
+      + t.msg_country + ' : ' + (tg ? t.c_togo : t.c_my) + (s.arrival ? ' · ' + t.msg_arrival + ' ' + s.arrival : '') + ' · ' + s.days + ' ' + t.days_unit + ' · ' + s.pax + ' ' + (s.pax > 1 ? t.p_plural : t.p_singular) + '\n'
+      + lines.map((l) => '- ' + l.label + ' : ' + l.amount).join('\n')
+      + '\n' + t.msg_total + ' : ' + fmt(total) + ' €'
+      + (s.name ? '\n' + t.msg_name + ' : ' + s.name : '') + (s.phone ? '\nWhatsApp : ' + s.phone : '') + (s.note ? '\n' + t.msg_details + ' : ' + s.note : '');
+    const missing = [];
+    if (lines.length === 0) missing.push(t.m_service);
+    if (!s.arrival) missing.push(t.m_arrival);
+    if (!s.name.trim()) missing.push(t.m_name);
+    if (s.phone.replace(/[^0-9]/g, '').length < 8) missing.push(t.m_phone);
+    const pill = (on) => (on ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460');
+    const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
+    return {
+      t,
+      countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => this.setState({ country: c.id }) })),
+      langBtns: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+        style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+        pick: () => this.setLang(c.id) })),
+      arrival: s.arrival, setArrival: (e) => this.setState({ arrival: e.target.value }),
+      days: s.days, daysLess: () => this.setState({ days: Math.max(1, s.days - 1) }), daysMore: () => this.setState({ days: Math.min(90, s.days + 1) }),
+      pax: s.pax, paxLess: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxMore: () => this.setState({ pax: Math.min(20, s.pax + 1) }),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value }),
+      note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      svc, lines, empty: lines.length === 0, missing, valid: missing.length === 0, invalid: missing.length > 0,
+      summaryLine: countryLabel(s.country) + ' · ' + s.days + ' ' + t.days_unit + ' · ' + s.pax + ' ' + (s.pax > 1 ? t.p_plural : t.p_singular),
+      total: fmt(total) + ' €',
+      alt: tg ? '≈ ' + fmt(Math.round(total * 655.957 / 1000) * 1000) + ' FCFA' : t.price_indicative,
+      waHref: 'https://wa.me/22872233969?text=' + encodeURIComponent(msg),
+      mailHref: 'mailto:mylinkservice77@gmail.com?subject=' + encodeURIComponent(t.d_mail_subject) + '&body=' + encodeURIComponent(msg)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Shared translucent surfaces, with a solid fallback for older browsers. */
+.page,.devis-page{
+  --rim:1px solid #ffffffeb;
+  --shadow:0 14px 46px #42155210,0 2px 6px #42155208,inset 0 1px 1px white;
+  --inset:clamp(18px,2.4cqw,34px);
+  --gutter:max(32px,4.2cqw);
+  --glass:#fffc;
+  background-color:#fcf9fd;
+  background-image:radial-gradient(ellipse 62% 35% at 0 36%,#e4c6f6a8,transparent),
+    radial-gradient(ellipse 60% 34% at 100% 65%,#ffcfcf9e,transparent),
+    radial-gradient(ellipse 64% 24% at 60% 76%,#ebdbffa6,transparent);
+  background-size:100% 1350px;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .page,.devis-page{--glass:linear-gradient(130deg,#ffffffc9,#ffffff65)}
+}
+.engage,.services,.packs,.method{background:transparent}
+:is(.engage-in,.intro,.services-in,.method-in,.packs-in,.sim-in,.faq,.cta,.devis-head,.devis-body){padding-inline:var(--gutter)}
+:is(.engage-in,.services-grid,.fleet-grid article,.method-steps,.pack,.sim-box,.faq-list,.devis-col>div,.summary){
+  background:var(--glass);border:var(--rim);box-shadow:var(--shadow);
+  border-radius:28px;-webkit-backdrop-filter:blur(22px) saturate(125%);backdrop-filter:blur(22px) saturate(125%)
+}
+.engage{padding:44px var(--gutter) 0}
+.engage-in{padding:36px 18px;gap:28px 12px}
+.engage-item{flex-basis:200px}
+.engage-title{margin-top:14px}
+.intro,.services-in,.packs-in{padding-top:clamp(58px,7cqw,98px)}
+.services-grid{padding:var(--inset);gap:clamp(22px,4cqw,54px);align-items:center}
+.services-list,.svc-panel{flex:1 1 0}
+.svc-panel{padding:0}
+.svc-visual,.img-inline{border-radius:18px}
+.img-svc,.img-inline{filter:saturate(.92)}
+.svc-panel-caption,.fleet-photo span{
+  background:#26062ec2;color:white;border:1px solid #fff6;border-radius:40px;
+  backdrop-filter:blur(14px);padding:10px 16px;letter-spacing:.4px
+}
+.svc-panel-caption{bottom:16px;left:16px}
+.svc-row{font-size:clamp(20px,2cqw,26px);border-color:#63207721}
+.svc-row:last-of-type,.faq-item:last-child,.svc-item:last-child{border-bottom:0}
+.fleet-grid article{padding:10px 10px 16px;min-width:0;border-radius:23px}
+.fleet-photo{border-radius:15px}
+.fleet-grid :is(h3,.fleet-category,.fleet-link){margin-inline:10px}
+.fleet-grid h3{font-size:clamp(18px,1.7cqw,23px)}
+.method{margin-top:0}
+.method-steps{padding-block:18px}
+.method-line{top:70px}
+.step-num{box-shadow:inset 0 2px 4px #fff6,0 6px 20px #540a702b}
+.packs-row{border:0;gap:20px}
+.pack{padding:var(--inset);flex:1 1 245px}
+.pack-name,.pack-price{color:#550d63}
+.pack-link,.fleet-link{font-weight:600}
+.sim,.devis-header{background:radial-gradient(ellipse at 90% 0%,#9c2c66,transparent 60%),linear-gradient(130deg,#21062e,#59116f)}
+.sim .sim-box{background:linear-gradient(135deg,#fffffff7,#fffefef0);padding:var(--inset)}
+.sim-d{color:#f5e9f4}
+.sim-label-dim,.choice-label,.qty-label{color:#66566a}
+.faq-list{padding-inline:var(--inset)}
+.faq-item,.svc-item,.devis-step{border-color:#62207325}
+.footer{background:#ffffff78;border-top:var(--rim);backdrop-filter:blur(20px)}
+.devis-col>div,.summary{padding:var(--inset)}
+.devis-page :is(.input-text,.input-date,.input-area){border-radius:12px;border:1px solid #67277936;background:#ffffffba;max-width:100%;box-sizing:border-box}
+.devis-warn{border-radius:0 14px 14px 0}
+:is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.btn-mail,.btn-mail-d,.btn-wa,.btn-wa-disabled,.day-btn,.stepper-btn){border-radius:50px}
+:is(.opt-btn,.choice-btn,.country-row button){border-radius:14px}
+:is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta){background:#d90917;box-shadow:0 6px 18px #ce132622,inset 0 1px 1px #ffffff63}
+:is(.btn-svc,.btn-svc-panel,.btn-sim,.btn-primary-cta,.btn-wa):hover{color:white;filter:brightness(.92)}
+@container(max-width:900px){
+  .services-list{flex-basis:100%}
+  .engage-item{flex:1 1 40%}
+  .engage-title{font-size:19px}
+  .svc-row{padding:16px 0}
+}
+@container(max-width:700px){
+  .engage-in{padding:24px 12px}
+  .engage-title{font-size:17px}
+  .engage-desc{font-size:13px}
+  .devis-fields,.qty-row,.summary-total,.sim-total{flex-wrap:wrap;gap:12px}
+  .devis-fields>div,.devis-field-full{min-width:0;max-width:100%}
+  .devis-page .summary{position:static}
+  .devis-page .country-row{flex-wrap:wrap}
+  .devis-page .summary-line-item{font-size:13px}
+  .story{padding-left:max(28px,var(--edge))}
+  .method-steps{padding-block:6px}
+  .sim-box,.devis-col>div,.summary{min-width:0}
+}
+@media(prefers-reduced-transparency:reduce){
+  .page,.devis-page{--glass:white}
+  .sim .sim-box{background:white}
+}

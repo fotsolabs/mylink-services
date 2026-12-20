@@ -1,6 +1,19 @@
 /* Dictionnaire FR/EN du site. mlT(lang, key) renvoie la traduction (repli sur le français). */
 window.MLI18N = {
   fr: {
+    e1_my: 'Une équipe en Malaisie pour organiser votre séjour.',
+    heroPlay: 'Lire le diaporama', heroPause: 'Mettre le diaporama en pause',
+    story_arrival: ['Bienvenue', 'chez vous.', 'Accueil aéroport'],
+    story_logement: ['Posez', 'vos valises.', 'Logement'],
+    story_chauffeur: ['La ville à', 'votre rythme.', 'Chauffeur'],
+    story_chantier: ['Votre chantier', 'de près.', 'Suivi de chantier'],
+    story_famille: ['Une maison', 'aux petits soins.', 'Aide à domicile'],
+    story_quotidien: ['Vos courses', 'à domicile.', 'Livraisons'],
+    fleetTitle: 'Notre', fleetWord: 'flotte', photos: 'Voir les photos', fleetQuote: 'Demander un devis',
+    fleetNote: 'Au Togo, votre conseiller confirme le modèle disponible et son tarif avant la réservation.',
+    blackSUV: 'SUV noir', whiteBMW: 'BMW blanche', greyCitroen: 'Citroën grise', gClass: 'Mercedes Classe G',
+    luxury: 'Luxe', comfort: 'Confort', preference: 'Modèle souhaité',
+    closePhoto: 'Fermer', prevPhoto: 'Photo précédente', nextPhoto: 'Photo suivante',
     /* Commun */
     c_togo: 'Togo', c_my: 'Malaisie',
     price_indicative: 'Prix indicatif',
@@ -14,13 +27,15 @@ window.MLI18N = {
     /* Héros */
     h_kicker: 'CONCIERGERIE', h_tabs_label: 'POUR VOTRE',
     h_title_a: 'Vous êtes loin.', h_title_b: 'Nous sommes sur place.',
+    ht_arrival: 'ACCUEIL AÉROPORT', ht_arrival_c: 'ACCUEIL À L’AÉROPORT',
+    ht_arrival_d: 'Nous vous accueillons à la sortie du terminal et vous conduisons à votre logement.',
     ht_logement: 'APPARTEMENTS MEUBLÉS', ht_chauffeur: 'VOITURE AVEC CHAUFFEUR', ht_chantier: 'SUIVI DE CHANTIER', ht_famille: 'PERSONNEL DE MAISON', ht_quotidien: 'COURSES ET LIVRAISONS',
     ht_logement_d: 'Des appartements meublés, prêts à votre arrivée, pour quelques nuits ou plusieurs mois.',
-    ht_chauffeur_d: 'Un chauffeur vous attend à l’aéroport et vous accompagne pendant tout votre séjour.',
+    ht_chauffeur_d: 'Un chauffeur vous accompagne pour vos rendez-vous et vos visites pendant votre séjour.',
     ht_chantier_d: 'Nous visitons votre chantier et vous envoyons photos, vidéos et rapport à chaque étape.',
     ht_famille_d: 'Nounous, ménagères et aide à domicile de confiance, pour vos proches restés au pays.',
     ht_quotidien_d: 'Marché, pharmacie, cadeaux : nous achetons et livrons chez vos proches.',
-    ht_logement_c: 'APPARTEMENTS MEUBLÉS · LOMÉ', ht_chauffeur_c: 'VOITURE AVEC CHAUFFEUR', ht_chantier_c: 'SUIVI DE CHANTIER', ht_famille_c: 'PERSONNEL DE MAISON', ht_quotidien_c: 'COURSES ET LIVRAISONS',
+    ht_logement_c: 'APPARTEMENTS MEUBLÉS', ht_chauffeur_c: 'VOITURE AVEC CHAUFFEUR', ht_chantier_c: 'SUIVI DE CHANTIER', ht_famille_c: 'PERSONNEL DE MAISON', ht_quotidien_c: 'COURSES ET LIVRAISONS',
     cta_devis: 'Composer mon devis', cta_services_m: 'Découvrir nos services', cta_services_d: 'Tous nos services →',
 
     /* Engagements */
@@ -130,6 +145,19 @@ window.MLI18N = {
   },
 
   en: {
+    e1_my: 'A local team in Malaysia to arrange your stay.',
+    heroPlay: 'Play slideshow', heroPause: 'Pause slideshow',
+    story_arrival: ['Welcome', 'home.', 'Airport pickup'],
+    story_logement: ['Make yourself', 'at home.', 'Apartments'],
+    story_chauffeur: ['The city at', 'your pace.', 'Private driver'],
+    story_chantier: ['Your build,', 'up close.', 'Site visits'],
+    story_famille: ['A helping hand', 'at home.', 'Home help'],
+    story_quotidien: ['Essentials', 'delivered.', 'Deliveries'],
+    fleetTitle: 'Our', fleetWord: 'fleet', photos: 'View photos', fleetQuote: 'Request a quote',
+    fleetNote: 'For trips in Togo, your advisor will confirm the available model and price before you book.',
+    blackSUV: 'Black SUV', whiteBMW: 'White BMW', greyCitroen: 'Grey Citroën', gClass: 'Mercedes G-Class',
+    luxury: 'Luxury', comfort: 'Comfort', preference: 'Preferred model',
+    closePhoto: 'Close', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
     /* Commun */
     c_togo: 'Togo', c_my: 'Malaysia',
     price_indicative: 'Indicative price',
@@ -143,13 +171,15 @@ window.MLI18N = {
     /* Héros */
     h_kicker: 'CONCIERGE', h_tabs_label: 'FOR YOUR',
     h_title_a: 'You are far away.', h_title_b: 'We are on the ground.',
+    ht_arrival: 'AIRPORT PICKUP', ht_arrival_c: 'AIRPORT PICKUP',
+    ht_arrival_d: 'We meet you outside the terminal and take you straight to your accommodation.',
     ht_logement: 'FURNISHED APARTMENTS', ht_chauffeur: 'CAR WITH DRIVER', ht_chantier: 'CONSTRUCTION MONITORING', ht_famille: 'HOUSEHOLD STAFF', ht_quotidien: 'GROCERIES & DELIVERIES',
     ht_logement_d: 'Furnished apartments, ready for your arrival, for a few nights or several months.',
-    ht_chauffeur_d: 'A driver waits for you at the airport and accompanies you throughout your stay.',
+    ht_chauffeur_d: 'A private driver takes you to appointments and outings throughout your stay.',
     ht_chantier_d: 'We visit your construction site and send you photos, videos and reports at every stage.',
     ht_famille_d: 'Trusted nannies, cleaners and home help, for your loved ones back home.',
     ht_quotidien_d: 'Market, pharmacy, gifts: we buy and deliver to your loved ones.',
-    ht_logement_c: 'FURNISHED APARTMENTS · LOMÉ', ht_chauffeur_c: 'CAR WITH DRIVER', ht_chantier_c: 'CONSTRUCTION MONITORING', ht_famille_c: 'HOUSEHOLD STAFF', ht_quotidien_c: 'GROCERIES & DELIVERIES',
+    ht_logement_c: 'FURNISHED APARTMENTS', ht_chauffeur_c: 'CAR WITH DRIVER', ht_chantier_c: 'CONSTRUCTION MONITORING', ht_famille_c: 'HOUSEHOLD STAFF', ht_quotidien_c: 'GROCERIES & DELIVERIES',
     cta_devis: 'Build my quote', cta_services_m: 'Discover our services', cta_services_d: 'All our services →',
 
     /* Engagements */

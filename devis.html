@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="index.css">
 <script src="i18n.js"></script>
+<script src="fleet.js"></script>
 <script src="runtime.js"></script>
 <style>
 .devis-page{font-family:Inter,sans-serif;color:#1E1A1D;background:#FFFFFF;width:100%;container-type:inline-size;min-height:100vh}
@@ -76,6 +77,9 @@
 .devis-fields-tight{gap:20px}
 .svc-namewrap{flex:1}
 </style>
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -85,14 +89,14 @@
 
 <div class="devis-header">
   <div class="devis-header-in">
-    <a href="index.html" aria-label="My Link Service" class="devis-brand"><img src="img/logo_mark_light.png" alt=""><span>MY LINK SERVICE</span></a>
+    <a href="{{homeUrl}}" aria-label="My Link Service" class="devis-brand"><img src="img/logo_mark_light.png" alt=""><span>MY LINK SERVICE</span></a>
     <div class="devis-header-actions">
       <div class="ios-switch">
         <sc-for list="{{langBtns}}" as="l" hint-placeholder-count="2">
           <button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
         </sc-for>
       </div>
-      <a href="index.html" class="devis-back">{{t.nav_back}}</a>
+      <a href="{{homeUrl}}" class="devis-back">{{t.nav_back}}</a>
     </div>
   </div>
 </div>
@@ -162,6 +166,17 @@
                   <sc-for list="{{v.choices}}" as="ch" hint-placeholder-count="3"><button class="choice-btn" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}} <span class="choice-price">· {{ch.priceTxt}}</span></button></sc-for>
                 </div>
               </div>
+              <sc-if value="{{v.hasCars}}">
+                <div>
+                  <div class="choice-label">{{t.preference}}</div>
+                  <div class="choice-row">
+                    <sc-for list="{{v.cars}}" as="car">
+                      <button class="choice-btn fleet-choice" aria-pressed="{{car.selected}}" onClick="{{car.pick}}"><img alt="" src="{{car.cover}}">{{car.name}}</button>
+                    </sc-for>
+                  </div>
+                  <p class="fleet-note">{{t.fleetNote}}</p>
+                </div>
+              </sc-if>
               <sc-if value="{{v.hasQty}}" hint-placeholder-val="{{true}}">
                 <div class="qty-row">
                   <span class="qty-label">{{v.qtyLabel}}</span>
@@ -221,8 +236,10 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.metaTitle = 'dev_title'; this.metaDesc = 'dev_desc';
-    this.state = { country: 'tg', arrival: '', days: 10, pax: 2, name: '', phone: '', note: '',
-      on: { logement: true, voiture: true, aero: true }, sel: {}, qty: {},
+    const requested = new URLSearchParams(location.search).get('vehicle');
+    const car = fleet(MLI18N.en).find(c => c.id === requested);
+    this.state = { vehicle: car?.id, country: mlCountry(), arrival: '', days: 10, pax: 2, name: '', phone: '', note: '',
+      on: car ? { voiture: true } : { logement: true, voiture: true, aero: true }, sel: { voiture: car?.type || 0 }, qty: {},
       lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
   }
   componentDidMount() { this.applyLang(this.state.lang); }
@@ -258,9 +275,11 @@ class Component extends DCLogic {
       const sel = s.sel[d.id] || 0;
       const hasQty = !!d.qtyDef && ['logement', 'voiture', 'perso', 'courses', 'chantier', 'demarches'].includes(d.id);
       const qty = hasQty ? (s.qty[d.id] ?? d.qtyDef) : 1;
+      const cars = tg && d.id === 'voiture' ? fleet(t).filter(c => c.type === sel) : [];
+      const preferred = cars.find(c => c.id === s.vehicle);
       const price = d.choices[sel][1];
       const sub = price * qty;
-      if (on) { total += sub; lines.push({ label: t['ds_' + d.id + '_n'] + ' · ' + t[d.choices[sel][0]] + (hasQty ? ' × ' + qty : ''), amount: fmt(sub) + ' €' }); }
+      if (on) { total += sub; lines.push({ label: t['ds_' + d.id + '_n'] + ' · ' + t[d.choices[sel][0]] + (preferred ? ' · ' + t.preference + ' ' + preferred.name : '') + (hasQty ? ' × ' + qty : ''), amount: fmt(sub) + ' €' }); }
       return {
         name: t['ds_' + d.id + '_n'], sub: t['ds_' + d.id + '_s'], on, hasQty, qty,
         qtyLabel: t['ds_' + d.id + '_q'], choiceLabel: t['ds_' + d.id + '_c'],
@@ -270,6 +289,9 @@ class Component extends DCLogic {
         toggle: () => set('on', d.id, !on),
         less: () => set('qty', d.id, Math.max(1, qty - 1)),
         more: () => set('qty', d.id, Math.min(90, qty + 1)),
+        hasCars: cars.length > 0,
+        cars: cars.map(c => ({ ...c, selected: c === preferred,
+          pick: () => this.setState({ vehicle: c === preferred ? null : c.id }) })),
         choices: d.choices.map(([ckey, p], k) => ({ label: t[ckey], priceTxt: p + ' € ' + (d.unit ? t[d.unit] : ''),
           style: (k === sel ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
           pick: () => set('sel', d.id, k) }))
@@ -289,7 +311,8 @@ class Component extends DCLogic {
     const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
     return {
       t,
-      countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => this.setState({ country: c.id }) })),
+      homeUrl: tg ? 'index.html' : 'index.html?country=my',
+      countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => { mlSaveCountry(c.id); this.setState({ country: c.id, vehicle: null }); } })),
       langBtns: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
         style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
         pick: () => this.setLang(c.id) })),

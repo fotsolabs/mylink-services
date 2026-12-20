@@ -1,3 +1,19 @@
+// Keep destination independent of language, including on reload and back navigation.
+function mlCountry() {
+  return new URLSearchParams(location.search).get('country') === 'my' ? 'my' : 'tg';
+}
+
+function mlSaveCountry(country) {
+  const url = new URL(location.href);
+  if (country === 'my') {
+    url.searchParams.set('country', 'my');
+    url.searchParams.delete('vehicle');
+  } else {
+    url.searchParams.delete('country');
+  }
+  if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+}
+
 /* Petit moteur d'affichage : lit le gabarit de la page et le remplit avec les données du composant. */
 (function () {
   class DCLogic {

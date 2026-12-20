@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="My Link Services: concierge for the diaspora in Togo and Malaysia. Housing, driver, household staff, construction monitoring, groceries.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>My Link Services– Concierge in Togo and Malaysia</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="index.css">
+<script src="i18n.js"></script>
+<script src="runtime.js"></script>
+<link rel="stylesheet" href="../compare.css">
+<script src="../compare.js" data-original defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div class="page">
+
+<!-- Héros téléphone -->
+<div class="mlmob hero-m">
+  <div class="hero-m-top">
+    <div class="hero-m-logo"><img src="../img/logo_mark_light.png" alt=""><span class="hero-m-name">MY LINK SERVICES</span></div>
+    <button class="btn-menu" onClick="{{toggleMenu}}" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
+  </div>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+    <div class="hero-m-menu">
+      <a href="#services" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_services}}</a>
+      <a href="#methode" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_method}}</a>
+      <a href="#faq" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_questions}}</a>
+      <div class="hero-m-links">
+        <div class="ios-switch ios-switch-light">
+          <sc-for list="{{countriesLight}}" as="c" hint-placeholder-count="2"><button class="ios-opt ios-opt-light" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+        </div>
+      </div>
+      <div class="hero-m-links">
+        <div class="ios-switch ios-switch-light">
+          <sc-for list="{{langBtnsLight}}" as="l" hint-placeholder-count="2"><button class="ios-opt ios-opt-light" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div class="hero-m-imgs">
+    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
+      <img class="img-cover img-hero" src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
+    </sc-for>
+    <div class="hero-m-veil"></div>
+    <div class="hero-m-copy">
+      <div class="kicker-m">{{t.h_kicker}} · {{placeCaps}}</div>
+      <h1 class="hero-m-title">{{t.h_title_a}}<br><em class="em-accent">{{t.h_title_b}}</em></h1>
+      <p class="hero-m-desc">{{heroDesc}}</p>
+    </div>
+  </div>
+  <div class="mlpills hero-m-pills">
+    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5"><button class="hero-pill" onClick="{{t.pick}}" style="{{t.pillStyle}}">{{t.label}}</button></sc-for>
+  </div>
+  <div class="hero-m-cta">
+    <a   href="devis.html" class="btn-primary-m">{{t.cta_devis}}</a>
+    <a href="#services" class="btn-ghost-m">{{t.cta_services_m}}</a>
+  </div>
+</div>
+
+<!-- Héros (version D) -->
+<div class="mldesk hero-d">
+  <div class="mldesk hero-d-nav">
+    <div class="hero-d-nav-in">
+      <div class="hero-d-logo"><img src="../img/logo_mark_light.png" alt=""><span class="hero-d-name">MY LINK SERVICES</span></div>
+      <div class="hero-d-links">
+        <a href="#services" class="hero-d-link">{{t.nav_services}}</a>
+        <a href="#methode" class="hero-d-link">{{t.nav_method}}</a>
+        <div class="ios-switch">
+          <sc-for list="{{countries}}" as="c" hint-placeholder-count="2">
+            <button class="ios-opt" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+        <div class="ios-switch">
+          <sc-for list="{{langBtns}}" as="l" hint-placeholder-count="2">
+            <button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+          </sc-for>
+        </div>
+        <a href="devis.html" class="btn-nav-cta">{{t.nav_devis}}</a>
+      </div>
+    </div>
+  </div>
+  <div class="mldesk hero-d-main">
+    <div class="hero-d-copy">
+      <div class="kicker-d">{{t.h_kicker}} · {{placeCaps}}</div>
+      <h1 class="hero-d-title">{{t.h_title_a}}<br><em class="em-accent">{{t.h_title_b}}</em></h1>
+      <div class="hero-d-tabs">
+        <span class="tabs-label">{{t.h_tabs_label}}</span>
+        <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
+          <button class="mltab hero-tab" onClick="{{t.pick}}" style="{{t.tabStyle}}">{{t.label}}<span class="tab-line"></span><sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><span class="tab-fill"></span></sc-if></button>
+        </sc-for>
+      </div>
+      <p class="hero-d-desc">{{heroDesc}}</p>
+      <div class="hero-d-actions">
+        <a href="devis.html" class="btn-primary-d">{{t.cta_devis}}</a>
+        <a href="#services" class="hero-d-more">{{t.cta_services_d}}</a>
+      </div>
+    </div>
+    <div class="hero-d-visual">
+      <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
+        <img class="img-cover img-hero" src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
+      </sc-for>
+      <div class="hero-d-caption">{{heroCaption}}</div>
+    </div>
+  </div>
+  <div class="mldesk hero-d-marquee" aria-hidden="true">MY LINK SERVICES</div>
+</div>
+
+<!-- Engagements -->
+<div class="engage">
+  <div class="engage-in">
+    <div class="engage-item">
+      <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 98c0-16 10-26 24-26s24 10 24 26" fill="#E4E4E4"/>
+        <circle cx="42" cy="52" r="13" fill="#FFFFFF"/>
+        <path d="M58 98c0-14 9-23 21-23s21 9 21 23"/>
+        <circle cx="79" cy="58" r="11"/>
+        <path d="M100 12c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#E80101" stroke="#E80101"/>
+        <circle cx="100" cy="26" r="4.5" fill="#FFFFFF" stroke="#FFFFFF"/>
+        <path d="M12 98h106"/>
+        <path d="M70 20l2 4M66 28l-3 1M26 24l1 3M20 30h3" stroke-width="1.2"/>
+      </svg>
+      <div class="engage-title">{{t.e1_t}}</div>
+      <p class="engage-desc">{{t.e1_d}}</p>
+    </div>
+    <div class="engage-item">
+      <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="34" width="94" height="62" rx="6"/>
+        <path d="M44 34l7-12h28l7 12"/>
+        <rect x="24" y="40" width="16" height="8" rx="2" fill="#E4E4E4"/>
+        <circle cx="65" cy="65" r="20" fill="#E4E4E4"/>
+        <circle cx="65" cy="65" r="12" fill="#FFFFFF"/>
+        <circle cx="65" cy="65" r="5" fill="#1E1A1D"/>
+        <circle cx="100" cy="44" r="3" fill="#E80101" stroke="#E80101"/>
+        <path d="M104 14v8M100 18h8M116 26l4-4M22 18l3 4M14 24l4 1" stroke-width="1.2"/>
+      </svg>
+      <div class="engage-title">{{t.e2_t}}</div>
+      <p class="engage-desc">{{t.e2_d}}</p>
+    </div>
+    <div class="engage-item">
+      <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38 8h54v88l-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5z" fill="#FFFFFF"/>
+        <path d="M38 8h54v14H38z" fill="#E4E4E4"/>
+        <path d="M48 34h34M48 44h24M48 54h30M48 64h18"/>
+        <path d="M70 76h12" stroke-width="2.4"/>
+        <circle cx="98" cy="74" r="13" fill="#E80101" stroke="#E80101"/>
+        <path d="M92 74l4 4 8-8" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M22 30l4 2M20 40h5M108 20l3-3M112 28h4" stroke-width="1.2"/>
+      </svg>
+      <div class="engage-title">{{t.e3_t}}</div>
+      <p class="engage-desc">{{t.e3_d}}</p>
+    </div>
+    <div class="engage-item">
+      <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="14" width="44" height="84" rx="8" fill="#FFFFFF"/>
+        <path d="M30 26h44M30 84h44"/>
+        <rect x="30" y="26" width="44" height="58" fill="#E4E4E4"/>
+        <path d="M48 20h8M50 91h4"/>
+        <path d="M66 40h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H86l-10 9v-9h-10a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="#E80101" stroke="#E80101"/>
+        <circle cx="76" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/><circle cx="88" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/><circle cx="100" cy="55" r="2.2" fill="#FFFFFF" stroke="#FFFFFF"/>
+        <path d="M110 22l2 5M118 30l-4 1M18 40l4 2M16 50h4" stroke-width="1.2"/>
+      </svg>
+      <div class="engage-title">{{t.e4_t}}</div>
+      <p class="engage-desc">{{t.e4_d}}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <div class="intro-label">{{t.in_label}}</div>
+  <div class="intro-body">
+    <p class="intro-text">{{t.in_t1}} <em class="em-violet">{{t.in_t2}}</em></p>
+    <p class="intro-p">{{t.in_p}}</p>
+  </div>
+</div>
+
+<!-- Services -->
+<div id="services" class="services">
+  <div class="services-in">
+  <div class="services-head">
+    <h2 class="services-title">{{t.s_title_a}} <em>{{t.s_title_b}}</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="services-list">
+      <sc-for list="{{svcRows}}" as="r" hint-placeholder-count="9">
+        <button class="mltab svc-row" onClick="{{r.pick}}" style="{{r.rowStyle}}"><span>{{r.t}}</span><span class="svc-arrow">{{r.arrow}}</span></button>
+        <sc-if value="{{r.active}}" hint-placeholder-val="{{false}}">
+          <div class="mlinline svc-inline">
+            <sc-if value="{{r.img}}" hint-placeholder-val="{{true}}"><img class="img-inline" src="{{r.img}}" alt="{{r.t}}" style="{{r.inlineImg}}"></sc-if>
+            <div class="svc-inline-tag">{{r.price}}</div>
+            <p class="svc-inline-d">{{r.d}}</p>
+            <a href="devis.html" class="btn-svc">{{t.svc_cta}}</a>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+    <div class="mlpanel svc-panel">
+      <div class="svc-visual">
+        <sc-for list="{{svcRows}}" as="r" hint-placeholder-count="9">
+          <sc-if value="{{r.img}}" hint-placeholder-val="{{true}}"><img class="img-cover img-svc" src="{{r.img}}" alt="{{r.t}}" style="{{r.imgStyle}}"></sc-if>
+        </sc-for>
+        <sc-if value="{{svcNoImg}}" hint-placeholder-val="{{false}}">
+          <div class="svc-empty">{{svcCur.t}}</div>
+        </sc-if>
+        <div class="svc-panel-caption">{{svcCur.price}}</div>
+      </div>
+      <p class="svc-panel-d">{{svcCur.d}}</p>
+      <a href="devis.html" class="btn-svc-panel">{{t.svc_cta}}</a>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- Méthode -->
+<div id="methode" class="method">
+  <div class="method-in">
+    <div class="method-head">
+      <div class="method-label">{{t.m_label}}</div>
+      <h2 class="method-title">{{t.m_t1}} <em>{{t.m_t2}}</em></h2>
+    </div>
+    <div class="method-steps">
+      <div class="method-line"></div>
+      <div class="method-grid">
+        <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+          <div class="{{st.cls}}">
+            <div class="step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"/></svg></div>
+            <div class="step-body">
+              <div class="step-k">{{t.m_step}} {{st.k}}</div>
+              <h4 class="step-title">{{st.t}}</h4>
+              <p class="step-d">{{st.d}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Packs -->
+<div class="packs">
+  <div class="packs-in">
+  <div class="packs-label">{{t.p_label}}</div>
+  <h2 class="packs-title">{{t.p_title}}</h2>
+  <div class="packs-row">
+    <sc-for list="{{packs}}" as="k" hint-placeholder-count="3">
+      <div class="pack">
+        <div class="pack-name">{{k.name}}</div>
+        <div class="pack-price">{{k.price}}<span>{{t.p_per_month}}</span></div>
+        <p class="pack-missions">{{k.missions}}</p>
+        <a href="devis.html" class="pack-link">{{t.p_choose}} {{k.name}} →</a>
+      </div>
+    </sc-for>
+  </div>
+  </div>
+</div>
+
+<!-- Simulateur -->
+<div id="devis" class="sim">
+  <div class="sim-in">
+    <div class="sim-copy">
+      <div class="sim-label">{{t.sim_label}}</div>
+      <h2 class="sim-title">{{t.sim_title}}</h2>
+      <p class="sim-d">{{t.sim_d}}</p>
+    </div>
+    <div class="sim-box">
+      <h3 class="sim-box-title">{{t.sim_sejour}} · {{countryName}}</h3>
+      <div class="sim-label-dim">{{t.sim_services}}</div>
+      <div class="opt-row">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
+          <button class="opt-btn" onClick="{{o.toggle}}" style="{{o.style}}">{{o.label}}</button>
+        </sc-for>
+      </div>
+      <div class="sim-label-dim">{{t.sim_duree}}</div>
+      <div class="days-row">
+        <button class="day-btn" onClick="{{less}}" aria-label="{{t.aria_day_less}}">–</button>
+        <span class="days-val">{{days}} {{t.days_unit}}</span>
+        <button class="day-btn" onClick="{{more}}" aria-label="{{t.aria_day_more}}">+</button>
+      </div>
+      <div class="sim-lines">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+          <div class="sim-line"><span>{{l.label}}</span><span>{{l.amount}}</span></div>
+        </sc-for>
+      </div>
+      <div class="sim-total">
+        <div><div class="sim-est-label">{{t.sim_estimation}}</div><div class="sim-total-amt">{{total}}</div></div>
+        <div class="sim-alt">{{alt}}<br>{{t.sim_confirm}}</div>
+      </div>
+      <a href="devis.html" class="btn-sim">{{t.sim_cta}}</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="faq">
+  <h2 class="faq-title">{{t.f_title}}</h2>
+  <div class="faq-list">
+    <sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+      <div class="faq-item">
+        <button class="faq-q" onClick="{{f.toggle}}">{{f.q}}<span class="faq-sign">{{f.sign}}</span></button>
+        <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p class="faq-a">{{f.a}}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<!-- Appel final -->
+<div class="cta">
+  <h2 class="cta-title">{{t.cta_title}}</h2>
+  <p class="cta-sub">{{t.cta_sub}}</p>
+  <div class="cta-actions">
+    <a href="devis.html" class="btn-primary-cta">{{t.cta_devis}}</a>
+    <a href="mailto:mylinkservice77@gmail.com" class="btn-mail">{{t.cta_mail}}</a>
+  </div>
+</div>
+
+<!-- Pied de page -->
+<div class="footer">
+  <div class="footer-in">
+    <div><img src="../img/logo_full.png" alt="My Link Services" class="footer-logo"><p class="footer-tag">{{t.ft_tag}}</p></div>
+    <div><div class="footer-h">{{t.ft_services_h}}</div><div>{{t.ft_s1}}</div><div>{{t.ft_s2}}</div></div>
+    <div><div class="footer-h">{{t.ft_contact_h}}</div><div>WhatsApp +228 72 23 39 69</div><div>mylinkservice77@gmail.com</div></div>
+  </div>
+  <div class="footer-copy">© 2026 My Link Services</div>
+</div>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.metaTitle = 'idx_title'; this.metaDesc = 'idx_desc';
+    this.state = { svcOpen: -1, country: new URLSearchParams(location.search).get('country') === 'my' ? 'my' : 'tg', picked: ['appart', 'voiture', 'aero'], days: 10, open: 0,
+      lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
+  }
+  componentDidMount() { this.startHero(); this.applyLang(this.state.lang); }
+  componentWillUnmount() { clearInterval(this.ht); }
+  setLang(l) { localStorage.setItem('ml-lang', l); this.setState({ lang: l }); this.applyLang(l); }
+  applyLang(l) {
+    document.documentElement.lang = l === 'en' ? 'en' : 'fr';
+    document.title = mlT(l, this.metaTitle);
+    const m = document.querySelector('meta[name="description"]'); if (m) m.content = mlT(l, this.metaDesc);
+  }
+  startHero() { clearInterval(this.ht); this.ht = setInterval(() => this.setState({ hi: ((this.state.hi || 0) + 1) % 5 }), 5000); }
+  renderVals() {
+    const s = this.state;
+    const lang = s.lang || 'en';
+    const t = {};
+    Object.keys(MLI18N.en).forEach((k) => { t[k] = mlT(lang, k); });
+    const tg = s.country === 'tg';
+    const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
+    const countries = [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c,
+      style: (c.id === s.country ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+      pick: () => this.setState({ country: c.id }) }));
+    const OPTS = [
+      { id: 'appart', key: 'opt_appart', unit: 40, perDay: true },
+      { id: 'voiture', key: 'opt_voiture', unit: 60, perDay: true },
+      { id: 'aero', key: 'opt_aero', unit: 30, perDay: false },
+      { id: 'menage', key: 'opt_menage', unit: 30, perDay: false },
+      { id: 'courses', key: 'opt_courses', unit: 20, perDay: false },
+      { id: 'chantier', key: 'opt_chantier', unit: 60, perDay: false }
+    ];
+    let total = 0;
+    const lines = [];
+    const opts = OPTS.map((o) => {
+      const on = s.picked.includes(o.id);
+      if (on) { const amt = o.perDay ? o.unit * s.days : o.unit; total += amt; lines.push({ label: t[o.key] + (o.perDay ? ' · ' + s.days + ' ' + t.days_unit + ' × ' + o.unit + ' €' : ''), amount: amt.toLocaleString('fr-FR') + ' €' }); }
+      return { ...o, label: t[o.key],
+        style: (on ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
+        toggle: () => this.setState({ picked: on ? s.picked.filter((x) => x !== o.id) : [...s.picked, o.id] }) };
+    });
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const STEPS = [
+        /* Icônes : message, validation, lieu, appareil photo */
+        { k: '01', key: 'st1', icon: 'M4 5h16v11H10l-4 3.5V16H4z' },
+        { k: '02', key: 'st2', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16.2 9.5' },
+        { k: '03', key: 'st3', icon: 'M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 7.3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z' },
+        { k: '04', key: 'st4', icon: 'M3.5 8h3.8l1.9-2.8h5.6L16.7 8h3.8v11h-17zM12 10.5a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z' }
+      ];
+    const ROWS = [
+      { key: 'appart', img: '../img/appart.jpg', pos: '85% 80%' },
+      { key: 'voiture', img: '../img/voiture.jpg', pos: '70% 20%' },
+      { key: 'perso', img: '../img/nounou.jpg' },
+      { key: 'chantier', img: '../img/chantier.jpg' },
+      { key: 'courses', img: '../img/livraison.jpg', pos: '50% 40%' },
+      { key: 'prep', img: '../img/cuisine.jpg', pos: '50% 40%' },
+      { key: 'aero', img: '' },
+      { key: 'demarches', img: '' },
+      { key: 'terrain', img: '' }
+    ];
+    const faqKeys = ['f1', 'f2', 'f3', 'f4'];
+    const HT = [
+      ['logement', '../img/appart.jpg', '85% 80%'],
+      ['chauffeur', '../img/voiture.jpg', '70% 20%'],
+      ['chantier', '../img/chantier.jpg', '50% 30%'],
+      ['famille', '../img/nounou.jpg', '50% 30%'],
+      ['quotidien', '../img/livraison.jpg', '50% 40%']
+    ];
+    const hi = s.hi || 0;
+    const sa = s.svcActive || 0;
+    const langBtns = [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+      style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+      pick: () => this.setLang(c.id) }));
+    return {
+      t,
+      heroDesc: t['ht_' + HT[hi][0] + '_d'],
+      heroCaption: t['ht_' + HT[hi][0] + '_c'],
+      heroTabs: HT.map(([key, img, pos], k) => ({
+        n: '0' + (k + 1), label: t['ht_' + key], img,
+        imgStyle: 'object-position: ' + pos + '; opacity: ' + (k === hi ? 1 : 0),
+        active: k === hi,
+        tabStyle: 'font-weight: ' + (k === hi ? 'var(--fwa)' : 'var(--fw)') + '; opacity: ' + (k === hi ? 1 : .45),
+        pillStyle: (k === hi ? 'background: #fff; color: #2A0631; border: 1px solid #fff; font-weight: var(--fwa)' : 'background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35)'),
+        pick: () => { this.setState({ hi: k }); this.startHero(); }
+      })),
+      countries,
+      countriesLight: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: (c.id === s.country ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'), pick: () => this.setState({ country: c.id, menuOpen: false }) })),
+      langBtns,
+      langBtnsLight: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+        style: (c.id === lang ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'),
+        pick: () => this.setLang(c.id) })),
+      menuOpen: !!s.menuOpen,
+      menuIcon: s.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      countryName: countryLabel(s.country),
+      placeCaps: countryLabel(s.country).toUpperCase(),
+      svcRows: ROWS.map((r, k) => ({ ...r,
+        t: t['svc_' + r.key + '_n'], d: t['svc_' + r.key + '_d'], price: t['svc_' + r.key + '_p'],
+        arrow: sa === k ? '→' : '+', active: sa === k,
+        inlineImg: 'object-position: ' + (r.pos || '50% 30%'),
+        rowStyle: 'color: ' + (sa === k ? '#620174' : '#1E1A1D') + '; font-weight: ' + (sa === k ? 'var(--fwa)' : 'var(--fw)') + '; opacity: ' + (sa === k ? 1 : .75),
+        imgStyle: 'object-position: ' + (r.pos || '50% 30%') + '; opacity: ' + (sa === k ? 1 : 0),
+        pick: () => { if (this.state.svcActive !== k) this.setState({ svcActive: k }); } })),
+      svcCur: (() => { const r = ROWS[sa]; return { t: t['svc_' + r.key + '_n'], d: t['svc_' + r.key + '_d'], price: t['svc_' + r.key + '_p'] }; })(),
+      svcNoImg: !ROWS[sa].img,
+      steps: STEPS.map((st, k) => ({ k: st.k, icon: st.icon, cls: k === STEPS.length - 1 ? 'method-step method-step-last' : 'method-step', t: t[st.key + '_t'], d: t[st.key + '_d'] })),
+
+      packs: [
+        { name: 'BASIC', price: '150 €', missions: t.p_basic_m },
+        { name: 'PREMIUM', price: '250 €', missions: t.p_premium_m },
+        { name: 'VIP', price: '400 €', missions: t.p_vip_m }
+      ],
+      opts,
+      lines,
+      days: s.days,
+      less: () => this.setState({ days: Math.max(1, s.days - 1) }),
+      more: () => this.setState({ days: Math.min(60, s.days + 1) }),
+      total: fmt(total) + ' €',
+      alt: tg ? '≈ ' + fmt(Math.round(total * 655.957 / 1000) * 1000) + ' FCFA' : t.price_indicative,
+      faq: faqKeys.map((k, i) => ({ q: t[k + '_q'], a: t[k + '_a'], open: s.open === i, sign: s.open === i ? '–' : '+', toggle: () => this.setState({ open: s.open === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

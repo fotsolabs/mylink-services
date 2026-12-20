@@ -10,7 +10,11 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="index.css">
 <script src="i18n.js"></script>
+<script src="fleet.js"></script>
 <script src="runtime.js"></script>
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -18,7 +22,12 @@
 
 <div class="page">
 
-<!-- Héros téléphone -->
+<section class="showcase" aria-label="{{t.nav_services}}" data-paused="{{paused}}">
+  <div class="scene" aria-hidden="true">
+    <sc-for list="{{heroTabs}}" as="slide">
+      <img class="img-cover" src="{{slide.img}}" alt="" style="{{slide.position}}" data-current="{{slide.active}}">
+    </sc-for>
+  </div>
 <div class="mlmob hero-m">
   <div class="hero-m-top">
     <div class="hero-m-logo"><img src="img/logo_mark_light.png" alt=""><span class="hero-m-name">MY LINK SERVICES</span></div>
@@ -41,28 +50,7 @@
       </div>
     </div>
   </sc-if>
-  <div class="hero-m-imgs">
-    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
-      <img class="img-cover img-hero" src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
-    </sc-for>
-    <div class="hero-m-veil"></div>
-    <div class="hero-m-copy">
-      <div class="kicker-m">{{t.h_kicker}} · {{placeCaps}}</div>
-      <h1 class="hero-m-title">{{t.h_title_a}}<br><em class="em-accent">{{t.h_title_b}}</em></h1>
-      <p class="hero-m-desc">{{heroDesc}}</p>
-    </div>
-  </div>
-  <div class="mlpills hero-m-pills">
-    <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5"><button class="hero-pill" onClick="{{t.pick}}" style="{{t.pillStyle}}">{{t.label}}</button></sc-for>
-  </div>
-  <div class="hero-m-cta">
-    <a   href="devis.html" class="btn-primary-m">{{t.cta_devis}}</a>
-    <a href="#services" class="btn-ghost-m">{{t.cta_services_m}}</a>
-  </div>
 </div>
-
-<!-- Héros (version D) -->
-<div class="mldesk hero-d">
   <div class="mldesk hero-d-nav">
     <div class="hero-d-nav-in">
       <div class="hero-d-logo"><img src="img/logo_mark_light.png" alt=""><span class="hero-d-name">MY LINK SERVICES</span></div>
@@ -79,35 +67,37 @@
             <button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
           </sc-for>
         </div>
-        <a href="devis.html" class="btn-nav-cta">{{t.nav_devis}}</a>
+        <a href="{{quoteUrl}}" class="btn-nav-cta">{{t.nav_devis}}</a>
       </div>
     </div>
   </div>
-  <div class="mldesk hero-d-main">
-    <div class="hero-d-copy">
-      <div class="kicker-d">{{t.h_kicker}} · {{placeCaps}}</div>
-      <h1 class="hero-d-title">{{t.h_title_a}}<br><em class="em-accent">{{t.h_title_b}}</em></h1>
-      <div class="hero-d-tabs">
-        <span class="tabs-label">{{t.h_tabs_label}}</span>
-        <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
-          <button class="mltab hero-tab" onClick="{{t.pick}}" style="{{t.tabStyle}}">{{t.label}}<span class="tab-line"></span><sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><span class="tab-fill"></span></sc-if></button>
-        </sc-for>
-      </div>
-      <p class="hero-d-desc">{{heroDesc}}</p>
-      <div class="hero-d-actions">
-        <a href="devis.html" class="btn-primary-d">{{t.cta_devis}}</a>
-        <a href="#services" class="hero-d-more">{{t.cta_services_d}}</a>
+  <div class="story">
+    <div class="story-copy" aria-live="{{live}}">
+      <div class="story-label">{{t.h_kicker}} · {{placeCaps}}</div>
+      <h1>{{headline}}<br><em>{{accent}}</em></h1>
+      <p>{{heroDesc}}</p>
+      <div class="story-actions">
+        <a href="{{quoteUrl}}">{{t.cta_devis}} <span aria-hidden="true">↗</span></a>
+        <a href="#services">{{t.cta_services_m}}</a>
       </div>
     </div>
-    <div class="hero-d-visual">
-      <sc-for list="{{heroTabs}}" as="t" hint-placeholder-count="5">
-        <img class="img-cover img-hero" src="{{t.img}}" alt="{{t.label}}" style="{{t.imgStyle}}">
-      </sc-for>
-      <div class="hero-d-caption">{{heroCaption}}</div>
+    <div class="story-controls">
+      <button onClick="{{toggleHero}}" aria-label="{{playLabel}}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"/></svg>
+      </button>
+      <button onClick="{{previousHero}}" aria-label="{{t.prevPhoto}}">←</button>
+      <button onClick="{{nextHero}}" aria-label="{{t.nextPhoto}}">→</button>
     </div>
   </div>
-  <div class="mldesk hero-d-marquee" aria-hidden="true">MY LINK SERVICES</div>
-</div>
+  <div class="filmstrip">
+    <sc-for list="{{heroTabs}}" as="slide">
+      <button onClick="{{slide.pick}}" aria-label="{{slide.label}}" aria-current="{{slide.active}}">
+        <img src="{{slide.img}}" alt="" style="{{slide.position}}">
+        <span>{{slide.label}}</span>
+      </button>
+    </sc-for>
+  </div>
+</section>
 
 <!-- Engagements -->
 <div class="engage">
@@ -124,7 +114,7 @@
         <path d="M70 20l2 4M66 28l-3 1M26 24l1 3M20 30h3" stroke-width="1.2"/>
       </svg>
       <div class="engage-title">{{t.e1_t}}</div>
-      <p class="engage-desc">{{t.e1_d}}</p>
+      <p class="engage-desc">{{teamDetail}}</p>
     </div>
     <div class="engage-item">
       <svg aria-hidden="true" width="130" height="110" viewBox="0 0 130 110" fill="none" stroke="#1E1A1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -193,7 +183,7 @@
             <sc-if value="{{r.img}}" hint-placeholder-val="{{true}}"><img class="img-inline" src="{{r.img}}" alt="{{r.t}}" style="{{r.inlineImg}}"></sc-if>
             <div class="svc-inline-tag">{{r.price}}</div>
             <p class="svc-inline-d">{{r.d}}</p>
-            <a href="devis.html" class="btn-svc">{{t.svc_cta}}</a>
+            <a href="{{quoteUrl}}" class="btn-svc">{{t.svc_cta}}</a>
           </div>
         </sc-if>
       </sc-for>
@@ -209,11 +199,31 @@
         <div class="svc-panel-caption">{{svcCur.price}}</div>
       </div>
       <p class="svc-panel-d">{{svcCur.d}}</p>
-      <a href="devis.html" class="btn-svc-panel">{{t.svc_cta}}</a>
+      <a href="{{quoteUrl}}" class="btn-svc-panel">{{t.svc_cta}}</a>
     </div>
   </div>
   </div>
 </div>
+
+<sc-if value="{{showFleet}}">
+  <section id="fleet" class="services-in">
+    <h2 class="services-title">{{t.fleetTitle}} <em>{{t.fleetWord}}</em></h2>
+    <p class="fleet-note">{{t.fleetNote}}</p>
+    <div class="fleet-grid">
+      <sc-for list="{{cars}}" as="car">
+        <article>
+          <button class="fleet-photo" onClick="{{car.open}}" aria-label="{{t.photos}} · {{car.name}}">
+            <img loading="lazy" src="{{car.cover}}" alt="{{car.name}}">
+            <span>{{t.photos}} · {{car.count}}</span>
+          </button>
+          <div class="fleet-category">{{car.category}}</div>
+          <h3>{{car.name}}</h3>
+          <a class="fleet-link" href="{{car.quote}}">{{t.fleetQuote}} →</a>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
 
 <!-- Méthode -->
 <div id="methode" class="method">
@@ -251,7 +261,7 @@
         <div class="pack-name">{{k.name}}</div>
         <div class="pack-price">{{k.price}}<span>{{t.p_per_month}}</span></div>
         <p class="pack-missions">{{k.missions}}</p>
-        <a href="devis.html" class="pack-link">{{t.p_choose}} {{k.name}} →</a>
+        <a href="{{quoteUrl}}" class="pack-link">{{t.p_choose}} {{k.name}} →</a>
       </div>
     </sc-for>
   </div>
@@ -289,7 +299,7 @@
         <div><div class="sim-est-label">{{t.sim_estimation}}</div><div class="sim-total-amt">{{total}}</div></div>
         <div class="sim-alt">{{alt}}<br>{{t.sim_confirm}}</div>
       </div>
-      <a href="devis.html" class="btn-sim">{{t.sim_cta}}</a>
+      <a href="{{quoteUrl}}" class="btn-sim">{{t.sim_cta}}</a>
     </div>
   </div>
 </div>
@@ -312,7 +322,7 @@
   <h2 class="cta-title">{{t.cta_title}}</h2>
   <p class="cta-sub">{{t.cta_sub}}</p>
   <div class="cta-actions">
-    <a href="devis.html" class="btn-primary-cta">{{t.cta_devis}}</a>
+    <a href="{{quoteUrl}}" class="btn-primary-cta">{{t.cta_devis}}</a>
     <a href="mailto:mylinkservice77@gmail.com" class="btn-mail">{{t.cta_mail}}</a>
   </div>
 </div>
@@ -330,22 +340,53 @@
 </div>
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5900}}'>
+// Service key, photo, then horizontal crop for Togo and Malaysia.
+const HT = [
+  ['arrival', 'arrival', 90, 84],
+  ['logement', 'apartment', 66, 90],
+  ['chauffeur', 'chauffeur', 87, 81],
+  ['chantier', 'construction', 68, 80],
+  ['famille', 'housekeeping', 62, 74],
+  ['quotidien', 'groceries', 79, 83]
+];
+
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.metaTitle = 'idx_title'; this.metaDesc = 'idx_desc';
-    this.state = { svcOpen: -1, country: 'tg', picked: ['appart', 'voiture', 'aero'], days: 10, open: 0,
+    this.state = { paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches, svcOpen: -1, country: mlCountry(), picked: ['appart', 'voiture', 'aero'], days: 10, open: 0,
       lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
   }
-  componentDidMount() { this.startHero(); this.applyLang(this.state.lang); }
-  componentWillUnmount() { clearInterval(this.ht); }
+  componentDidMount() {
+    this.applyLang(this.state.lang);
+    const hero = document.querySelector('.showcase');
+    // The active thumbnail's progress animation is the slideshow clock.
+    hero.addEventListener('animationend', e => {
+      if (e.animationName === 'mlfill' && e.target.matches('.filmstrip button[aria-current="true"]')) this.stepHero(1);
+    });
+    let start;
+    hero.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 && !e.target.closest('.hero-m-menu') ? e.touches[0] : null;
+    }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      if (!start) return;
+      const end = e.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) this.stepHero(dx < 0 ? 1 : -1);
+      start = null;
+    });
+  }
+  selectCountry(country) {
+    mlSaveCountry(country);
+    this.setState({ country, menuOpen: false });
+  }
+  stepHero(delta) { this.setState({ hi: ((this.state.hi || 0) + delta + HT.length) % HT.length }); }
   setLang(l) { localStorage.setItem('ml-lang', l); this.setState({ lang: l }); this.applyLang(l); }
   applyLang(l) {
     document.documentElement.lang = l === 'en' ? 'en' : 'fr';
     document.title = mlT(l, this.metaTitle);
     const m = document.querySelector('meta[name="description"]'); if (m) m.content = mlT(l, this.metaDesc);
   }
-  startHero() { clearInterval(this.ht); this.ht = setInterval(() => this.setState({ hi: ((this.state.hi || 0) + 1) % 5 }), 5000); }
   renderVals() {
     const s = this.state;
     const lang = s.lang || 'en';
@@ -355,7 +396,7 @@ class Component extends DCLogic {
     const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
     const countries = [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c,
       style: (c.id === s.country ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
-      pick: () => this.setState({ country: c.id }) }));
+      pick: () => this.selectCountry(c.id) }));
     const OPTS = [
       { id: 'appart', key: 'opt_appart', unit: 40, perDay: true },
       { id: 'voiture', key: 'opt_voiture', unit: 60, perDay: true },
@@ -381,25 +422,19 @@ class Component extends DCLogic {
         { k: '03', key: 'st3', icon: 'M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 7.3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z' },
         { k: '04', key: 'st4', icon: 'M3.5 8h3.8l1.9-2.8h5.6L16.7 8h3.8v11h-17zM12 10.5a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z' }
       ];
+    const photo = name => 'img/slideshow/' + (tg ? '' : 'my/') + name + '.webp';
     const ROWS = [
-      { key: 'appart', img: 'img/appart.jpg', pos: '85% 80%' },
-      { key: 'voiture', img: 'img/voiture.jpg', pos: '70% 20%' },
-      { key: 'perso', img: 'img/nounou.jpg' },
-      { key: 'chantier', img: 'img/chantier.jpg' },
-      { key: 'courses', img: 'img/livraison.jpg', pos: '50% 40%' },
-      { key: 'prep', img: 'img/cuisine.jpg', pos: '50% 40%' },
-      { key: 'aero', img: '' },
+      { key: 'appart', img: tg ? 'img/appart.jpg' : photo('apartment'), pos: tg ? '85% 80%' : '90% center' },
+      { key: 'voiture', img: tg ? 'img/fleet/bmw.webp' : photo('chauffeur'), pos: tg ? 'center' : '81% center' },
+      { key: 'perso', img: tg ? 'img/nounou.jpg' : photo('housekeeping'), pos: tg ? null : '74% center' },
+      { key: 'chantier', img: tg ? 'img/chantier.jpg' : photo('construction'), pos: tg ? null : '80% center' },
+      { key: 'courses', img: tg ? 'img/livraison.jpg' : photo('groceries'), pos: tg ? '50% 40%' : '83% center' },
+      { key: 'prep', img: tg ? 'img/cuisine.jpg' : photo('kitchen'), pos: tg ? '50% 40%' : '88% center' },
+      { key: 'aero', img: photo('arrival'), pos: tg ? '90% center' : '84% center' },
       { key: 'demarches', img: '' },
       { key: 'terrain', img: '' }
     ];
     const faqKeys = ['f1', 'f2', 'f3', 'f4'];
-    const HT = [
-      ['logement', 'img/appart.jpg', '85% 80%'],
-      ['chauffeur', 'img/voiture.jpg', '70% 20%'],
-      ['chantier', 'img/chantier.jpg', '50% 30%'],
-      ['famille', 'img/nounou.jpg', '50% 30%'],
-      ['quotidien', 'img/livraison.jpg', '50% 40%']
-    ];
     const hi = s.hi || 0;
     const sa = s.svcActive || 0;
     const langBtns = [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
@@ -407,18 +442,28 @@ class Component extends DCLogic {
       pick: () => this.setLang(c.id) }));
     return {
       t,
+      quoteUrl: tg ? 'devis.html' : 'devis.html?country=my',
+      teamDetail: tg ? t.e1_d : t.e1_my,
+      showFleet: tg,
+      cars: fleet(t).map(car => ({ ...car, count: car.photos.length, open: () => showFleet(car, t) })),
       heroDesc: t['ht_' + HT[hi][0] + '_d'],
-      heroCaption: t['ht_' + HT[hi][0] + '_c'],
-      heroTabs: HT.map(([key, img, pos], k) => ({
-        n: '0' + (k + 1), label: t['ht_' + key], img,
-        imgStyle: 'object-position: ' + pos + '; opacity: ' + (k === hi ? 1 : 0),
+      headline: t['story_' + HT[hi][0]][0],
+      accent: t['story_' + HT[hi][0]][1],
+      paused: s.paused || s.menuOpen || false,
+      live: s.paused ? 'polite' : 'off',
+      playLabel: s.paused ? t.heroPlay : t.heroPause,
+      playIcon: s.paused ? 'M3 1L15 8L3 15Z' : 'M3 2H6V14H3Z M10 2H13V14H10Z',
+      toggleHero: () => this.setState({ paused: !s.paused }),
+      previousHero: () => this.stepHero(-1),
+      nextHero: () => this.stepHero(1),
+      heroTabs: HT.map(([key, name, tgPos, myPos], k) => ({
+        label: t['story_' + key][2], img: photo(name),
+        position: 'object-position: ' + (tg ? tgPos : myPos) + '% center',
         active: k === hi,
-        tabStyle: 'font-weight: ' + (k === hi ? 'var(--fwa)' : 'var(--fw)') + '; opacity: ' + (k === hi ? 1 : .45),
-        pillStyle: (k === hi ? 'background: #fff; color: #2A0631; border: 1px solid #fff; font-weight: var(--fwa)' : 'background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35)'),
-        pick: () => { this.setState({ hi: k }); this.startHero(); }
+        pick: () => this.setState({ hi: k })
       })),
       countries,
-      countriesLight: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: (c.id === s.country ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'), pick: () => this.setState({ country: c.id, menuOpen: false }) })),
+      countriesLight: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: (c.id === s.country ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'), pick: () => this.selectCountry(c.id) })),
       langBtns,
       langBtnsLight: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
         style: (c.id === lang ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'),
