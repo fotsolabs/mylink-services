@@ -56,11 +56,11 @@ function versionBar(base, original, go, quote) {
     bar.replaceChildren(...(quote ? [
       ['original/devis.html', fr ? 'Initiale' : 'Original', ''],
       ['devis.html', fr ? 'Actuelle' : 'Current', ''],
-      ['new-devis.html', fr ? 'Nouvelle version' : 'New version', '']
+      ['new-devis.html', fr ? 'Version alternative' : 'Alternative version', '']
     ] : [
       ['original/index.html', fr ? 'Initiale' : 'Original', ''],
       ['index.html', fr ? 'Actuelle' : 'Current', ''],
-      ['new-version.html', fr ? 'Nouvelle version' : 'New version', '']
+      ['new-version.html', fr ? 'Version alternative' : 'Alternative version', '']
     ]).map(([path, name, detail]) => {
       const b = document.createElement('button');
       b.type = 'button';
