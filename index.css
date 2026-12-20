@@ -94,7 +94,7 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 @container(max-width:700px){
   .showcase{--edge:5.5cqw;min-height:max(720px,100svh)}
   .scene{bottom:auto;height:min(67%,134cqw)}
-  .scene:after{background:linear-gradient(180deg,#15071dba,transparent 28%,#20092522 45%,#200925 100%)}
+  .scene:after{background:linear-gradient(180deg,#2A0631,#2A063100 30%),linear-gradient(180deg,transparent 28%,#20092522 45%,#200925 100%)}
   .story{flex-direction:column-reverse;align-items:stretch;justify-content:flex-start;padding:clamp(240px,32svh,440px) var(--edge) 16px;gap:18px}
   .story-label{font-size:10px;letter-spacing:2px}
   .story h1{font-size:clamp(36px,11.2cqw,62px);margin:14px 0;line-height:1.06}

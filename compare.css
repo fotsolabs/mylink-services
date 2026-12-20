@@ -8,7 +8,7 @@
 @media(max-width:700px){.version-bar button{padding:0 11px}}
 @media print{.version-bar{display:none}}
 /* Devis : la barre reste en haut de page, le bas sert au total */
-.version-bar.on-quote{position:static;transform:none;justify-content:center;border-radius:0;box-shadow:none}
+.version-bar.on-quote{background:#2A0631;position:static;transform:none;justify-content:center;border-radius:0;box-shadow:none}
 
 /* Mode sombre */
 .theme-switch{position:fixed;z-index:100;right:18px;bottom:18px;padding:11px 16px;border:1px solid #ffffff9c;border-radius:999px;color:#fff;background:#4b0a57;box-shadow:0 7px 24px #21052845;font:600 13px Inter,sans-serif;cursor:pointer}

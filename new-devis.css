@@ -147,3 +147,7 @@
 [data-theme=dark] .btn-wa:hover{background:#9E161E}
 [data-theme=dark] .tile[aria-pressed=true] i{border-color:#D64550}
 [data-theme=dark] .tile[aria-pressed=true]{box-shadow:0 0 0 4px #D64550}
+/* Anglais sur téléphone : titre sur deux lignes, sinon le casque couvre « quote » */
+@container(max-width:700px){html[lang=en] .devis-title{max-width:5.4em}}
+/* Grands téléphones : l'agente reste sous le titre */
+@container(max-width:700px){.dq-agent{width:min(48cqw,180px);right:max(-6cqw,-24px)}}
