@@ -1,14 +1,14 @@
 /* Version F : héros de la version D, suite de la page de la version E (version-e.css), questions redessinées. */
 /* Héros (repris de version-d.css) */
-.dh{--g:5.5cqw;position:relative;isolation:isolate;height:calc(100svh - 68px);min-height:620px;max-height:1040px;overflow:hidden;color:#fff;background:#2A0631}
+.dh{--g:5.5cqw;position:relative;isolation:isolate;height:calc(100svh + 60px);min-height:620px;overflow:hidden;color:#fff;background:#2A0631}
 .dh-pl{position:absolute;inset:-14px;z-index:-1;transition:transform .5s ease-out;transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px))}
 .dh-pl img{width:100%;height:100%;object-fit:cover;object-position:78% 20%;display:block}
 .dh-pl.back:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2A0631f2,#2A0631b0 34%,#2A063100 66%),linear-gradient(0deg,#2A0631d9,#2A063100 40%)}
 .dh h1{position:absolute;z-index:-1;left:var(--g);top:15.5%;max-width:6em;font-size:min(8.7cqw,15.4svh);line-height:1;letter-spacing:-.055em;font-weight:600;transition:transform .5s ease-out;transform:translate(calc(var(--mx,0)*26px),calc(var(--my,0)*14px))}
 .dh h1 span{display:block;white-space:nowrap}
 .dh h1 .w{white-space:normal}
-.dh-txt{position:absolute;left:var(--g);bottom:clamp(88px,13svh,130px);max-width:26em;font-size:19px;line-height:1.5}
-.dh-cta{position:absolute;right:max(5cqw,var(--g));bottom:96px;width:200px;height:200px;border-radius:50%;background:#E80101;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.2 Poppins,sans-serif;padding:0 34px;box-sizing:border-box;box-shadow:0 24px 50px #1a032080;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dh-txt{position:absolute;left:var(--g);bottom:calc(60px + clamp(44px,8svh,84px));max-width:26em;font-size:19px;line-height:1.5}
+.dh-cta{position:absolute;right:max(5cqw,var(--g));bottom:calc(60px + clamp(36px,7svh,76px));width:200px;height:200px;border-radius:50%;background:#E80101;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.2 Poppins,sans-serif;padding:0 34px;box-sizing:border-box;box-shadow:0 24px 50px #1a032080;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
 .dh-cta:hover{color:#fff;background:#C80000;transform:scale(1.06)}
 @keyframes d-rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
 @keyframes d-zoom{from{scale:1.09}to{scale:1}}
@@ -22,14 +22,14 @@
   }
 }
 @container(max-width:700px){
-  .dh{height:min(100svh - 110px,800px);min-height:620px}
+  .dh{height:calc(100svh + 52px);min-height:640px}
   .dh-pl{top:186px}
   .dh-pl img{object-position:74% 0}
   .dh-pl.back:after{background:linear-gradient(0deg,#2A0631 12%,#2A0631cc 34%,#2A063100 62%),linear-gradient(180deg,#2A0631,#2A063100 34%)}
   .dh-pl.front{-webkit-mask:linear-gradient(0deg,#0000 22%,#000 46%);mask:linear-gradient(0deg,#0000 22%,#000 46%)}
   .dh h1{top:92px;font-size:15.8cqw;line-height:1.03}
-  .dh-txt{bottom:84px;right:calc(var(--g) + 136px);font-size:16px}
-  .dh-cta{width:124px;height:124px;font-size:15px;padding:0 14px;bottom:78px}
+  .dh-txt{bottom:146px;right:calc(var(--g) + 136px);font-size:16px}
+  .dh-cta{width:124px;height:124px;font-size:15px;padding:0 14px;bottom:140px}
 }
 @container(min-width:701px) and (max-width:1000px){
   .dh h1{top:110px;font-size:11cqw}
@@ -45,7 +45,8 @@
 }
 @container(min-width:701px) and (max-width:1000px){.dh-txt{max-width:17em;text-shadow:0 1px 14px #2A0631}}
 .dh .v-brand img{width:auto;height:44px}
-/* Passage du héros à la suite : la photo se fond dans le violet, la barre des trois situations est posée à cheval */
+/* Le héros dépasse un peu l'écran : la barre des trois situations n'apparaît qu'en descendant.
+   Passage du héros à la suite : la photo se fond dans le violet, la barre des trois situations est posée à cheval */
 .dh:after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(0deg,#2A0631 4%,#2A0631a6 42%,#2A063100);pointer-events:none}
 .page .engage{position:relative;z-index:1;background:#2A0631;color:#fff;padding:0}
 .dh-tab{position:relative;margin:0 var(--g);top:-44px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;box-shadow:0 24px 50px #12011680}
@@ -60,6 +61,10 @@
   .dh-tab a{min-height:72px;padding:8px;font-size:15px}
   .page .engage-title{font-size:19px}
 }
+@keyframes f-rise{from{translate:0 56px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.dh-tab{animation:f-rise linear both;animation-timeline:view();animation-range:entry 0% entry 260%}}}
+/* Titre anglais plus long : la fin du premier vers reste lisible à côté de la voyageuse */
+@container(min-width:1001px){html[lang=en] .dh h1{font-size:min(7.5cqw,15.4svh)}}
 /* Questions fréquentes : une dalle par question */
 .page .faq{background:#EADCEF;color:#2A0631;padding-block:clamp(80px,9cqw,140px);grid-template-columns:4fr 7fr;gap:clamp(40px,6cqw,100px);align-items:start}
 .page .faq-title{position:sticky;top:90px}
