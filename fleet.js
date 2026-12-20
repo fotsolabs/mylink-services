@@ -17,12 +17,63 @@ function apartments(t) {
   const dir = 'img/appartments/';
   return [
     { id: '001', name: t.apartment001, files: ['01 Salon 001.jpg', 'Chambre 1 001.jpg', 'Chambre 2 001.jpg', 'Cuisine 001.jpg', 'SDB 1 001.jpg'] },
-    { id: '101', name: t.apartment101, files: ['Salon 101 plus.jpg', 'Chambre 101.jpg', 'Chambre 2 101.png', 'Salon 101.jpg', 'SDB 2 101.jpg'] }
+    { id: '101', name: t.apartment101, files: ['Salon 101 plus.jpg', 'Chambre 101.jpg', 'Chambre 2 101.png', 'Salon 101.jpg', 'SDB 2 101.jpg'] },
+    { id: '102', name: t.apartment102, files: [
+      '01 Salon 102 plus.jpg', '01 Salon 102 G.jpg', 'Chambre 102.jpg',
+      'Chambre 102 plus.jpg', 'Chambre 102 2.jpg', 'Cuisine 102.jpg',
+      'SDB 1 102.jpg', 'SDB 2 102.jpg', 'SDB 2 102 plus.jpg', 'index.png'
+    ] },
+    { id: '202', name: t.apartment202, files: [
+      'Salon 201 plus plus.jpg.jpeg',
+      'Salon 201 plus.jpg.jpeg',
+      'Salon 201.jpg.jpeg',
+      'Chambre 201.jpg.jpeg',
+      'Chambre 201 plus.jpg.jpeg',
+      'Chambre 201 plus plus.jpg.jpeg',
+      'Chambre 201 2.jpg.jpeg',
+      'Chambre 201 2. plus.png',
+      'Chambre 201 2 (2).jpg.jpeg',
+      'SDB 1 202.jpg.jpeg',
+      'SDB 2 202.jpg.jpeg',
+      'toilette visiteur.png'
+    ] },
+    { id: 'hedzranawoe', name: t.apartmentHedzranawoe, folder: 'Hedzranawoe – Lomé', files: [
+      'Face de la Villas.png', 'Salon Meublé 2.png',
+      'Cuisine  3.jpg.jpeg',
+      'Garage.jpg.jpeg',
+      'Wc douche.jpg.jpeg',
+      'Chambrea armoir 4.jpg.jpeg',
+      'Salon.jpg.jpeg',
+      'Salon Meublé Télé 2.jpg.jpeg',
+      'Dehors avec Gravier.png',
+      'Cuisine salon Chambre Salon.jpg.jpeg',
+      'Salon Meublé Télé.jpg.jpeg',
+      'Extérieur.png',
+      'Dehors Terrassz escalier.png',
+      'Salon non meublé.png',
+      'Chambrea armoir 3.jpg.jpeg',
+      'Chambrea armoir 2.jpg.jpeg',
+      'Wc douche. 2.png',
+      'Cuisine.jpg.jpeg',
+      'Douche 2.jpg.jpeg',
+      'Salon Douche Chambre Terrasse 2.jpg.jpeg',
+      'Sous la douche.jpg.jpeg',
+      'Face de la Villas.png',
+      'Chambre 1.png',
+      'Salon Douche Chambre Terrasse.jpg.jpeg',
+      'Douche.jpg.jpeg',
+      'Cuisine 2.jpg.jpeg',
+      'Cuisine 3.jpg.jpeg',
+      'Salon Meublé.png',
+      'Chambrea armoir.jpg.jpeg',
+      'Dehors Terrassz escalier.jpg.jpeg',
+      'Armoir Chambre.jpg.jpeg'
+    ] }
   ].map(a => ({
     id: a.id,
     name: a.name,
-    cover: dir + 'appartment-' + a.id + '/' + a.files[0],
-    photos: a.files.map(file => dir + 'appartment-' + a.id + '/' + file),
+    cover: dir + (a.folder || 'appartment-' + a.id) + '/' + a.files[0],
+    photos: a.files.map(file => dir + (a.folder || 'appartment-' + a.id) + '/' + file),
     quote: 'devis.html'
   }));
 }

@@ -271,7 +271,7 @@ button:focus{outline:none}button:focus-visible{outline:1px solid rgba(98,1,116,.
 .fleet-grid h3{font-size:clamp(21px,2cqw,26px)}
 .fleet-link{display:inline-block;color:#620174;font-size:14px;font-weight:600;padding:12px 0;border-bottom:2px solid #e80101}
 .fleet-link:hover{color:#b00000}
-.apartment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.apartment-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .apartment-grid .fleet-photo img{aspect-ratio:16/10}
 .photo-slider{position:relative}
 .photo-arrow{position:absolute;top:50%;transform:translateY(-50%);left:6px;width:44px;height:44px;padding:0;border:5px solid transparent;border-radius:50%;background:#210b29c9 padding-box;color:white;font:26px/1 Arial,sans-serif}
