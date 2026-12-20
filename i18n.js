@@ -100,7 +100,7 @@ window.MLI18N = {
 
     /* devis.html */
     d_label: 'DEVIS DÉTAILLÉ', d_title_a: 'Composez votre', d_title_b: 'devis',
-    d_intro: 'Choisissez vos services et leurs options. Le total se calcule au fur et à mesure, puis vous nous envoyons votre demande en un clic.',
+    d_intro: 'Choisissez vos services et leurs options. Le total se calcule au fur et à mesure, puis vous nous envoyez votre demande en un clic.',
     d_warn_t: 'Prix indicatifs.',
     d_warn_b: ' Les montants affichés sont des estimations. Le prix final dépend de vos besoins précis, des dates et des disponibilités : un conseiller My Link échangera avec vous pour confirmer chaque détail avant toute réservation ou paiement.',
     d_sejour: 'Votre séjour', d_services_h: 'Vos services', d_coords_h: 'Vos coordonnées',

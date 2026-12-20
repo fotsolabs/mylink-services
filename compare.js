@@ -1,4 +1,4 @@
-// Comparateur (essais) : six accueils, deux devis. Only pass a section and destination, never form data.
+// Comparateur (essais) : six accueils, trois devis. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
@@ -22,47 +22,39 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     location.assign(dest);
   };
-  if (!quote) return versionBar(base, original, go);
-  // Retour du devis vers la version d'accueil que l'on regardait
+  versionBar(base, original, go, quote);
+  // Accueils D et E : devis D. Retour du devis vers l'accueil que l'on regardait.
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="index.html"]');
+    const link = e.target.closest('a[href^="index.html"],a[href^="devis.html"]');
     const home = sessionStorage.getItem('ml-home');
-    if (link && home && !original) link.setAttribute('href', link.getAttribute('href').replace('index.html', home));
+    if (!link || !home || original) return;
+    const href = link.getAttribute('href');
+    if (quote) link.setAttribute('href', href.replace('index.html', home));
+    else if (/version-[de]/.test(home)) link.setAttribute('href', href.replace('devis.html', 'devis-d.html'));
   }, true);
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = original ? 'version-switch on-original' : 'version-switch';
-  button.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span></span>';
-  function label() {
-    const fr = document.documentElement.lang === 'fr';
-    const target = original ? (fr ? 'Nouvelle version' : 'New design') : (fr ? 'Version initiale' : 'Original');
-    button.lastChild.textContent = target;
-    button.title = (fr ? 'Afficher · ' : 'Show · ') + target;
-    button.setAttribute('aria-label', button.title);
-  }
-  label();
-  new MutationObserver(label).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-  button.onclick = () => go((original ? '../' : 'original/') + 'devis.html');
-  document.body.append(button);
 });
 
-function versionBar(base, original, go) {
+function versionBar(base, original, go, quote) {
   const file = location.pathname.split('/').pop() || 'index.html';
-  const current = original ? 'original/index.html' : file.endsWith('.html') ? file : file + '.html';
-  if (!original) sessionStorage.setItem('ml-home', current);
+  const current = original ? 'original/' + (quote ? 'devis' : 'index') + '.html' : file.endsWith('.html') ? file : file + '.html';
+  if (!original && !quote) sessionStorage.setItem('ml-home', current);
   const bar = document.createElement('nav');
-  bar.className = 'version-bar';
+  bar.className = quote ? 'version-bar on-quote' : 'version-bar';
   const label = () => {
     const fr = document.documentElement.lang === 'fr';
     bar.setAttribute('aria-label', fr ? 'Comparer les versions' : 'Compare versions');
-    bar.replaceChildren(...[
+    bar.replaceChildren(...(quote ? [
+      ['original/devis.html', fr ? 'Initiale' : 'Original', ''],
+      ['devis.html', fr ? 'Actuelle' : 'Current', ''],
+      ['devis-d.html', fr ? 'Nouvelle' : 'New', '']
+    ] : [
       ['original/index.html', fr ? 'Initiale' : 'Original', ''],
       ['index.html', fr ? 'Actuelle' : 'Current', ''],
       ['version-b.html', 'B', fr ? 'Le lien' : 'The link'],
       ['version-c.html', 'C', fr ? 'L’échange' : 'The exchange'],
       ['version-d.html', 'D', fr ? 'En relief' : 'In depth'],
       ['version-e.html', 'E', fr ? 'L’équipe' : 'The team']
-    ].map(([path, name, detail]) => {
+    ]).map(([path, name, detail]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name;
@@ -74,5 +66,5 @@ function versionBar(base, original, go) {
   };
   label();
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.body.append(bar);
+  document.body[quote ? 'prepend' : 'append'](bar);
 }

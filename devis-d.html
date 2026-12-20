@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="My Link Service: build your concierge quote for Togo and Malaysia.">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>My Link Service – Build your quote</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="index.css">
+<script src="i18n.js"></script>
+<script src="fleet.js"></script>
+<script src="runtime.js"></script>
+<link rel="stylesheet" href="devis-d.css">
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<!-- Essai : devis version D « En relief ». Même calcul et même message que devis.html. -->
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div class="devis-page">
+
+<div class="devis-head">
+  <img class="dq-bg" src="{{bg}}" alt="">
+  <div class="devis-header-in">
+    <a href="{{homeUrl}}" aria-label="My Link Services" class="devis-brand"><img src="img/logo_mark_light.png" alt=""><span>MY LINK SERVICES</span></a>
+    <div class="devis-header-actions">
+      <div class="ios-switch"><sc-for list="{{langBtns}}" as="l"><button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for></div>
+      <a href="{{homeUrl}}" class="devis-back">{{l.back}}</a>
+    </div>
+  </div>
+  <h1 class="devis-title">{{t.d_title_a}} <em>{{t.d_title_b}}</em></h1>
+  <p class="devis-intro">{{t.d_intro}}</p>
+  <img class="dq-agent" src="{{agent}}" alt="">
+</div>
+
+<div class="devis-body">
+  <div class="devis-col">
+
+    <div class="stay">
+      <h2 class="devis-step">{{t.d_sejour}}</h2>
+      <div class="devis-fields">
+        <div><div class="field-label">{{l.pays}}</div><div class="ios-switch ios-switch-light"><sc-for list="{{countries}}" as="c"><button class="ios-opt" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div></div>
+        <div><label class="field-label" for="d-arrival">{{l.arrivee}}</label><input id="d-arrival" data-k="f1" type="date" class="input-date" value="{{arrival}}" onChange="{{setArrival}}"></div>
+        <div><div class="field-label">{{l.duree}}</div><div class="stepper"><button class="stepper-btn" onClick="{{daysLess}}" aria-label="{{t.aria_day_less}}">–</button><span>{{daysTxt}}</span><button class="stepper-btn" onClick="{{daysMore}}" aria-label="{{t.aria_day_more}}">+</button></div></div>
+        <div><div class="field-label">{{l.personnes}}</div><div class="stepper"><button class="stepper-btn" onClick="{{paxLess}}" aria-label="{{t.aria_pax_less}}">–</button><span>{{pax}}</span><button class="stepper-btn" onClick="{{paxMore}}" aria-label="{{t.aria_pax_more}}">+</button></div></div>
+      </div>
+    </div>
+
+    <div id="d-services">
+      <h2 class="devis-step">{{t.d_services_h}}</h2>
+      <p class="devis-warn"><strong>{{t.d_warn_t}}</strong>{{t.d_warn_b}}</p>
+      <div class="tiles">
+        <sc-for list="{{svc}}" as="v">
+          <button class="tile" aria-pressed="{{v.on}}" onClick="{{v.toggle}}"><sc-if value="{{v.img}}"><img src="{{v.img}}" alt="" style="{{v.pos}}"></sc-if><i aria-hidden="true">{{v.check}}</i><b>{{v.name}}</b><small>{{v.totalTxt}}</small></button>
+        </sc-for>
+      </div>
+      <div class="sets">
+        <sc-for list="{{chosen}}" as="v">
+          <div class="set">
+            <div class="set-top"><h3>{{v.name}}</h3><b>{{v.totalTxt}}</b></div>
+            <div class="set-in">
+              <div>
+                <div class="field-label">{{v.choiceLabel}}</div>
+                <div class="choice-row"><sc-for list="{{v.choices}}" as="ch"><button class="choice-btn" aria-pressed="{{ch.selected}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}} <span class="choice-price">· {{ch.priceTxt}}</span></button></sc-for></div>
+              </div>
+              <sc-if value="{{v.hasCars}}">
+                <div>
+                  <div class="field-label">{{t.preference}}</div>
+                  <div class="choice-row"><sc-for list="{{v.cars}}" as="car"><button class="choice-btn fleet-choice" aria-pressed="{{car.selected}}" onClick="{{car.pick}}"><img alt="" src="{{car.cover}}">{{car.name}}</button></sc-for></div>
+                  <p class="fleet-note">{{t.fleetNote}}</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{v.hasQty}}">
+                <div><div class="field-label">{{v.qtyLabel}}</div><div class="stepper"><button class="stepper-btn" onClick="{{v.less}}" aria-label="{{t.aria_less}}">–</button><span>{{v.qty}}</span><button class="stepper-btn" onClick="{{v.more}}" aria-label="{{t.aria_more}}">+</button></div></div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="devis-step">{{t.d_coords_h}}</h2>
+      <div class="contact">
+        <div><label class="field-label" for="d-name">{{l.nom}}</label><input id="d-name" data-k="f2" class="input-text" autocomplete="name" value="{{name}}" onChange="{{setName}}" placeholder="{{t.d_ph_name}}"></div>
+        <div><label class="field-label" for="d-phone">{{l.wa}}</label><input id="d-phone" data-k="f3" class="input-text" autocomplete="tel" value="{{phone}}" onChange="{{setPhone}}" placeholder="{{t.d_ph_phone}}" type="tel"></div>
+        <div><label class="field-label" for="d-note">{{l.note}}</label><textarea id="d-note" data-k="f4" class="input-area" onChange="{{setNote}}" placeholder="{{t.d_ph_note}}">{{note}}</textarea></div>
+      </div>
+    </div>
+
+    <a class="total-bar" href="#d-summary"><b>{{total}}</b><span>{{t.d_quote}}</span></a>
+  </div>
+
+  <!-- Récapitulatif -->
+  <div class="summary" id="d-summary">
+    <h2 class="summary-title">{{t.d_quote}}</h2>
+    <p class="summary-line">{{summaryLine}}</p>
+    <div class="summary-lines">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+        <div class="summary-line-item"><span>{{l.label}}</span><span>{{l.amount}}</span></div>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p class="summary-empty">{{t.d_none}}</p></sc-if>
+    </div>
+    <div class="summary-total">
+      <span class="summary-total-label">{{t.d_total}}</span>
+      <span class="summary-total-amt">{{total}}</span>
+    </div>
+    <p class="summary-alt">{{alt}}</p>
+    <sc-if value="{{valid}}" hint-placeholder-val="{{false}}">
+      <a href="{{waHref}}" class="btn-wa">{{t.d_send_wa}}</a>
+      <a href="{{mailHref}}" class="btn-mail-d">{{t.d_send_mail}}</a>
+    </sc-if>
+    <sc-if value="{{invalid}}" hint-placeholder-val="{{true}}">
+      <button disabled class="btn-wa-disabled">{{t.d_send_wa}}</button>
+      <div class="missing-box">{{t.d_missing_intro}}<sc-for list="{{missing}}" as="m" hint-placeholder-count="2"><a href="{{m.href}}">{{m.label}}</a></sc-for></div>
+    </sc-if>
+    <p class="summary-note">{{t.d_required}}<br><strong>{{t.d_legal_t}}</strong>{{t.d_legal_b}}</p>
+  </div>
+</div>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2650}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.metaTitle = 'dev_title'; this.metaDesc = 'dev_desc';
+    const requested = new URLSearchParams(location.search).get('vehicle');
+    const car = fleet(MLI18N.en).find(c => c.id === requested);
+    this.state = { vehicle: car?.id, country: mlCountry(), arrival: '', days: 10, pax: 2, name: '', phone: '', note: '',
+      on: car ? { voiture: true } : { logement: true, voiture: true, aero: true }, sel: { voiture: car?.type || 0 }, qty: {},
+      lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
+  }
+  componentDidMount() { this.applyLang(this.state.lang); }
+  setLang(l) { localStorage.setItem('ml-lang', l); this.setState({ lang: l }); this.applyLang(l); }
+  applyLang(l) {
+    document.documentElement.lang = l === 'en' ? 'en' : 'fr';
+    document.title = mlT(l, this.metaTitle);
+    const m = document.querySelector('meta[name="description"]'); if (m) m.content = mlT(l, this.metaDesc);
+  }
+  renderVals() {
+    const s = this.state;
+    const lang = s.lang || 'en';
+    const t = {};
+    Object.keys(MLI18N.en).forEach((k) => { t[k] = mlT(lang, k); });
+    const tg = s.country === 'tg';
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const D = [
+      { id: 'logement', unit: 'unit_night', choices: [['ch_studio', 40], ['ch_app2', 60], ['ch_app3', 80], ['ch_villa', 120]], qtyDef: s.days },
+      { id: 'voiture', unit: 'unit_day', choices: [['ch_berline', 50], ['ch_suv', 70], ['ch_minibus', 100]], qtyDef: s.days },
+      { id: 'aero', unit: '', choices: [['ch_arrivee', 30], ['ch_arrivee_depart', 55]] },
+      { id: 'prep', unit: '', choices: [['ch_menage', 30], ['ch_menage_courses', 50], ['ch_menage_complet', 70]] },
+      { id: 'perso', unit: 'unit_day', choices: [['ch_menagere', 15], ['ch_nounou', 20], ['ch_cuisiniere', 20], ['ch_aide', 20]], qtyDef: s.days },
+      { id: 'courses', unit: 'unit_delivery', choices: [['ch_courses_simples', 20], ['ch_grosses_courses', 35], ['ch_cadeau', 50]], qtyDef: 1 },
+      { id: 'chantier', unit: 'unit_visit', choices: [['ch_visite_photos', 60], ['ch_visite_video', 80], ['ch_visite_rapport', 100]], qtyDef: 1 },
+      { id: 'demarches', unit: 'unit_step', choices: [['ch_demarche_simple', 30], ['ch_demarche_deplacement', 60]], qtyDef: 1 },
+      { id: 'terrain', unit: '', choices: [['ch_terrain_visite', 50], ['ch_terrain_docs', 100]] }
+    ];
+    // Même ordre que l'accueil D : l'arrivée, les proches, les projets
+    const ORDER = ['aero', 'logement', 'voiture', 'prep', 'perso', 'courses', 'chantier', 'terrain', 'demarches'];
+    const photo = (name) => 'img/slideshow/' + (tg ? '' : 'my/') + name + '.webp';
+    const PHOTOS = { logement: ['apartment', 66], voiture: ['chauffeur', 70], aero: ['arrival', 70], prep: tg ? null : ['kitchen', 50], perso: ['housekeeping', 62], courses: ['groceries', 75], chantier: ['construction', 72] };
+    // Les libellés existants sont en capitales : première lettre seulement ici
+    const soft = (txt) => { const x = txt.replace('← ', ''); return x[0] + x.slice(1).toLowerCase().replace('whatsapp', 'WhatsApp'); };
+    let total = 0;
+    const lines = [];
+    const set = (key, id, val) => this.setState({ [key]: { ...s[key], [id]: val } });
+    const svc = D.map((d) => {
+      const on = !!s.on[d.id];
+      const sel = s.sel[d.id] || 0;
+      const hasQty = !!d.qtyDef && ['logement', 'voiture', 'perso', 'courses', 'chantier', 'demarches'].includes(d.id);
+      const qty = hasQty ? (s.qty[d.id] ?? d.qtyDef) : 1;
+      const cars = tg && d.id === 'voiture' ? fleet(t).filter(c => c.type === sel) : [];
+      const preferred = cars.find(c => c.id === s.vehicle);
+      const price = d.choices[sel][1];
+      const sub = price * qty;
+      if (on) { total += sub; lines.push({ label: t['ds_' + d.id + '_n'] + ' · ' + t[d.choices[sel][0]] + (preferred ? ' · ' + t.preference + ' ' + preferred.name : '') + (hasQty ? ' × ' + qty : ''), amount: fmt(sub) + ' €' }); }
+      return {
+        name: t['ds_' + d.id + '_n'], sub: t['ds_' + d.id + '_s'], on, hasQty, qty,
+        id: d.id, img: PHOTOS[d.id] ? photo(PHOTOS[d.id][0]) : '', pos: 'object-position: ' + (PHOTOS[d.id] || [0, 50])[1] + '% 30%',
+        qtyLabel: hasQty ? soft(t['ds_' + d.id + '_q']) : '', choiceLabel: soft(t['ds_' + d.id + '_c']),
+        check: on ? '✓' : '',
+        totalTxt: on ? fmt(sub) + ' €' : t.d_from + ' ' + fmt(d.choices[0][1]) + ' €',
+        toggle: () => set('on', d.id, !on),
+        less: () => set('qty', d.id, Math.max(1, qty - 1)),
+        more: () => set('qty', d.id, Math.min(90, qty + 1)),
+        hasCars: cars.length > 0,
+        cars: cars.map(c => ({ ...c, selected: c === preferred,
+          pick: () => this.setState({ vehicle: c === preferred ? null : c.id }) })),
+        choices: d.choices.map(([ckey, p], k) => ({ label: t[ckey], priceTxt: p + ' € ' + (d.unit ? t[d.unit] : ''), selected: k === sel,
+          style: (k === sel ? 'border: 1px solid #4A0B57; background: #4A0B57; color: #fff' : 'border: 1px solid #B9A9BE; background: #fff; color: #1E1A1D'),
+          pick: () => set('sel', d.id, k) }))
+      };
+    });
+    const msg = t.msg_hello + '\n'
+      + t.msg_country + ' : ' + (tg ? t.c_togo : t.c_my) + (s.arrival ? ' · ' + t.msg_arrival + ' ' + s.arrival : '') + ' · ' + s.days + ' ' + t.days_unit + ' · ' + s.pax + ' ' + (s.pax > 1 ? t.p_plural : t.p_singular) + '\n'
+      + lines.map((l) => '- ' + l.label + ' : ' + l.amount).join('\n')
+      + '\n' + t.msg_total + ' : ' + fmt(total) + ' €'
+      + (s.name ? '\n' + t.msg_name + ' : ' + s.name : '') + (s.phone ? '\nWhatsApp : ' + s.phone : '') + (s.note ? '\n' + t.msg_details + ' : ' + s.note : '');
+    const missing = [];
+    if (lines.length === 0) missing.push({ label: t.m_service, href: '#d-services' });
+    if (!s.arrival) missing.push({ label: t.m_arrival, href: '#d-arrival' });
+    if (!s.name.trim()) missing.push({ label: t.m_name, href: '#d-name' });
+    if (s.phone.replace(/[^0-9]/g, '').length < 8) missing.push({ label: t.m_phone, href: '#d-phone' });
+    const pill = (on) => (on ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460');
+    const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
+    svc.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+    return {
+      t, bg: photo('apartment'), agent: 'img/cut/' + (tg ? 'tg' : 'my') + '-construction.webp', chosen: svc.filter((v) => v.on),
+      l: { back: soft(t.nav_back), pays: soft(t.d_pays), arrivee: soft(t.d_arrivee), duree: soft(t.d_duree), personnes: soft(t.d_personnes), nom: soft(t.d_nom), wa: soft(t.d_wa), note: soft(t.d_note) },
+      daysTxt: s.days + ' ' + t.days_unit,
+      homeUrl: tg ? 'index.html' : 'index.html?country=my',
+      countries: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: pill(c.id === s.country), pick: () => { mlSaveCountry(c.id); this.setState({ country: c.id, vehicle: null }); } })),
+      langBtns: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+        style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+        pick: () => this.setLang(c.id) })),
+      arrival: s.arrival, setArrival: (e) => this.setState({ arrival: e.target.value }),
+      days: s.days, daysLess: () => this.setState({ days: Math.max(1, s.days - 1) }), daysMore: () => this.setState({ days: Math.min(90, s.days + 1) }),
+      pax: s.pax, paxLess: () => this.setState({ pax: Math.max(1, s.pax - 1) }), paxMore: () => this.setState({ pax: Math.min(20, s.pax + 1) }),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value }),
+      note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      svc, lines, empty: lines.length === 0, missing, valid: missing.length === 0, invalid: missing.length > 0,
+      summaryLine: countryLabel(s.country) + ' · ' + s.days + ' ' + t.days_unit + ' · ' + s.pax + ' ' + (s.pax > 1 ? t.p_plural : t.p_singular),
+      total: fmt(total) + ' €',
+      alt: tg ? '≈ ' + fmt(Math.round(total * 655.957 / 1000) * 1000) + ' FCFA' : t.price_indicative,
+      waHref: 'https://wa.me/22872233969?text=' + encodeURIComponent(msg),
+      mailHref: 'mailto:mylinkservice77@gmail.com?subject=' + encodeURIComponent(t.d_mail_subject) + '&body=' + encodeURIComponent(msg)
+    };
+  }
+}
+</script>
+</body>
+</html>
