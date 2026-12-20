@@ -13,7 +13,21 @@ function fleet(t) {
   }));
 }
 
-function showFleet(car, t) {
+function apartments(t) {
+  const dir = 'img/appartments/';
+  return [
+    { id: '001', name: t.apartment001, files: ['01 Salon 001.jpg', 'Chambre 1 001.jpg', 'Chambre 2 001.jpg', 'Cuisine 001.jpg', 'SDB 1 001.jpg'] },
+    { id: '101', name: t.apartment101, files: ['Salon 101 plus.jpg', 'Chambre 101.jpg', 'Chambre 2 101.png', 'Salon 101.jpg', 'SDB 2 101.jpg'] }
+  ].map(a => ({
+    id: a.id,
+    name: a.name,
+    cover: dir + 'appartment-' + a.id + '/' + a.files[0],
+    photos: a.files.map(file => dir + 'appartment-' + a.id + '/' + file),
+    quote: 'devis.html'
+  }));
+}
+
+function showFleet(car, t, initialIndex = 0) {
   const dialog = document.createElement('dialog');
   dialog.className = 'fleet-view';
   dialog.setAttribute('aria-label', car.name);
@@ -31,7 +45,7 @@ function showFleet(car, t) {
   close.ariaLabel = t.closePhoto;
   prev.ariaLabel = t.prevPhoto;
   next.ariaLabel = t.nextPhoto;
-  let index = 0;
+  let index = initialIndex;
   function move(step) {
     const count = car.photos.length;
     index = (index + step + count) % count;

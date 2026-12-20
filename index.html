@@ -205,6 +205,29 @@
   </div>
 </div>
 
+<sc-if value="{{showApartments}}">
+  <section id="apartments" class="services-in apartments">
+    <h2 class="services-title">{{t.apartmentTitle}} <em>{{t.apartmentWord}}</em></h2>
+    <p class="fleet-note">{{t.apartmentNote}}</p>
+    <div class="fleet-grid apartment-grid">
+      <sc-for list="{{apartments}}" as="apartment">
+        <article>
+          <div class="photo-slider">
+            <button class="fleet-photo" onClick="{{apartment.open}}" aria-label="{{t.photos}} · {{apartment.name}}">
+              <img loading="lazy" src="{{apartment.current}}" alt="{{apartment.name}}">
+              <span aria-live="polite">{{t.photos}} · {{apartment.position}} / {{apartment.count}}</span>
+            </button>
+            <button class="photo-arrow" onClick="{{apartment.prev}}" aria-label="{{t.prevPhoto}} · {{apartment.name}}">‹</button>
+            <button class="photo-arrow" onClick="{{apartment.next}}" aria-label="{{t.nextPhoto}} · {{apartment.name}}">›</button>
+          </div>
+          <h3>{{apartment.name}}</h3>
+          <a class="fleet-link" href="{{quoteUrl}}">{{t.fleetQuote}} →</a>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
 <sc-if value="{{showFleet}}">
   <section id="fleet" class="services-in">
     <h2 class="services-title">{{t.fleetTitle}} <em>{{t.fleetWord}}</em></h2>
@@ -212,10 +235,14 @@
     <div class="fleet-grid">
       <sc-for list="{{cars}}" as="car">
         <article>
-          <button class="fleet-photo" onClick="{{car.open}}" aria-label="{{t.photos}} · {{car.name}}">
-            <img loading="lazy" src="{{car.cover}}" alt="{{car.name}}">
-            <span>{{t.photos}} · {{car.count}}</span>
-          </button>
+          <div class="photo-slider">
+            <button class="fleet-photo" onClick="{{car.open}}" aria-label="{{t.photos}} · {{car.name}}">
+              <img loading="lazy" src="{{car.current}}" alt="{{car.name}}">
+              <span aria-live="polite">{{t.photos}} · {{car.position}} / {{car.count}}</span>
+            </button>
+            <button class="photo-arrow" onClick="{{car.prev}}" aria-label="{{t.prevPhoto}} · {{car.name}}">‹</button>
+            <button class="photo-arrow" onClick="{{car.next}}" aria-label="{{t.nextPhoto}} · {{car.name}}">›</button>
+          </div>
           <div class="fleet-category">{{car.category}}</div>
           <h3>{{car.name}}</h3>
           <a class="fleet-link" href="{{car.quote}}">{{t.fleetQuote}} →</a>
@@ -436,6 +463,17 @@ class Component extends DCLogic {
     ];
     const faqKeys = ['f1', 'f2', 'f3', 'f4'];
     const hi = s.hi || 0;
+    const photoCard = item => {
+      const { id, photos } = item;
+      const cover = Math.max(0, photos.indexOf(item.cover));
+      const index = s.cardPhotos?.[id] ?? cover;
+      const move = delta => this.setState(state => ({
+        cardPhotos: { ...state.cardPhotos,
+          [id]: ((state.cardPhotos?.[id] ?? cover) + delta + photos.length) % photos.length }
+      }));
+      return { ...item, current: photos[index], position: index + 1, count: photos.length,
+        prev: () => move(-1), next: () => move(1), open: () => showFleet(item, t, index) };
+    };
     const sa = s.svcActive || 0;
     const langBtns = [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
       style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
@@ -445,7 +483,9 @@ class Component extends DCLogic {
       quoteUrl: tg ? 'devis.html' : 'devis.html?country=my',
       teamDetail: tg ? t.e1_d : t.e1_my,
       showFleet: tg,
-      cars: fleet(t).map(car => ({ ...car, count: car.photos.length, open: () => showFleet(car, t) })),
+      showApartments: tg,
+      apartments: apartments(t).map(photoCard),
+      cars: fleet(t).map(photoCard),
       heroDesc: t['ht_' + HT[hi][0] + '_d'],
       headline: t['story_' + HT[hi][0]][0],
       accent: t['story_' + HT[hi][0]][1],
