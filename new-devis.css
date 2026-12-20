@@ -147,3 +147,8 @@
 [data-theme=dark] .btn-wa-disabled{background:var(--d2);color:#C9BDCE}
 [data-theme=dark] .missing-box a{color:#FF8A8A}
 [data-theme=dark] .total-bar{background:#4A0B57}
+/* En sombre, le rouge est moins vif */
+[data-theme=dark] :is(.btn-wa,.total-bar span,.tile[aria-pressed=true] i){background:#B81C25}
+[data-theme=dark] .btn-wa:hover{background:#9E161E}
+[data-theme=dark] .tile[aria-pressed=true] i{border-color:#D64550}
+[data-theme=dark] .tile[aria-pressed=true]{box-shadow:0 0 0 4px #D64550}

@@ -212,8 +212,8 @@
 [data-theme=dark] .dh-tab a{color:#fff}
 [data-theme=dark] .dh-tab a+a{border-color:#ffffff2e}
 [data-theme=dark] .w-0{--bg:#241729;--ink:#F5EFF7;--mut:#C9BDCE}
-[data-theme=dark] .w-1{--bg:#3D0A48}
-[data-theme=dark] .w-2{--bg:#9B0712}
+[data-theme=dark] .w-1{--bg:#3D0A48;--box:#A3141D}
+[data-theme=dark] .w-2{--bg:#35101B;--box:#A3141D;--mut:#DCC8CE}
 [data-theme=dark] .page .fleet-photo span{background:var(--d1);color:var(--dt)}
 [data-theme=dark] .page .pack:nth-child(3){background:var(--d2)}
 [data-theme=dark] .page .sim-box{background:var(--d1);color:var(--dt)}
@@ -225,3 +225,5 @@
 [data-theme=dark] .page .faq-item[data-open=true]{background:#620174}
 [data-theme=dark] .page .hero-m-menu{background:var(--d1);color:var(--dt)}
 [data-theme=dark] .page .hero-m-link{color:var(--dt);border-color:#ffffff24}
+/* En sombre, le rouge reste un accent : moins vif, et jamais sur toute la largeur */
+[data-theme=dark] .page :is(.dh-cta,.v-cta,.btn-sim,.btn-primary-cta,.faq-sign,.method-step-last .step-num,.photo-arrow:hover,.dh-tab a:hover){background:#B81C25}
