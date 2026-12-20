@@ -1,4 +1,4 @@
-// Comparateur (essais) : quatre accueils, deux devis. Only pass a section and destination, never form data.
+// Comparateur (essais) : six accueils, deux devis. Only pass a section and destination, never form data.
 window.addEventListener('DOMContentLoaded', () => {
   const original = document.querySelector('script[data-original]');
   const quote = !!document.querySelector('.devis-page');
@@ -59,12 +59,14 @@ function versionBar(base, original, go) {
       ['original/index.html', fr ? 'Initiale' : 'Original', ''],
       ['index.html', fr ? 'Actuelle' : 'Current', ''],
       ['version-b.html', 'B', fr ? 'Le lien' : 'The link'],
-      ['version-c.html', 'C', fr ? 'L’échange' : 'The exchange']
+      ['version-c.html', 'C', fr ? 'L’échange' : 'The exchange'],
+      ['version-d.html', 'D', fr ? 'En relief' : 'In depth'],
+      ['version-e.html', 'E', fr ? 'L’équipe' : 'The team']
     ].map(([path, name, detail]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name;
-      if (detail) { const s = document.createElement('span'); s.textContent = ' ' + detail; b.append(s); }
+      if (detail) b.title = name + ' · ' + detail;
       if (path === current) b.setAttribute('aria-current', 'page');
       else b.onclick = () => go(base + path);
       return b;
