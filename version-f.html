@@ -214,7 +214,7 @@
 
 <!-- FAQ -->
 <div id="faq" class="faq">
-  <div class="faq-lead"><h2 class="faq-title">{{t.f_title}}</h2><div class="faq-box"><img src="{{cutCar}}" alt="" loading="lazy"></div></div>
+  <h2 class="faq-title">{{t.f_title}}</h2>
   <div class="faq-list">
     <sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
       <div class="faq-item" data-open="{{f.open}}">
@@ -341,7 +341,7 @@ class Component extends DCLogic {
       t,
       quoteUrl: tg ? 'devis.html' : 'devis.html?country=my',
       scene: photo('arrival'), cutScene: cutout('scene'), simBg: photo('apartment'),
-      cutArr: cutout('arrival'), cutGro: cutout('groceries'), cutCon: cutout('construction'), cutCar: cutout('chauffeur'),
+      cutArr: cutout('arrival'), cutGro: cutout('groceries'), cutCon: cutout('construction'),
       pApart: photo('apartment'), pDrive: photo('chauffeur'), pBuild: photo('construction'), pFood: photo('groceries'), pHome: photo('housekeeping'),
       worlds: WORLDS.map(([key, who, from, to], i) => ({ t: t[key], id: 'w-' + i, href: '#w-' + i, cls: 'world w-' + i, cut: cutout(who),
         go: () => this.setState({ svcActive: from }),

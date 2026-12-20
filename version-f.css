@@ -52,12 +52,10 @@
 }
 @container(min-width:701px) and (max-width:1000px){.dh-txt{max-width:17em;text-shadow:0 1px 14px #2A0631}}
 .dh .v-brand img{width:auto;height:44px}
-/* Questions fréquentes : une dalle par question, la voiture sort de son cadre */
-.page .faq{background:#EADCEF;color:#2A0631;padding-block:clamp(80px,9cqw,140px);grid-template-columns:5fr 6fr;gap:clamp(40px,7cqw,110px);align-items:start}
-.faq-lead{position:sticky;top:90px}
+/* Questions fréquentes : une dalle par question */
+.page .faq{background:#EADCEF;color:#2A0631;padding-block:clamp(80px,9cqw,140px);grid-template-columns:4fr 7fr;gap:clamp(40px,6cqw,100px);align-items:start}
+.page .faq-title{position:sticky;top:90px}
 .page .faq-title{font-size:clamp(40px,5.6cqw,90px);line-height:1;letter-spacing:-.045em}
-.faq-box{position:relative;background:#620174;height:17.5cqw;margin-top:clamp(64px,9cqw,140px)}
-.faq-box img{position:absolute;right:-2cqw;bottom:-2.4cqw;width:calc(100% + 1cqw);height:auto;filter:drop-shadow(0 22px 22px #1a032080)}
 .page .faq-list{display:flex;flex-direction:column;gap:12px}
 .page .faq-item{border:0;background:#fff;box-shadow:0 14px 30px #2a063114;transition:background .3s,color .3s}
 .page .faq-item[data-open=true]{background:#4A0B57;color:#fff;box-shadow:0 28px 50px #2a063147}
@@ -66,17 +64,12 @@
 .page .faq-sign{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#E80101;color:#fff;font:500 24px/1 Inter,sans-serif}
 .page .faq-a{color:#F3E9F5;font-size:18px;line-height:1.65;padding:0 clamp(20px,2.2cqw,34px) 34px;max-width:38em}
 @keyframes f-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
-@keyframes f-drive{from{translate:-9cqw 0}to{translate:0 0}}
 @media(prefers-reduced-motion:no-preference){
   .page .faq-a{animation:f-in .35s ease-out both}
-  @supports(animation-timeline:view()){.faq-box img{animation:f-drive linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
 }
 @container(max-width:900px){
-  .page .faq{grid-template-columns:1fr;gap:60px}
-  .faq-lead{position:static}
-  .faq-box{height:36cqw;margin-top:24cqw}
-  .page .faq-title{font-size:13.5cqw}
-  .faq-box img{right:-3cqw;bottom:-4cqw;width:calc(100% + 3cqw)}
+  .page .faq{grid-template-columns:1fr;gap:36px}
+  .page .faq-title{position:static;font-size:13.5cqw}
 }
 @container(max-width:700px){
   .page .faq-q{min-height:80px;padding-block:16px}
