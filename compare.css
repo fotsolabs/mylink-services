@@ -9,7 +9,7 @@
   .version-bar button{min-height:38px;padding:0 9px;font-size:12px;border-radius:13px}
 }
 .version-bar span{display:none}
-@media(max-width:700px){.version-bar button{padding:0 14px}}
+@media(max-width:700px){.version-bar button{padding:0 11px}}
 @media print{.version-bar{display:none}}
 /* Devis sur téléphone et tablette : la barre reste en haut de page, le bas sert au total */
 @media(max-width:1000px){.version-bar.on-quote{position:static;flex-direction:row;transform:none;justify-content:center;border-radius:0;box-shadow:none}}

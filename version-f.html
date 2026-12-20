@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="My Link Services: concierge for the diaspora in Togo and Malaysia. Housing, driver, household staff, construction monitoring, groceries.">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>My Link Services – Concierge in Togo and Malaysia</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="index.css">
+<script src="i18n.js"></script>
+<script src="versions-i18n.js"></script>
+<script src="fleet.js"></script>
+<script src="runtime.js"></script>
+<link rel="stylesheet" href="versions.css">
+<link rel="stylesheet" href="version-e.css">
+<link rel="stylesheet" href="version-f.css">
+<script src="depth.js" defer></script>
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<!-- Essai : version F : héros de D, suite de E, questions fréquentes redessinées. Même contenu que index.html. -->
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div class="page">
+
+<section class="dh">
+  <div class="dh-pl back" aria-hidden="true"><img src="{{scene}}" alt=""></div>
+  <h1><span>{{t.h_title_a}}</span><span class="w">{{t.h_title_b}}</span></h1>
+  <div class="dh-pl front" aria-hidden="true"><img src="{{cutScene}}" alt=""></div>
+  <header class="v-nav">
+    <a class="v-brand" href="#"><img src="img/logo_mark_light.png" alt="">MY LINK SERVICES</a>
+    <nav class="v-links">
+      <a href="#services">{{t.menu_services}}</a>
+      <a href="#methode">{{t.menu_method}}</a>
+      <div class="ios-switch"><sc-for list="{{countries}}" as="c"><button class="ios-opt" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+      <div class="ios-switch"><sc-for list="{{langBtns}}" as="l"><button class="ios-opt" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for></div>
+    </nav>
+    <button class="v-menu-btn" onClick="{{toggleMenu}}" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{menuIcon}}"/></svg></button>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+    <div class="hero-m-menu">
+      <a href="#services" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_services}}</a>
+      <a href="#methode" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_method}}</a>
+      <a href="#faq" onClick="{{closeMenu}}" class="hero-m-link">{{t.menu_questions}}</a>
+      <div class="hero-m-links">
+        <div class="ios-switch ios-switch-light">
+          <sc-for list="{{countriesLight}}" as="c" hint-placeholder-count="2"><button class="ios-opt ios-opt-light" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+        </div>
+      </div>
+      <div class="hero-m-links">
+        <div class="ios-switch ios-switch-light">
+          <sc-for list="{{langBtnsLight}}" as="l" hint-placeholder-count="2"><button class="ios-opt ios-opt-light" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>  </header>
+  <p class="dh-txt">{{t.b_intro}}</p>
+  <a class="dh-cta" href="{{quoteUrl}}">{{t.cta_devis}}</a>
+  <nav class="dh-tab"><sc-for list="{{worlds}}" as="w"><a href="{{w.href}}">{{w.t}}</a></sc-for></nav>
+</section>
+
+<!-- Engagements -->
+<div class="engage">
+  <div class="engage-in">
+    <div class="engage-item">
+      <div class="engage-title">{{t.e1_t}}</div>
+      <p class="engage-desc">{{teamDetail}}</p>
+    </div>
+    <div class="engage-item">
+      <div class="engage-title">{{t.e2_t}}</div>
+      <p class="engage-desc">{{t.e2_d}}</p>
+    </div>
+    <div class="engage-item">
+      <div class="engage-title">{{t.e3_t}}</div>
+      <p class="engage-desc">{{t.e3_d}}</p>
+    </div>
+    <div class="engage-item">
+      <div class="engage-title">{{t.e4_t}}</div>
+      <p class="engage-desc">{{t.e4_d}}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <div class="intro-label">{{t.in_label}}</div>
+  <div class="intro-body">
+    <p class="intro-text">{{t.in_t1}} <em class="em-violet">{{t.in_t2}}</em></p>
+    <p class="intro-p">{{t.in_p}}</p>
+    <div><a class="v-cta" href="{{quoteUrl}}">{{t.cta_devis}}</a></div>
+  </div>
+</div>
+
+<!-- Services -->
+<div id="services" class="services">
+  <sc-for list="{{worlds}}" as="w">
+    <section class="{{w.cls}}" id="{{w.id}}">
+      <div class="lead"><div class="lead-box"><img src="{{w.cut}}" alt=""></div><h2>{{w.t}}</h2></div>
+      <div class="items">
+        <sc-for list="{{w.rows}}" as="r">
+          <article class="{{r.cls}}">
+            <sc-if value="{{r.img}}"><img src="{{r.img}}" alt="{{r.t}}" style="{{r.style}}" loading="lazy"></sc-if>
+            <h3>{{r.t}}</h3><p>{{r.d}}</p>
+            <div><span>{{r.price}}</span><a href="{{quoteUrl}}">{{t.svc_cta}}</a></div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+
+<sc-if value="{{showFleet}}">
+  <section id="fleet" class="services-in">
+    <h2 class="services-title">{{t.fleetTitle}} <em>{{t.fleetWord}}</em></h2>
+    <p class="fleet-note">{{t.fleetNote}}</p>
+    <div class="fleet-grid">
+      <sc-for list="{{cars}}" as="car">
+        <article>
+          <button class="fleet-photo" onClick="{{car.open}}" aria-label="{{t.photos}} · {{car.name}}">
+            <img loading="lazy" src="{{car.cover}}" alt="{{car.name}}">
+            <span>{{t.photos}} · {{car.count}}</span>
+          </button>
+          <div class="fleet-category">{{car.category}}</div>
+          <h3>{{car.name}}</h3>
+          <a class="fleet-link" href="{{car.quote}}">{{t.fleetQuote}}</a>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<!-- Méthode -->
+<div id="methode" class="method">
+  <div class="method-in">
+    <div class="method-head">
+      <div class="method-label">{{t.m_label}}</div>
+      <h2 class="method-title">{{t.menu_method}}</h2>
+    </div>
+    <div class="method-steps">
+      <div class="method-line"></div>
+      <div class="method-grid">
+        <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+          <div class="{{st.cls}}">
+            <div class="step-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"/></svg></div>
+            <div class="step-body">
+              <div class="step-k">{{t.m_step}} {{st.k}}</div>
+              <h4 class="step-title">{{st.t}}</h4>
+              <p class="step-d">{{st.d}}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Packs -->
+<div class="packs">
+  <div class="packs-in">
+  <div class="packs-label">{{t.p_label}}</div>
+  <h2 class="packs-title">{{t.p_title}}</h2>
+  <div class="packs-row">
+    <sc-for list="{{packs}}" as="k" hint-placeholder-count="3">
+      <div class="pack">
+        <div class="pack-name">{{k.name}}</div>
+        <div class="pack-price">{{k.price}}<span>{{t.p_per_month}}</span></div>
+        <p class="pack-missions">{{k.missions}}</p>
+        <a href="{{quoteUrl}}" class="pack-link">{{t.p_choose}} {{k.name}}</a>
+      </div>
+    </sc-for>
+  </div>
+  </div>
+</div>
+
+<!-- Simulateur -->
+<div id="devis" class="sim">
+  <img class="sim-bg" src="{{simBg}}" alt="" loading="lazy">
+  <div class="sim-in">
+    <div class="sim-copy">
+      <div class="sim-label">{{t.sim_label}}</div>
+      <h2 class="sim-title">{{t.sim_title}}</h2>
+      <p class="sim-d">{{t.sim_d}}</p>
+    </div>
+    <div class="sim-box">
+      <h3 class="sim-box-title">{{t.sim_sejour}} · {{countryName}}</h3>
+      <div class="sim-label-dim">{{t.sim_services}}</div>
+      <div class="opt-row">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
+          <button class="opt-btn" onClick="{{o.toggle}}" style="{{o.style}}">{{o.label}}</button>
+        </sc-for>
+      </div>
+      <div class="sim-label-dim">{{t.sim_duree}}</div>
+      <div class="days-row">
+        <button class="day-btn" onClick="{{less}}" aria-label="{{t.aria_day_less}}">–</button>
+        <span class="days-val">{{days}} {{t.days_unit}}</span>
+        <button class="day-btn" onClick="{{more}}" aria-label="{{t.aria_day_more}}">+</button>
+      </div>
+      <div class="sim-lines">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+          <div class="sim-line"><span>{{l.label}}</span><span>{{l.amount}}</span></div>
+        </sc-for>
+      </div>
+      <div class="sim-total">
+        <div><div class="sim-est-label">{{t.sim_estimation}}</div><div class="sim-total-amt">{{total}}</div></div>
+        <div class="sim-alt">{{alt}}<br>{{t.sim_confirm}}</div>
+      </div>
+      <a href="{{quoteUrl}}" class="btn-sim">{{t.sim_cta}}</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="faq">
+  <div class="faq-lead"><h2 class="faq-title">{{t.f_title}}</h2><div class="faq-box"><img src="{{cutCar}}" alt="" loading="lazy"></div></div>
+  <div class="faq-list">
+    <sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+      <div class="faq-item" data-open="{{f.open}}">
+        <button class="faq-q" onClick="{{f.toggle}}" aria-expanded="{{f.open}}">{{f.q}}<span class="faq-sign">{{f.sign}}</span></button>
+        <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p class="faq-a">{{f.a}}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<!-- Appel final -->
+<div class="cta">
+  <h2 class="cta-title">{{t.cta_title}}</h2>
+  <p class="cta-sub">{{t.cta_sub}}</p>
+  <div class="cta-actions">
+    <a href="{{quoteUrl}}" class="btn-primary-cta">{{t.cta_devis}}</a>
+    <a href="mailto:mylinkservice77@gmail.com" class="btn-mail">{{t.cta_mail}}</a>
+  </div>
+</div>
+
+<!-- Pied de page -->
+<div class="footer">
+  <div class="footer-in">
+    <div><img src="img/logo_full.png" alt="My Link Services" class="footer-logo"><p class="footer-tag">{{t.ft_tag}}</p></div>
+    <div><div class="footer-h">{{t.ft_services_h}}</div><div>{{t.ft_s1}}</div><div>{{t.ft_s2}}</div></div>
+    <div><div class="footer-h">{{t.ft_contact_h}}</div><div>WhatsApp +228 72 23 39 69</div><div>mylinkservice77@gmail.com</div></div>
+  </div>
+  <div class="footer-copy">© 2026 My Link Services</div>
+</div>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5900}}'>
+// Service key, photo, then horizontal crop for Togo and Malaysia.
+const HT = [
+  ['arrival', 'arrival', 90, 84],
+  ['logement', 'apartment', 66, 90],
+  ['chauffeur', 'chauffeur', 87, 81],
+  ['chantier', 'construction', 68, 80],
+  ['famille', 'housekeeping', 62, 74],
+  ['quotidien', 'groceries', 79, 83]
+];
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.metaTitle = 'idx_title'; this.metaDesc = 'idx_desc';
+    this.state = { paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches, svcOpen: -1, country: mlCountry(), picked: ['appart', 'voiture', 'aero'], days: 10, open: 0,
+      lang: (typeof localStorage !== 'undefined' && localStorage.getItem('ml-lang')) || 'en' };
+  }
+  componentDidMount() {
+    this.applyLang(this.state.lang);
+  }
+  selectCountry(country) {
+    mlSaveCountry(country);
+    this.setState({ country, menuOpen: false });
+  }
+  stepHero(delta) { this.setState({ hi: ((this.state.hi || 0) + delta + HT.length) % HT.length }); }
+  setLang(l) { localStorage.setItem('ml-lang', l); this.setState({ lang: l }); this.applyLang(l); }
+  applyLang(l) {
+    document.documentElement.lang = l === 'en' ? 'en' : 'fr';
+    document.title = mlT(l, this.metaTitle);
+    const m = document.querySelector('meta[name="description"]'); if (m) m.content = mlT(l, this.metaDesc);
+  }
+  renderVals() {
+    const s = this.state;
+    const lang = s.lang || 'en';
+    const t = {};
+    Object.keys(MLI18N.en).forEach((k) => { t[k] = mlT(lang, k); });
+    const tg = s.country === 'tg';
+    const countryLabel = (id) => (id === 'tg' ? t.c_togo : t.c_my);
+    const countries = [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c,
+      style: (c.id === s.country ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+      pick: () => this.selectCountry(c.id) }));
+    const OPTS = [
+      { id: 'appart', key: 'opt_appart', unit: 40, perDay: true },
+      { id: 'voiture', key: 'opt_voiture', unit: 60, perDay: true },
+      { id: 'aero', key: 'opt_aero', unit: 30, perDay: false },
+      { id: 'menage', key: 'opt_menage', unit: 30, perDay: false },
+      { id: 'courses', key: 'opt_courses', unit: 20, perDay: false },
+      { id: 'chantier', key: 'opt_chantier', unit: 60, perDay: false }
+    ];
+    let total = 0;
+    const lines = [];
+    const opts = OPTS.map((o) => {
+      const on = s.picked.includes(o.id);
+      if (on) { const amt = o.perDay ? o.unit * s.days : o.unit; total += amt; lines.push({ label: t[o.key] + (o.perDay ? ' · ' + s.days + ' ' + t.days_unit + ' × ' + o.unit + ' €' : ''), amount: amt.toLocaleString('fr-FR') + ' €' }); }
+      return { ...o, label: t[o.key],
+        style: (on ? 'border: 1px solid #1E1A1D; background: #1E1A1D; color: #fff' : 'border: 1px solid #CCCCCC; background: transparent; color: #1E1A1D'),
+        toggle: () => this.setState({ picked: on ? s.picked.filter((x) => x !== o.id) : [...s.picked, o.id] }) };
+    });
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const STEPS = [
+        /* Icônes : message, validation, lieu, appareil photo */
+        { k: '01', key: 'st1', icon: 'M4 5h16v11H10l-4 3.5V16H4z' },
+        { k: '02', key: 'st2', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16.2 9.5' },
+        { k: '03', key: 'st3', icon: 'M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21zM12 7.3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z' },
+        { k: '04', key: 'st4', icon: 'M3.5 8h3.8l1.9-2.8h5.6L16.7 8h3.8v11h-17zM12 10.5a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z' }
+      ];
+    const photo = name => 'img/slideshow/' + (tg ? '' : 'my/') + name + '.webp';
+    const ROWS = [
+      { key: 'appart', img: photo('apartment'), pos: tg ? '66% center' : '90% center' },
+      { key: 'voiture', img: photo('chauffeur'), pos: tg ? '70% center' : '81% center' },
+      { key: 'perso', img: photo('housekeeping'), pos: tg ? '62% center' : '74% center' },
+      { key: 'chantier', img: photo('construction'), pos: tg ? '72% center' : '80% center' },
+      { key: 'courses', img: photo('groceries'), pos: tg ? '75% center' : '83% center' },
+      { key: 'prep', img: tg ? '' : photo('kitchen'), pos: tg ? '50% 40%' : '88% center' },
+      { key: 'aero', img: photo('arrival'), pos: tg ? '90% center' : '84% center' },
+      { key: 'demarches', img: '' },
+      { key: 'terrain', img: '' }
+    ];
+    // Ordre par situation : l'arrivée, les proches, les projets
+    const ORDER = ['aero', 'appart', 'voiture', 'prep', 'perso', 'courses', 'chantier', 'terrain', 'demarches'];
+    ROWS.sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+    const cutout = name => 'img/cut/' + (tg ? 'tg-' : 'my-') + name + '.webp';
+    const WORLDS = [['g_arrive', 'arrival', 0, 4], ['g_proches', 'groceries', 4, 6], ['g_projet', 'construction', 6, 9]];
+    const faqKeys = ['f1', 'f2', 'f3', 'f4'];
+    const hi = s.hi || 0;
+    const sa = s.svcActive || 0;
+    const langBtns = [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+      style: (c.id === lang ? 'background: #fff; color: #4A0B57' : 'background: transparent; color: #F3E9F5'),
+      pick: () => this.setLang(c.id) }));
+    return {
+      t,
+      quoteUrl: tg ? 'devis.html' : 'devis.html?country=my',
+      scene: photo('arrival'), cutScene: cutout('scene'), simBg: photo('apartment'),
+      cutArr: cutout('arrival'), cutGro: cutout('groceries'), cutCon: cutout('construction'), cutCar: cutout('chauffeur'),
+      pApart: photo('apartment'), pDrive: photo('chauffeur'), pBuild: photo('construction'), pFood: photo('groceries'), pHome: photo('housekeeping'),
+      worlds: WORLDS.map(([key, who, from, to], i) => ({ t: t[key], id: 'w-' + i, href: '#w-' + i, cls: 'world w-' + i, cut: cutout(who),
+        go: () => this.setState({ svcActive: from }),
+        // Les services déjà montrés par le personnage découpé restent en texte
+        rows: ROWS.slice(from, to).map(r => { const img = ['aero', 'courses', 'chantier'].includes(r.key) ? '' : r.img;
+          return { img, cls: img ? (r.key === 'perso' ? 'item has-img wide' : 'item has-img') : 'item', style: 'object-position: ' + (r.pos || '50% 30%'),
+            t: t['svc_' + r.key + '_n'], d: t['svc_' + r.key + '_d'], price: t['svc_' + r.key + '_p'] }; }) })),
+      teamDetail: tg ? t.e1_d : t.e1_my,
+      showFleet: tg,
+      cars: fleet(t).map(car => ({ ...car, count: car.photos.length, open: () => showFleet(car, t) })),
+      heroDesc: t['ht_' + HT[hi][0] + '_d'],
+      headline: t['story_' + HT[hi][0]][0],
+      accent: t['story_' + HT[hi][0]][1],
+      paused: s.paused || s.menuOpen || false,
+      live: s.paused ? 'polite' : 'off',
+      playLabel: s.paused ? t.heroPlay : t.heroPause,
+      playIcon: s.paused ? 'M3 1L15 8L3 15Z' : 'M3 2H6V14H3Z M10 2H13V14H10Z',
+      toggleHero: () => this.setState({ paused: !s.paused }),
+      previousHero: () => this.stepHero(-1),
+      nextHero: () => this.stepHero(1),
+      heroTabs: HT.map(([key, name, tgPos, myPos], k) => ({
+        label: t['story_' + key][2], img: photo(name),
+        position: 'object-position: ' + (tg ? tgPos : myPos) + '% center',
+        active: k === hi,
+        pick: () => this.setState({ hi: k })
+      })),
+      countries,
+      countriesLight: [{ id: 'tg', label: countryLabel('tg') }, { id: 'my', label: countryLabel('my') }].map((c) => ({ ...c, style: (c.id === s.country ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'), pick: () => this.selectCountry(c.id) })),
+      langBtns,
+      langBtnsLight: [{ id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' }].map((c) => ({ ...c,
+        style: (c.id === lang ? 'background: #fff; color: #1E1A1D; box-shadow: 0 1px 3px rgba(0,0,0,.18)' : 'background: transparent; color: #6B6460'),
+        pick: () => this.setLang(c.id) })),
+      menuOpen: !!s.menuOpen,
+      menuIcon: s.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      countryName: countryLabel(s.country),
+      placeCaps: countryLabel(s.country).toUpperCase(),
+      svcRows: ROWS.map((r, k) => ({ ...r,
+        t: t['svc_' + r.key + '_n'], d: t['svc_' + r.key + '_d'], price: t['svc_' + r.key + '_p'],
+        arrow: sa === k ? '→' : '+', active: sa === k,
+        inlineImg: 'object-position: ' + (r.pos || '50% 30%'),
+        rowStyle: 'color: ' + (sa === k ? '#620174' : '#1E1A1D') + '; font-weight: ' + (sa === k ? 'var(--fwa)' : 'var(--fw)') + '; opacity: ' + (sa === k ? 1 : .75),
+        imgStyle: 'object-position: ' + (r.pos || '50% 30%') + '; opacity: ' + (sa === k ? 1 : 0),
+        pick: () => { if (this.state.svcActive !== k) this.setState({ svcActive: k }); } })),
+      svcCur: (() => { const r = ROWS[sa]; return { t: t['svc_' + r.key + '_n'], d: t['svc_' + r.key + '_d'], price: t['svc_' + r.key + '_p'] }; })(),
+      svcNoImg: !ROWS[sa].img,
+      steps: STEPS.map((st, k) => ({ k: st.k, icon: st.icon, cls: k === STEPS.length - 1 ? 'method-step method-step-last' : 'method-step', t: t[st.key + '_t'], d: t[st.key + '_d'] })),
+
+      packs: [
+        { name: 'BASIC', price: '150 €', missions: t.p_basic_m },
+        { name: 'PREMIUM', price: '250 €', missions: t.p_premium_m },
+        { name: 'VIP', price: '400 €', missions: t.p_vip_m }
+      ],
+      opts,
+      lines,
+      days: s.days,
+      less: () => this.setState({ days: Math.max(1, s.days - 1) }),
+      more: () => this.setState({ days: Math.min(60, s.days + 1) }),
+      total: fmt(total) + ' €',
+      alt: tg ? '≈ ' + fmt(Math.round(total * 655.957 / 1000) * 1000) + ' FCFA' : t.price_indicative,
+      faq: faqKeys.map((k, i) => ({ q: t[k + '_q'], a: t[k + '_a'], open: s.open === i, sign: s.open === i ? '–' : '+', toggle: () => this.setState({ open: s.open === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

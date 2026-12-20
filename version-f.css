@@ -1,0 +1,84 @@
+/* Version F : héros de la version D, suite de la page de la version E (version-e.css), questions redessinées. */
+/* Héros (repris de version-d.css) */
+.dh{--g:5.5cqw;position:relative;isolation:isolate;height:100svh;min-height:640px;max-height:1040px;overflow:hidden;color:#fff;background:#2A0631}
+.dh-pl{position:absolute;inset:-14px;z-index:-1;transition:transform .5s ease-out;transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px))}
+.dh-pl img{width:100%;height:100%;object-fit:cover;object-position:78% 20%;display:block}
+.dh-pl.back:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2A0631f2,#2A0631b0 34%,#2A063100 66%),linear-gradient(0deg,#2A0631d9,#2A063100 40%)}
+.dh h1{position:absolute;z-index:-1;left:var(--g);top:15.5%;max-width:6em;font-size:min(8.7cqw,15.4svh);line-height:1;letter-spacing:-.055em;font-weight:600;transition:transform .5s ease-out;transform:translate(calc(var(--mx,0)*26px),calc(var(--my,0)*14px))}
+.dh h1 span{display:block;white-space:nowrap}
+.dh h1 .w{white-space:normal}
+.dh-txt{position:absolute;left:var(--g);bottom:clamp(88px,13svh,130px);max-width:26em;font-size:19px;line-height:1.5}
+.dh-cta{position:absolute;right:max(5cqw,var(--g));bottom:96px;width:200px;height:200px;border-radius:50%;background:#E80101;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 21px/1.2 Poppins,sans-serif;padding:0 34px;box-sizing:border-box;box-shadow:0 24px 50px #1a032080;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dh-cta:hover{color:#fff;background:#C80000;transform:scale(1.06)}
+.dh-tab{position:absolute;right:0;bottom:0;display:flex;background:#fff;border-radius:40px 0 0 0;padding:0 var(--g) 0 18px}
+.dh-tab a{color:#2A0631;font-weight:600;font-size:16px;min-height:68px;display:flex;align-items:center;padding:0 20px}
+.dh-tab a:hover{color:#E80101}
+@keyframes d-rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+@keyframes d-zoom{from{scale:1.09}to{scale:1}}
+@keyframes d-sink{to{translate:0 20svh}}
+@media(prefers-reduced-motion:no-preference){
+  .dh-pl{animation:d-zoom 1.8s cubic-bezier(.2,.8,.2,1) both}
+  .dh h1 span{animation:d-rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both}
+  .dh h1 span+span{animation-delay:.4s}
+  @supports(animation-timeline:view()){
+    .dh h1{animation:d-sink linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+  }
+}
+@container(max-width:700px){
+  .dh{height:min(100svh,860px);min-height:660px}
+  .dh-pl{top:186px}
+  .dh-pl img{object-position:74% 0}
+  .dh-pl.back:after{background:linear-gradient(0deg,#2A0631 12%,#2A0631cc 34%,#2A063100 62%),linear-gradient(180deg,#2A0631,#2A063100 34%)}
+  .dh-pl.front{-webkit-mask:linear-gradient(0deg,#0000 22%,#000 46%);mask:linear-gradient(0deg,#0000 22%,#000 46%)}
+  .dh h1{top:92px;font-size:15.8cqw;line-height:1.03}
+  .dh-txt{bottom:150px;right:calc(var(--g) + 136px);font-size:16px}
+  .dh-cta{width:124px;height:124px;font-size:15px;padding:0 14px;bottom:144px}
+  .dh-tab{left:0;border-radius:24px 24px 0 0;padding:0 8px;justify-content:space-between;bottom:64px}
+  .dh-tab a{font-size:13px;padding:0 8px;min-height:0;line-height:1.25;text-align:center;display:block;padding:12px 8px;text-wrap:balance}
+  .dh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff}
+}
+@container(min-width:701px) and (max-width:1000px){
+  .dh h1{top:110px;font-size:11cqw}
+  .dh-pl{top:calc(110px + 24cqw)}
+  .dh-pl.back:after{background:linear-gradient(180deg,#2A0631,#2A063100 30%),linear-gradient(0deg,#2A0631e6,#2A063100 46%)}
+  .dh-txt{max-width:20em}
+  .dh-tab a{padding:0 12px;font-size:15px}
+}
+@container(min-width:701px) and (max-width:1000px){
+  .dh-pl.front{-webkit-mask:linear-gradient(0deg,#0000 12%,#000 44%);mask:linear-gradient(0deg,#0000 12%,#000 44%)}
+}
+@container(max-width:700px){
+  .dh-pl.front{-webkit-mask:linear-gradient(0deg,#0000 28%,#000 56%);mask:linear-gradient(0deg,#0000 28%,#000 56%)}
+}
+@container(min-width:701px) and (max-width:1000px){.dh-txt{max-width:17em;text-shadow:0 1px 14px #2A0631}}
+.dh .v-brand img{width:auto;height:44px}
+/* Questions fréquentes : une dalle par question, la voiture sort de son cadre */
+.page .faq{background:#EADCEF;color:#2A0631;padding-block:clamp(80px,9cqw,140px);grid-template-columns:5fr 6fr;gap:clamp(40px,7cqw,110px);align-items:start}
+.faq-lead{position:sticky;top:90px}
+.page .faq-title{font-size:clamp(40px,5.6cqw,90px);line-height:1;letter-spacing:-.045em}
+.faq-box{position:relative;background:#620174;height:17.5cqw;margin-top:clamp(64px,9cqw,140px)}
+.faq-box img{position:absolute;right:-2cqw;bottom:-2.4cqw;width:calc(100% + 1cqw);height:auto;filter:drop-shadow(0 22px 22px #1a032080)}
+.page .faq-list{display:flex;flex-direction:column;gap:12px}
+.page .faq-item{border:0;background:#fff;box-shadow:0 14px 30px #2a063114;transition:background .3s,color .3s}
+.page .faq-item[data-open=true]{background:#4A0B57;color:#fff;box-shadow:0 28px 50px #2a063147}
+.page .faq-q{color:inherit;font:500 clamp(19px,1.85cqw,27px)/1.25 Poppins,sans-serif;letter-spacing:-.015em;padding:22px 22px 22px clamp(20px,2.2cqw,34px);min-height:92px;text-wrap:pretty}
+.page .faq-item[data-open=false] .faq-q:hover{background:#620174;color:#fff}
+.page .faq-sign{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#E80101;color:#fff;font:500 24px/1 Inter,sans-serif}
+.page .faq-a{color:#F3E9F5;font-size:18px;line-height:1.65;padding:0 clamp(20px,2.2cqw,34px) 34px;max-width:38em}
+@keyframes f-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+@keyframes f-drive{from{translate:-9cqw 0}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .page .faq-a{animation:f-in .35s ease-out both}
+  @supports(animation-timeline:view()){.faq-box img{animation:f-drive linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
+}
+@container(max-width:900px){
+  .page .faq{grid-template-columns:1fr;gap:60px}
+  .faq-lead{position:static}
+  .faq-box{height:36cqw;margin-top:24cqw}
+  .page .faq-title{font-size:13.5cqw}
+  .faq-box img{right:-3cqw;bottom:-4cqw;width:calc(100% + 3cqw)}
+}
+@container(max-width:700px){
+  .page .faq-q{min-height:80px;padding-block:16px}
+  .page .faq-a{font-size:16px;padding-bottom:26px}
+}
